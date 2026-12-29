@@ -310,7 +310,7 @@ appends `Gate::Shell::Fn(&LandRoot)` and the `MaintainBoundary`/`ElementBoundary
 outcomes. It fails when any outcome is false; it never stops at the first
 failure. Each outcome is `Gate::Outcome::Struct { Name, Passed, Detail }`.
 
-`Gate::Fn()` (`Gate.rs`) builds 48 shared-model rows and then extends them
+`Gate::Fn()` (`Gate.rs`) builds 46 shared-model rows and then extends them
 with `Gate::Derivation::Fn()`, which runs every
 `Registry::Derivation_Gates()` row in registry order (16 rows at this
 revision). `Gate::Shell::Fn` adds `ShellAllowlist`, `ShellShebang` and
@@ -319,8 +319,7 @@ current names and order. The rows added or changed in the recent revamp are:
 
 Shared-model rows (`Gate::Fn`):
 
-- `ImplementationStateCheck`, `Services_Parity`, `FixtureEnvironment`,
-  `WaterSelfcheck`, `WaterEmitCheck`
+- `ImplementationStateCheck`, `Services_Parity`, `FixtureEnvironment`
 - `GenerationRegistryCheck`, `GenerationCollisionCheck`,
   `GenerationSpliceCheck`, `GenerationProvenanceCheck`, `TypeScriptValidity`
 - `KnowledgeDCEServicesCheck`, `KnowledgeDCEProfileCheck`,
