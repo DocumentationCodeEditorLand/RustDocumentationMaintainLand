@@ -41,12 +41,25 @@ second registry:
   `Registry::Derivations` or `Registry::Other_Artifacts` `Source`, `Inputs`
   (paths, directories, globs) or `Outputs` selects that generator/ledger row,
   its `Gate`, and ledger rows that consume its outputs;
+- explicit validator/gate input declarations (`Registry::Validators`,
+  `Registry::Derivation_Gates`, `VerificationMatrix::Registry::Gate_Inputs`)
+  declare `File` (path, directory or glob), `Owner` (`Registry::Owners` name)
+  and `Digest` (ledger input/output selector, `path#Section`) inputs. A changed
+  file or explicit `--Owner` that matches a declared input selects that
+  validator or gate directly; a selected generator/ledger row matches
+  declarations by its `Source`, `Inputs`, `Outputs`, owner and selectors, so a
+  broad generator change narrows to the validators and gates that declare its
+  inputs instead of falling back to the full matrix. `Maintain Validate`
+  (`verification-matrix`) refuses a validator, derivation gate or named gate
+  with no declared inputs, an unregistered owner, an unknown digest selector or
+  an unreferenced named-gate declaration;
 - a validator expands to every matrix row that declares it; a ledger `Gate`
   that names a registered validator selects that validator and a named gate
   selects the gate;
-- any changed file with no matrix row, generator, ledger or scenario mapping
-  selects the complete matrix and is listed under `unmapped`; the fallback is
-  explicit and never guesses that an unmapped file is unaffected.
+- any changed file with no matrix row, generator, ledger, scenario or declared
+  input mapping selects the complete matrix and is listed under `unmapped`;
+  the fallback is explicit and never guesses that an unmapped file is
+  unaffected.
 
 `--Changed` reads `git status --porcelain --untracked-files=all` in the Land
 root and every nested `.gitmodules` submodule (read-only). The plan is
