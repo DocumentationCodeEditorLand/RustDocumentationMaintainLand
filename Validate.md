@@ -1,7 +1,7 @@
 # `Maintain Validate` — the Rust static validation harness
 
 `Script/Validate/**` (ten Node validators, their hand-written TOML reader, regex
-extractors, property tests, golden snapshot and ratchet baseline) has been
+extractors, property tests and ratchet baseline) has been
 replaced by one reusable Rust framework under
 `Element/Maintain/Configuration/Source/Validate/`. There is no Node validation
 shard left; `Script/Validate/` is removed.
@@ -12,26 +12,61 @@ shard left; `Script/Validate/` is removed.
 cargo run -q -p Maintain -- Validate                       # hard errors fail; tracked debt is a warning
 cargo run -q -p Maintain -- Validate --Strict              # warnings fail too
 cargo run -q -p Maintain -- Validate --Only profiles,defines --Json
-cargo run -q -p Maintain -- Validate --Only golden --Update
 cargo run -q -p Maintain -- Validate --Only shared-framework --UpdateBaseline
 cargo run -q -p Maintain -- Validate --Only bundle-dce --Dir Element/Sky/Target/Static --MaxTotalBytes 5242880 --Require --Production
-cargo test -q -p Maintain --test Validate                  # extractor/property/TOML/helper/smoke tests
+cargo test -q -p Maintain --test Validate                  # extractor/property/TOML/helper and synthetic-fixture negative tests
 ```
 
 Exit codes: `0` pass; `1` hard error (or any warning with `--Strict`); `2` bad
 flags (clap). `--Json` prints `{ name, ok, strict, counts, results }`. Flags are
 PascalCase on the `Validate` verb (`--Only`, `--Strict`, `--Json`, `--Quiet`,
-`--Update`, `--UpdateBaseline`, `--Dir`, `--MaxTotalBytes`, `--MaxFileBytes`,
-`--Require`, `--Production`).
+`--UpdateBaseline`, `--Dir`, `--MaxTotalBytes`, `--MaxFileBytes`,
+`--Require`, `--Production`, `--Changed`, `--Affected`, `--Owner`,
+`--Generator`, `--Plan`).
+
+## Change-impact selection
+
+`Validate --Changed`, `--Affected <paths>`, `--Owner <names>` and
+`--Generator <ids>` select only the checks impacted by a change set during
+iteration; the plain `Validate` run remains the full matrix for checkpoints.
+The selector (`Validate::Select`) reads the existing metadata and adds no
+second registry:
+
+- a changed file that matches a `VerificationMatrix::Registry::Rows` row
+  `Source` (or the module directory of a `*.rs` source), a unit/vitest anchor,
+  an evidence path or a built-in scenario definition selects that row's
+  structural gates, unit/vitest tests, packaged probes and negative controls;
+- a changed file that matches a `Registry::Generators`,
+  `Registry::Derivations` or `Registry::Other_Artifacts` `Source`, `Inputs`
+  (paths, directories, globs) or `Outputs` selects that generator/ledger row,
+  its `Gate`, and ledger rows that consume its outputs;
+- a validator expands to every matrix row that declares it; a ledger `Gate`
+  that names a registered validator selects that validator and a named gate
+  selects the gate;
+- any changed file with no matrix row, generator, ledger or scenario mapping
+  selects the complete matrix and is listed under `unmapped`; the fallback is
+  explicit and never guesses that an unmapped file is unaffected.
+
+`--Changed` reads `git status --porcelain --untracked-files=all` in the Land
+root and every nested `.gitmodules` submodule (read-only). The plan is
+deterministic and every selected check carries its reasons: text mode prints
+`SELECT` lines before the validator report, and `--JSON` adds a `selection`
+key (`Land.ImpactSelection/1`) to the existing report object. `--Plan` prints
+the plan (or the full matrix plan when no selection filter is given) and runs
+no validator. `--Only` still intersects the selected validators and keeps
+unknown names so they are reported as before. Selected validators run
+in-process; the selected unit/vitest anchors, scenarios and packaged probes are
+reported with their reasons and run through their existing owners (`cargo
+test`, vitest, `Maintain Test --Scenario <id>`), so iteration can run only the
+impacted subset while checkpoints run the full `Validate` and full test matrix.
 
 Root `package.json` scripts now call the Rust verb:
 
 | Script            | Command                                                       |
 | ----------------- | ------------------------------------------------------------- |
-| `Validate`        | `cargo run -q -p Maintain -- Validate`                        |
-| `Validate:Strict` | `cargo run -q -p Maintain -- Validate --Strict`               |
-| `Validate:Golden` | `cargo run -q -p Maintain -- Validate --Only golden --Update` |
-| `Validate:Self`   | `cargo test -q -p Maintain --test Validate`                   |
+| `Validate`        | `cargo run -q -p Maintain -- Validate`          |
+| `Validate:Strict` | `cargo run -q -p Maintain -- Validate --Strict` |
+| `Validate:Self`   | `cargo test -q -p Maintain --test Validate`     |
 
 ## Framework API
 
@@ -60,7 +95,7 @@ Root `package.json` scripts now call the Rust verb:
 - `Validate::Repository` — read-only helpers: lossy UTF-8 read with BOM strip,
   strict JSON, SHA-256 through `Hosted::Digest::File::Fn`, name-sorted walk,
   diff/sample/line/byte formatting and the deterministic tab-indented
-  `Write_Json` used only by `--Update` / `--UpdateBaseline`.
+  `Write_Json` used only by `--UpdateBaseline`.
 - `Validate::Parse` — real parsers, no regex/text extraction of AST data: `toml`
   crate for TOML, `serde_json` for JSON, `syn::parse_file` for Rust
   (descriptors, presets, icon keys, define tables, generated handler lists, key
@@ -94,15 +129,16 @@ instead of maintaining a second hand-written list here.
 
 ## Update modes
 
-- Intentional generator/profile change:
-  `cargo run -q -p Maintain -- Validate --Only golden --Update`, then review
-  `git diff -- Element/Maintain/Configuration/Validate/Golden/GeneratedArtifacts.json`.
+- Intentional generator/profile change: generated artifacts are checked by
+  their owning gate (`Maintain Gate`, `Maintain Codegen --Check`,
+  `Maintain Provenance --Check` and the freshness commands); there is no
+  snapshot update switch.
 - Ratchet debt went down:
   `cargo run -q -p Maintain -- Validate --Only shared-framework --UpdateBaseline`,
   then review
   `git diff -- Element/Maintain/Configuration/Validate/Baseline/shared-framework.json`.
   Debt going **up** is an error until the new occurrence is fixed.
-- Never update a golden/baseline to silence a real finding without checking the
+- Never update a baseline to silence a real finding without checking the
   owning generator or source first.
 
 ## Ownership and reuse (consolidation)
