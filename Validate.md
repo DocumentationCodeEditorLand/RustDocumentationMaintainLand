@@ -88,8 +88,8 @@ Root `package.json` scripts now call the Rust verb:
 
 - `Validate::Report::Report` — `{ Name, Results }`; `Report::New`,
   `.Check(Check, Condition, Detail)`, `.Error`, `.Warn`, `.Info`, `.Pass`,
-  `.Extend`, `.Counts`, `.Ok(Strict)`, `.To_Json(Strict)`,
-  `.Print(Json, Quiet, Strict)`. `Level::{Error, Warning, Info, Pass}`.
+  `.Extend`, `.Counts`, `.Ok(Strict)`, `.To_JSON(Strict)`,
+  `.Print(JSON, Quiet, Strict)`. `Level::{Error, Warning, Info, Pass}`.
 - `Validate::Options::Struct` — the shared option bag; `Root_Path()` resolves
   the Land root through `Runtime::Root::Fn::Fn`, `Only_Names()` splits `--Only`.
 - `Validate::Registry::{Checker, All, Find}` — the static view over the one
