@@ -312,7 +312,7 @@ failure. Each outcome is `Gate::Outcome::Struct { Name, Passed, Detail }`.
 
 `Gate::Fn()` (`Gate.rs`) builds 46 shared-model rows and then extends them
 with `Gate::Derivation::Fn()`, which runs every
-`Registry::Derivation_Gates()` row in registry order (16 rows at this
+`Registry::Derivation_Gates()` row in registry order (17 rows at this
 revision). `Gate::Shell::Fn` adds `ShellAllowlist`, `ShellShebang` and
 `ShellInvocation`. Read `Gate.rs` and `Registry::Derivation_Gates()` for the
 current names and order. The rows added or changed in the recent revamp are:
@@ -337,7 +337,7 @@ Derivation gate rows (`Registry::Derivation_Gates`):
 `LanguageAssociationsGate`, `AssetTablesGate`, `CommandWireCheck`,
 `DecisionPolicyCheck`, `StateAuthorityCheck`, `BuildIntegralityCheck`,
 `OwnershipMapCheck`, `BuildOrderCheck`, `WorkspaceTopologyCheck`,
-`ValidationHarnessCheck`.
+`ValidationHarnessCheck`, `PerformanceBudgetCheck` (`Performance::Gate::Check`).
 
 `DerivationCatalogCheck`, `DerivationLedgerCheck` and `ServiceGraphGate` were
 removed as duplicate gate rows: the `derivations` validator is the one owner
