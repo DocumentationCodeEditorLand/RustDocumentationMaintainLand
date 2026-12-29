@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["Crate","Crate_Edge","Export_Rule","External_Pin","Finding","Map","Ownership_Input","Package","Package_Dependency","Source_Alias","Tsconfig_Path","Workspace_Dependency"]};

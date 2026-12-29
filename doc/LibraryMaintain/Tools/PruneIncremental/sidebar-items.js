@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Schema_Tag","Session_Pattern","Trash_Directory"],"enum":["Build_Gc_Mode","Scope"],"fn":["Build_Gc_Mode","Build_Gc_Mode_From_Value","Execute","Parse_Bytes","Render_JSON","Run","Run_Build_Gc","Run_Report"],"struct":["Candidate","Options","Report","SectionReport"]};

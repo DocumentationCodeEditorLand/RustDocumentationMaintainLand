@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Build::Transaction::Bundle: the Rest workbench bundle handoff"><title>LibraryMaintain::Build::Transaction::Bundle - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Bundle</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Bundle</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#buildtransactionbundle-the-rest-workbench-bundle-handoff" title="Build::Transaction::Bundle: the Rest workbench bundle handoff">Build::Transaction::Bundle: the Rest workbench bundle handoff</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Build::<wbr>Transaction</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Build</a>::<wbr><a href="../index.html">Transaction</a></div><h1>Module <span>Bundle</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Build/Transaction/Bundle.rs.html#1-50">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="buildtransactionbundle-the-rest-workbench-bundle-handoff"><a class="doc-anchor" href="#buildtransactionbundle-the-rest-workbench-bundle-handoff">§</a>Build::Transaction::Bundle: the Rest workbench bundle handoff</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Request</code>: the <code>land.rest.bundle.request.v1</code> document written to
+<code>Element/Rest/Target/Bundle/request-&lt;buildID&gt;.json</code>.</li>
+<li><code>Ensure(LandRoot, Decision, Environment, Rest, Release) -&gt; Type&lt;Handoff&gt;</code>:
+computes the compiled Rest source digest and request cache key, writes the
+request, runs <code>Rest WorkbenchBundle --Request &lt;path&gt; --Out Element/Rest/Target/Bundle/&lt;buildID&gt;/&lt;variant&gt;</code>, validates the emitted
+manifest’s schema, base, files, sha256 hashes, entry and runtime root,
+inserts <code>LAND_REST_BUNDLE_MANIFEST</code>, <code>LAND_REST_BUNDLE_DIR</code>,
+<code>LAND_REST_BUNDLE_VARIANT</code>, <code>LAND_REST_BUNDLE_BASE</code>,
+<code>LAND_REST_BUNDLE_BUILD_ID</code> and the cache/manifest digests into
+<code>Environment</code>, and returns the handoff.</li>
+<li><code>Cache</code>: with <code>LAND_REACTOR_BUILD=1</code>, <code>Ensure</code> routes the Rest invocation
+and manifest validation through <code>Cache::Run::Fn</code>, which skips the Rest
+bundler when the request fingerprint and validated manifest still match,
+repairs missing or altered outputs from content-addressed blobs, and
+otherwise runs the unchanged stage and records the marker. With the env
+unset the cache is bypassed and the path is unchanged.</li>
+<li><code>MUST</code> refuse a non-bundled decision, a missing compiled Rest tree, a
+non-zero Rest exit, an unknown manifest schema, a missing or mismatched
+file/hash, and a missing or unlisted entry (mechanism: <code>Result</code> and the
+validation helpers).</li>
+<li><code>MUST</code> require, in bundled mode, a manifest <code>base</code> equal to the plan base
+and a safe <code>runtime.vscodeFileRoot</code> under that base (mechanism:
+<code>Validate_Manifest</code> and <code>Safe_URL_Path</code>).</li>
+<li><code>MUST</code> pass the same request and output paths to Rest that the request
+names (mechanism: <code>Request_Path</code>, <code>Out_Dir</code>).</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Does not implement Rest’s compiler, graph plan or bundler; it invokes the
+Rest binary and validates its manifest.</li>
+<li>Does not scan entry/chunk text for undeclared <code>/Static/Application/vs/**</code>
+imports beyond the manifest’s <code>runtime.vscodeFileRoot</code> check; Rest owns
+the bundle graph.</li>
+<li>Does not require the optional receipt file; the manifest is the handoff
+Sky consumes.</li>
+</ul>
+<p>Because: the Rest–Sky protocol makes Maintain the validator between Rest’s
+atomic publish and Sky’s page build, so one module owns the request, the
+Rest invocation, the manifest checks and the explicit environment handoff.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Cache/index.html" title="mod LibraryMaintain::Build::Transaction::Bundle::Cache">Cache</a></dt><dd>Build::Transaction::Bundle::Cache: content-addressed skip cache for the workbench bundle stage</dd><dt><a class="mod" href="Contract/index.html" title="mod LibraryMaintain::Build::Transaction::Bundle::Contract">Contract</a></dt><dd>Build.Transaction.Bundle.Contract: the bundle request and handoff contract</dd><dt><a class="mod" href="Handoff/index.html" title="mod LibraryMaintain::Build::Transaction::Bundle::Handoff">Handoff</a></dt><dd>Build.Transaction.Bundle.Handoff: the bundle handoff</dd></dl></section></div></main></body></html>

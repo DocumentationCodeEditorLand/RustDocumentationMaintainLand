@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Ident","Member_Name","Rust_Type","Visible","Write_Contract"]};

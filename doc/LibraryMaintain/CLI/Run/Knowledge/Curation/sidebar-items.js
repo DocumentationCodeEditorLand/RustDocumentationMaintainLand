@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Ignore","Pages","Place","Promote","Review","Triage"]};

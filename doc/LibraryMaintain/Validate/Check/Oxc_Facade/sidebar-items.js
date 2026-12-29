@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Allowed_Prefixes","Baseline_Relative","Rule_Names","Scope_Names"],"fn":["Run","Scan","Scan_Text"],"struct":["Counts"]};

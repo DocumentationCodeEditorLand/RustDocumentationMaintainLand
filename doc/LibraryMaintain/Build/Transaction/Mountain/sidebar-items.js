@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Config","Fact","Model","Pipeline","Registry","Tauri"]};

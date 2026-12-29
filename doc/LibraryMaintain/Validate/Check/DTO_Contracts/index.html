@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validate::Check::DTO_Contracts: DTO manifest structure and freshness"><title>LibraryMaintain::Validate::Check::DTO_Contracts - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module DTO_Contracts</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module DTO_<wbr>Contracts</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#validatecheckdto_contracts-dto-manifest-structure-and-freshness" title="Validate::Check::DTO_Contracts: DTO manifest structure and freshness">Validate::Check::DTO_Contracts: DTO manifest structure and freshness</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Validate::<wbr>Check</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Validate</a>::<wbr><a href="../index.html">Check</a></div><h1>Module <span>DTO_<wbr>Contracts</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Validate/Check/DTO_Contracts.rs.html#1-599">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="validatecheckdto_contracts-dto-manifest-structure-and-freshness"><a class="doc-anchor" href="#validatecheckdto_contracts-dto-manifest-structure-and-freshness">§</a>Validate::Check::DTO_Contracts: DTO manifest structure and freshness</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li>Validates the two typed DTO manifest tables without a build:
+<ul>
+<li><code>Derive::DTO::Manifest::Family::Const</code> (the Common family table): Schema
+1, unique family names, every family Source exists, Structs is a
+non-empty list, every Output (Sky <code>.d.ts</code>, Mountain <code>.rs</code>) exists, is
+named after the family and is produced by exactly one family.</li>
+<li><code>Derive::DTO::Manifest::{Mapped, Pending, Allow}::Const</code> (the Mountain
+classification tables): Schema 1; every Mapped, Pending and Allow row
+names an existing source file, a valid Struct kind (<code>Struct</code>/<code>Enum</code>),
+non-empty Common/Family/Missing/Owner/Reason fields; paths are unique
+within a section and disjoint across sections; Mapped Mode is <code>Adapt</code> or
+<code>Alias</code>.</li>
+</ul>
+</li>
+<li><code>MUST</code> collect every problem in a manifest and report all of them
+(Mountain caps at 60 rows plus a bounded sample).</li>
+<li>Derives the canonical Common DTO project from the Rust sources
+(<code>Derive::DTO::Derive::Surface::Fn</code>) and checks every struct field and
+enum variant for an empty wire name, a duplicate wire name (serde casing
+or rename collision), a redundant alias, and an alias that collides with
+another field’s canonical name or alias. It then derives
+<code>Derivation::DTO::Domain</code> and hands one shared
+<code>Hosted::Derivation::Drift::Declaration</code> over <code>Domain::Artifacts</code>, the
+derivation findings and the fresh certificate to the drift engine, so
+every generated Sky declaration, cross-language module and the checked-in
+certificate must equal a fresh derivation from source.</li>
+<li><code>MUST NOT</code> write or regenerate anything; generator parity remains with
+Maintain’s <code>DTOManifest</code> / <code>GenerationRegistry</code> gates and <code>DTOParity</code>, and
+stale outputs report the exact <code>Maintain Codegen DTO</code> command.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Does not regenerate outputs; freshness is reported as an error row.</li>
+<li>Type shapes are compared through the rendered bytes of the canonical
+domain, not through an independent TypeScript AST walk.</li>
+<li>The manifest tables are typed Rust owned by <code>Derive::DTO::Manifest</code>; the
+checks cover source/output existence and cross-row invariants, not JSON
+shape.</li>
+</ul>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Run.html" title="fn LibraryMaintain::Validate::Check::DTO_Contracts::Run">Run</a></dt><dd>Run the DTO manifest checks; returns a report.</dd></dl></section></div></main></body></html>

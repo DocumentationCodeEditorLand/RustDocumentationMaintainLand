@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DefaultWireRule","Facts","Generator","Path","Schema","Upstream"],"enum":["GuardSetting","PayloadKind","ProviderIdOwnerSetting"],"static":["Authored"],"struct":["GuardValue","LegacyWireRow","Ownership","OwnershipException","PayloadShape","ProviderIdOwnerValue","RawMethodContract","RefreshRoute","Type","WireDerivation","WireOverride"]};

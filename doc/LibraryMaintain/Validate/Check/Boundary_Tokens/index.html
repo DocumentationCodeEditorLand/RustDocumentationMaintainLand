@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validate::Check::Boundary_Tokens: protocol handlers decode JSON through the shared boundary runtime"><title>LibraryMaintain::Validate::Check::Boundary_Tokens - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Boundary_Tokens</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Boundary_<wbr>Tokens</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#validatecheckboundary_tokens-protocol-handlers-decode-json-through-the-shared-boundary-runtime" title="Validate::Check::Boundary_Tokens: protocol handlers decode JSON through the shared boundary runtime">Validate::Check::Boundary_Tokens: protocol handlers decode JSON through the shared boundary runtime</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Validate::<wbr>Check</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Validate</a>::<wbr><a href="../index.html">Check</a></div><h1>Module <span>Boundary_<wbr>Tokens</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Validate/Check/Boundary_Tokens.rs.html#1-266">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="validatecheckboundary_tokens-protocol-handlers-decode-json-through-the-shared-boundary-runtime"><a class="doc-anchor" href="#validatecheckboundary_tokens-protocol-handlers-decode-json-through-the-shared-boundary-runtime">§</a>Validate::Check::Boundary_Tokens: protocol handlers decode JSON through the shared boundary runtime</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li>First-party protocol handlers MUST decode JSON text through the shared
+boundary runtime (<code>Common::Target/Function/Boundary</code> in TypeScript,
+<code>Hosted::Boundary::Decode</code> in Rust), never raw <code>JSON.parse(</code> or
+<code>serde_json::from_str</code>/<code>from_slice</code>/<code>from_value</code>.</li>
+<li>Scanned roots: Cocoon <code>Protocol/{Reverse,Server,Relay,Drive}</code>,
+<code>Debug/Server</code>, <code>Configuration</code> and
+<code>Bootstrap/Implementation/Cocoon/Worker/Entry</code>; Wind <code>gRPCChannelClient</code>,
+<code>Transport/Codec</code> and <code>MistWebSocketTransport</code>; Sky <code>Sky/Bridge</code> and
+<code>RestBundle</code>; Rest <code>Rewrite/Polyfill</code>; Mountain
+<code>RPC/Cocoon/CocoonService/{Protocol,Handler}</code>, <code>IPC/ChannelServer</code>,
+<code>IPC/TauriIPCServer</code> and <code>Vine/Server</code>.</li>
+<li>A line carrying <code>Hosted::Boundary::Scan::AllowMarker</code> (<code>boundary-runtime</code>)
+is an intentional third-party bridge and is not reported.</li>
+<li><code>Legacy_Files</code> ratchets the raw parse sites that are not DTO/protocol
+envelopes and existed when the gate landed, each with its recorded hit
+count and an explicit justification: one <code>Info</code> row reports the remaining
+count, a hit beyond the recorded count is an <code>Error</code> naming path, line and
+token, and a row whose file now has fewer hits than recorded is reported
+as <code>Info</code> (<code>legacy-raw-json-stale</code>) so the recorded count is lowered.
+Shrinking the allowlist is progress; migrating the listed files deletes
+their rows. Do not add rows to hide new protocol-handler parses.</li>
+<li><code>MUST</code> report every new hit, not stop at the first.</li>
+<li><code>MUST</code> be registered in <code>Validate::Registry::All</code>, which makes it run in
+<code>Maintain Validate</code> and in <code>Maintain Gate</code> through
+<code>Gate::Derivation::ValidationHarnessCheck</code>.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Line-oriented scan (<code>Hosted::Boundary::Scan</code>), not an AST: a token inside
+a string literal on a code line is reported, and <code>//</code> inside a string
+literal truncates that line.</li>
+<li>Parse tokens only; producer encode tokens (<code>JSON.stringify(</code>,
+<code>serde_json::json!</code>) and hand-written DTO shape casts are not yet gated.</li>
+</ul>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Run.html" title="fn LibraryMaintain::Validate::Check::Boundary_Tokens::Run">Run</a></dt><dd>Report new raw JSON parse tokens in protocol handlers and ratchet legacy
+ones.</dd></dl></section></div></main></body></html>

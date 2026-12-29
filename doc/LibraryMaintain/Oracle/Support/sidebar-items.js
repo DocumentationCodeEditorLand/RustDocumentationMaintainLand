@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Hash","LanguageName","LanguageOf","LineOf","PatternName","Slice"]};

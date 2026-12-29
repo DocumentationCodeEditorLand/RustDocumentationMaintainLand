@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Shared"],"struct":["Certificate_Report","Fact_Inventory","Matrix_Report"],"trait":["Provider"]};

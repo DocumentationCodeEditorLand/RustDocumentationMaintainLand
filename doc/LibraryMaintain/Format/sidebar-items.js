@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Context","Kind","Model","Outcome","Program","Rule","Target","Write"]};

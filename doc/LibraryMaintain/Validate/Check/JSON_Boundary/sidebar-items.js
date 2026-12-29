@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Rules"],"enum":["Class"],"fn":["Pattern_Matches","Run"],"struct":["Rule"]};

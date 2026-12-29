@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Execute","Icon","Prepare","Prepare_Tauri_Dev","Server","Stage_Sidecar","TauriConfigOverride","Tauri_Command"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["EmitEffectClaims","Facts","File","Fn","Require_Fact"]};

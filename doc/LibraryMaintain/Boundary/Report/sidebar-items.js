@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Allowed_File","Crate_Root","Relative_Text","Summary"]};

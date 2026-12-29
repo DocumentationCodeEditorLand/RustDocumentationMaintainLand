@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Configure","Credentials","Origin","Transport"]};

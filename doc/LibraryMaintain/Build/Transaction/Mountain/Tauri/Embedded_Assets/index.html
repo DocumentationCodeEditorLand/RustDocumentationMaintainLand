@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Build::Transaction::Mountain::Tauri::Embedded_Assets: prune, validate and manifest the embedded frontend"><title>LibraryMaintain::Build::Transaction::Mountain::Tauri::Embedded_Assets - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../../../" data-static-root-path="../../../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Embedded_Assets</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Embedded_<wbr>Assets</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#buildtransactionmountaintauriembedded_assets-prune-validate-and-manifest-the-embedded-frontend" title="Build::Transaction::Mountain::Tauri::Embedded_Assets: prune, validate and manifest the embedded frontend">Build::Transaction::Mountain::Tauri::Embedded_Assets: prune, validate and manifest the embedded frontend</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Build::<wbr>Transaction::<wbr>Mountain::<wbr>Tauri</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../../../index.html">LibraryMaintain</a>::<wbr><a href="../../../../index.html">Build</a>::<wbr><a href="../../../index.html">Transaction</a>::<wbr><a href="../../index.html">Mountain</a>::<wbr><a href="../index.html">Tauri</a></div><h1>Module <span>Embedded_<wbr>Assets</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../../../src/LibraryMaintain/Build/Transaction/Mountain/Tauri/Embedded_Assets.rs.html#1-419">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="buildtransactionmountaintauriembedded_assets-prune-validate-and-manifest-the-embedded-frontend"><a class="doc-anchor" href="#buildtransactionmountaintauriembedded_assets-prune-validate-and-manifest-the-embedded-frontend">§</a>Build::Transaction::Mountain::Tauri::Embedded_Assets: prune, validate and manifest the embedded frontend</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Fn(&lt;Base&gt;) -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt;</code>: after <code>Target/frontend</code> is
+materialized, computes the exact destination set the current source trees
+produce (<code>Sky/Target</code> minus <code>Static</code>, the Rest tree’s
+<code>Static/Application/*</code>, <code>Static/node_modules*</code>, <code>Static/extensions*</code> and
+the Worker runtime), then:
+<ol>
+<li>refuses a case-folded duplicate destination (two source files that
+would collide in the embedded asset map),</li>
+<li>removes every file in <code>Target/frontend</code> that no current source produces
+<ul>
+<li>stale/unreferenced assets left by an earlier build - and removes the
+directories that become empty,</li>
+</ul>
+</li>
+<li>refuses a missing expected destination (a source file that did not land
+in the embedded tree),</li>
+<li>warns, without failing, for every required embedded destination the
+compiled-in <code>Host_Entry</code> facts declare for host <code>Tauri-Embed</code> with mode
+<code>Embed</code> that has no node in the tree (<code>Required</code>/<code>Missing_Required</code>),</li>
+<li>writes <code>Target/asset-manifest.json</code> - the <code>land.rest.asset-graph.v1</code>
+graph of the pruned tree with kind, bare MIME type, embedded route and
+byte length for every file and the SHA-256 of the small hot shell
+document set (<code>Hot</code>: documents, NLS, product and worker entries by
+classification, plus the three Rest workbench boot entries), written
+only when its bytes changed.</li>
+<li>consumes that graph into the one typed <code>land.rest.resource-table.v1</code>
+table (<code>Target/resource-table.json</code>, source -&gt; variant -&gt; destination)
+and renders its hot resources into generated Rust constants
+(<code>Target/resource-constants.rs</code>, <code>include_bytes!</code>/<code>include_str!</code>).</li>
+</ol>
+</li>
+<li><code>Run(&lt;Base&gt;) -&gt; Result&lt;Summary, Box&lt;dyn Error&gt;&gt;</code>: the same stages
+returning <code>Summary { Expected, Pruned, Missing_Required, Nodes, Total_Bytes }</code>; <code>Fn</code> delegates to it, so the synchronous materializer and
+the opt-in <code>Asset_Proactor</code> embed stage share one implementation.</li>
+<li><code>MUST</code> skip silently when <code>Target/frontend</code> is not a directory or no
+source produces any destination (a non-embedded or pre-frontend build).</li>
+<li><code>MUST</code> skip when the typed <code>KnowledgeDCE</code> host decision
+(<code>Build::Resolution::Host::Resolve::Host_And_Embedded_Of_Process</code>) is
+<code>Tauri-Server</code>: that host loads the workbench from its server URL and
+embeds no frontend, so a stale <code>Target/frontend</code> left by an earlier Tauri
+build is neither pruned, validated nor manifested for it.</li>
+<li><code>MUST NOT</code> re-hash the whole tree: the 1.6 GB embedded frontend is
+validated by metadata (path, kind, length), matching
+<code>Build::Transaction::Frontend::Outputs</code>; only <code>Hot</code> paths are read.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Expected destinations mirror <code>Materialize_Static_Application_At</code>’s source
+list; a new copy source added there must be added to <code>Expected_Set</code> too.</li>
+<li>A required embedded destination absent from the tree is a warning, not an
+error: the producer (Sky/Rest/Worker build) owns its presence, and
+non-workbench hosts legitimately omit it. The requirement list itself is
+the generated <code>HostEntries</code> facts, not a hand-maintained key list.</li>
+<li>The manifest is a build-time validation artifact under <code>Target/</code>; it is
+not embedded (it sits beside <code>Target/frontend</code>, not inside it) and no
+runtime code reads it.</li>
+<li>Pruning removes only files; directories that still hold a file stay.</li>
+</ul>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Summary.html" title="struct LibraryMaintain::Build::Transaction::Mountain::Tauri::Embedded_Assets::Summary">Summary</a></dt><dd>Counts observed while pruning, validating and manifesting the embedded
+tree. Returned by <code>Run</code> to the synchronous materializer’s caller and to
+the opt-in <code>Asset_Proactor</code> job report; <code>Fn</code> discards it.</dd></dl></section></div></main></body></html>

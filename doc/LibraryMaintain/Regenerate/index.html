@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Regenerate: the one ordered post-hold regeneration pipeline"><title>LibraryMaintain::Regenerate - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Regenerate</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Regenerate</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#regenerate-the-one-ordered-post-hold-regeneration-pipeline" title="Regenerate: the one ordered post-hold regeneration pipeline">Regenerate: the one ordered post-hold regeneration pipeline</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#commands" title="Commands">Commands</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Library<wbr>Maintain</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">LibraryMaintain</a></div><h1>Module <span>Regenerate</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/LibraryMaintain/Regenerate.rs.html#1-61">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="regenerate-the-one-ordered-post-hold-regeneration-pipeline"><a class="doc-anchor" href="#regenerate-the-one-ordered-post-hold-regeneration-pipeline">§</a>Regenerate: the one ordered post-hold regeneration pipeline</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Stage::Enum::All()</code> is the single ordered pipeline:
+<ol>
+<li><code>Rest Inspect Fact</code> (<code>Rest.exe Fact</code>, working directory
+<code>Element/Rest</code>);</li>
+<li><code>Maintain Codegen</code> (every <code>Codegen::Engine::All::Operations::Const</code>
+generator in order);</li>
+<li><code>Maintain Derivations</code> (every non-<code>BuildOnly</code> catalog domain in
+<code>Build::Order::Sort_Producers</code> order, then <code>StateAuthority::Publish</code>);</li>
+<li><code>Maintain Provenance</code> (<code>Provenance::Run::Fn</code> writes and publishes the
+provenance ledger);</li>
+<li><code>Maintain Gate</code> (<code>Gate::Fn</code>, every outcome must pass);</li>
+<li><code>Maintain Implementation</code> (implementation-state ledger write);</li>
+<li><code>Maintain Manual</code> (build manual write).</li>
+</ol>
+</li>
+<li><code>Run::Fn(DryRun)</code> prints the ordered plan and exact standalone commands
+under <code>--DryRun</code>; without it, each stage runs in order and the first red
+stage refuses the command.</li>
+<li><code>MUST NOT</code> reorder stages: <code>Gate</code> verifies the <code>Provenance</code> manifest, so
+<code>Provenance</code> must precede <code>Gate</code>.</li>
+<li><code>MUST NOT</code> run cargo or any build system; <code>Rest Fact</code> requires a binary
+already built from current sources.</li>
+</ul>
+<h3 id="commands"><a class="doc-anchor" href="#commands">§</a>Commands</h3>
+<p>Post-hold precondition: build the two binaries from current sources
+(<code>cargo build -p Rest --bin Rest</code>, <code>cargo build -p Maintain --bin Maintain</code>). Then:</p>
+<ul>
+<li><code>Target/debug/Maintain.exe Regenerate</code> runs all seven stages in order;</li>
+<li><code>Target/debug/Maintain.exe Regenerate --DryRun</code> prints every stage, owner,
+standalone command and expected green/red state without writing.</li>
+</ul>
+<p>Standalone equivalents, in the same order: <code>Element/Rest/Target/debug/ Rest.exe Fact</code> from <code>Element/Rest</code>; <code>Target/debug/Maintain.exe Codegen &lt;Operation&gt;</code> for every <code>Codegen::Engine::All::Operations::Const</code> entry;
+<code>Target/debug/Maintain.exe Derivations Emit</code>; <code>Target/debug/Maintain.exe Provenance</code>; <code>Target/debug/Maintain.exe Gate</code>; <code>Target/debug/Maintain.exe Implementation</code>; <code>Target/debug/Maintain.exe Manual</code>.</p>
+<p>After a package exists, compare its manifest digest with the verify
+report: <code>Target/debug/Maintain.exe Build Package Verify --PackageRoot &lt;package&gt; --JSON &gt; &lt;verify.json&gt;</code>, then <code>Target/debug/Maintain.exe Build Package Probe --PackageRoot &lt;package&gt; --VerifyReport &lt;verify.json&gt;</code>.</p>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Source regeneration only; packaging and the packaged manifest-digest probe
+stay in <code>Build::Package::Probe</code> after a package exists.</li>
+<li>Does not replace <code>Maintain Build</code>: the build still runs the same owners
+through <code>Build::Driver::Derive::Fn</code>.</li>
+</ul>
+<p>Schema index: <code>Regenerate</code> declares the ordered pipeline children.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Run/index.html" title="mod LibraryMaintain::Regenerate::Run">Run</a></dt><dd>Regenerate::Run: execute the ordered post-hold regeneration pipeline</dd><dt><a class="mod" href="Stage/index.html" title="mod LibraryMaintain::Regenerate::Stage">Stage</a></dt><dd>Regenerate::Stage: the closed ordered post-hold pipeline stages</dd></dl></section></div></main></body></html>

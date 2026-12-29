@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Default_Flavor","Exclusive","Find_Shell","Flavors","Looks_Like_Flavor","Parse_Flavor","Validate_Flavor"]};

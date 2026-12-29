@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="LibraryMaintain::Fixture::Environment: the store fixture’s environment checks"><title>LibraryMaintain::Fixture::Environment - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Environment</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Environment</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#librarymaintainfixtureenvironment-the-store-fixtures-environment-checks" title="LibraryMaintain::Fixture::Environment: the store fixture’s environment checks">LibraryMaintain::Fixture::Environment: the store fixture’s environment checks</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Fixture</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">LibraryMaintain</a>::<wbr><a href="../index.html">Fixture</a></div><h1>Module <span>Environment</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/LibraryMaintain/Fixture/Environment.rs.html#1-89">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="librarymaintainfixtureenvironment-the-store-fixtures-environment-checks"><a class="doc-anchor" href="#librarymaintainfixtureenvironment-the-store-fixtures-environment-checks">§</a>LibraryMaintain::Fixture::Environment: the store fixture’s environment checks</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li>Declares the categories <code>Scratch</code>, <code>Poison</code>, <code>Verify</code> and <code>Cosmetic</code>:
+<code>Scratch</code> owns the scratch-store helpers, <code>Poison</code> the poison transforms
+(<code>Apply</code>, <code>Detect</code>, <code>Table</code>, <code>Check</code>), <code>Verify</code> the baseline checks and
+<code>Cosmetic</code> the OXC fact extraction.</li>
+<li><code>Check(StorePath, SourceRoot) -&gt; Result&lt;(), String&gt;</code>: runs every
+environment check over the ingested store fixture - baseline determinism
+and provenance, source digests, poison detection on a scratch copy, and
+the test-fixture exclusion - returning the first failure.</li>
+<li><code>Verify::Baseline::Fn</code>, <code>Verify::Digests_Match::Fn</code>,
+<code>Poison::Check::Poison_Store_Row::Fn</code>,
+<code>Poison::Check::Poison_Source_Byte::Fn</code>, <code>Verify::No_Test_Fixtures::Fn</code>:
+the individual checks; the test target calls them one by one.</li>
+<li><code>Poison::Table::Poison::Struct</code> and <code>Poisons()</code>: the poison table, one row
+per poison (<code>Name</code>, <code>Kind</code>, <code>Expect</code>, <code>Apply</code>). Adding a poison is one
+row, not a new branch in <code>Check</code>.</li>
+<li><code>Poison::Table::Poison_Table::Fn(StorePath, SourceRoot) -&gt; Vec&lt;(String, String, bool)&gt;</code>: runs every row over a scratch copy and reports <code>(Name, Kind, Passed)</code>.</li>
+<li>Two poison directions: <code>semantic</code> poisons MUST be detected (the fixture
+changes, the store refuses the write, or an environment check fails);
+<code>cosmetic</code> poisons MUST leave the extracted fact rows unchanged.</li>
+<li>A missing store is <code>Ok(())</code> (<code>NotEvaluated</code>): the gate does not fail on an
+absent store.</li>
+<li><code>MUST</code> fail when a tampered store row leaves the fixture text unchanged,
+when an empty channel id is accepted, when a duplicate row key is
+accepted, when a recorded source digest does not equal the module file,
+when provenance does not resolve (missing module or line past the end),
+when a truncated store still reads, or when a test path leaks into the
+ingested rows.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Reads the current store; does not re-run ingestion.</li>
+<li>Each poison row copies the store into a scratch directory and removes it
+before returning.</li>
+<li><code>Verify::Digests_Match::Fn</code> hashes each channel module that carries a
+digest.</li>
+<li>The cosmetic rows extract command fact rows with OXC from the pinned
+<code>windowActions.ts</code> module; they do not re-run ingestion.</li>
+</ul>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Cosmetic/index.html" title="mod LibraryMaintain::Fixture::Environment::Cosmetic">Cosmetic</a></dt><dd>Fixture::Environment::Cosmetic: cosmetic fact extraction</dd><dt><a class="mod" href="Poison/index.html" title="mod LibraryMaintain::Fixture::Environment::Poison">Poison</a></dt><dd>Fixture::Environment::Poison: poison transforms and checks</dd><dt><a class="mod" href="Scratch/index.html" title="mod LibraryMaintain::Fixture::Environment::Scratch">Scratch</a></dt><dd>Fixture::Environment::Scratch: scratch store helpers</dd><dt><a class="mod" href="Verify/index.html" title="mod LibraryMaintain::Fixture::Environment::Verify">Verify</a></dt><dd>Fixture::Environment::Verify: Verify category</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Check.html" title="fn LibraryMaintain::Fixture::Environment::Check">Check</a></dt><dd>Run every environment check in order and return the first failure.</dd></dl></section></div></main></body></html>

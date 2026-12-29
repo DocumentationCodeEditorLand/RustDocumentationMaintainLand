@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Ask","Claim","Console","Duplicates","Knowledge","Publish","Workaround"]};

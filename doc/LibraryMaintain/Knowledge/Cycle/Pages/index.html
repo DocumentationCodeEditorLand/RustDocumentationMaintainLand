@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Knowledge::Pages: build Sky and publish its Pages artefact"><title>LibraryMaintain::Knowledge::Cycle::Pages - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Pages</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Pages</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#knowledgepages-build-sky-and-publish-its-pages-artefact" title="Knowledge::Pages: build Sky and publish its Pages artefact">Knowledge::Pages: build Sky and publish its Pages artefact</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Knowledge::<wbr>Cycle</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Knowledge</a>::<wbr><a href="../index.html">Cycle</a></div><h1>Module <span>Pages</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Knowledge/Pages.rs.html#1-48">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="knowledgepages-build-sky-and-publish-its-pages-artefact"><a class="doc-anchor" href="#knowledgepages-build-sky-and-publish-its-pages-artefact">§</a>Knowledge::Pages: build Sky and publish its Pages artefact</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Fn::Fn(LandRoot, Store, Variant) -&gt; Result&lt;String, String&gt;</code>: reads the
+<code>Rest/Tree</code> digest with <code>Knowledge::Ask::One</code>, checks
+<code>Store::Runtime::Poll::Fn</code> readiness, resolves <code>Variant</code> through
+<code>Build::Resolution::Variant::Route::Route_Env::Fn</code> into the Route record
+env (<code>LandRoute</code> for a Wind route id/preset or the shell’s representative
+route, plus the canonical <code>Variant</code> for a shell name; unknown values
+refused naming the known shells/routes/presets), runs <code>pnpm exec astro build</code> in <code>Element/Sky</code> into a per-builder staging tree
+(<code>Target.next.&lt;pid&gt;</code>) with <code>NODE_OPTIONS</code>, <code>Increment</code>, the provider’s
+<code>__INCREMENT__</code>, the Route env and optional <code>MaintainBinary</code>, swaps the
+staging tree into <code>Target</code> on success, publishes <code>Sky/Pages</code>, records the
+producer edge, and returns a <code>pages ...</code> summary.</li>
+<li><code>MUST</code> refuse an absent <code>Rest/Tree</code> artefact (mechanism: <code>Result</code> from
+<code>Ask::One</code>) and a tree that is not closed (mechanism: <code>Result</code>/guard);
+<code>MUST</code> refuse a missing <code>Element/Rest/Target/Microsoft/VSCode/out/vs</code>
+before the build in every case, including the store-absent path.</li>
+<li><code>MUST</code> refuse a build that cannot run or exits non-zero (mechanism:
+<code>Result</code>), and a publish failure (mechanism: <code>Result</code> from
+<code>Store::Runtime::Publish::Fn</code>).</li>
+<li><code>MUST</code> record the <code>ProducedBy</code> edge only when the current executable path
+is non-empty (mechanism: <code>match SelfBinary.is_empty()</code>).</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Depends on <code>pnpm</code> and the Sky package; it does not build Sky itself.</li>
+<li>If the current executable path cannot be resolved, <code>SelfBinary</code> is empty
+and both <code>MaintainBinary</code> and the producer edge are omitted.</li>
+<li>Builds into <code>Target.next.&lt;pid&gt;</code> and swaps it into <code>Target</code> only after the
+build exits 0: Astro empties its outDir before writing, so an in-place
+build takes the served frontend offline for the whole build. The pid in
+the staging name keeps a live watch and a <code>Maintain Build</code> from colliding
+when both run <code>Maintain Pages</code>. A failed build leaves the previous
+<code>Target</code> tree in place.</li>
+</ul>
+<p>Schema index: <code>Pages</code> declares its three leaves.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Fn/index.html" title="mod LibraryMaintain::Knowledge::Cycle::Pages::Fn">Fn</a></dt><dd>Knowledge::Pages::Fn: build Sky for one variant and publish its Pages artefact</dd><dt><a class="mod" href="Locked/index.html" title="mod LibraryMaintain::Knowledge::Cycle::Pages::Locked">Locked</a></dt><dd>Knowledge::Pages::Locked: whether a store error is the redb file-lock refusal</dd><dt><a class="mod" href="Retry/index.html" title="mod LibraryMaintain::Knowledge::Cycle::Pages::Retry">Retry</a></dt><dd>Knowledge::Pages::Retry: retry a store operation that fails only on the lock</dd></dl></section></div></main></body></html>

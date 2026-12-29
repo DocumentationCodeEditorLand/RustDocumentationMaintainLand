@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Build::Transaction::Frontend: content-addressed skip cache for the frontend stage"><title>LibraryMaintain::Build::Transaction::Frontend - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Frontend</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Frontend</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#buildtransactionfrontend-content-addressed-skip-cache-for-the-frontend-stage" title="Build::Transaction::Frontend: content-addressed skip cache for the frontend stage">Build::Transaction::Frontend: content-addressed skip cache for the frontend stage</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Build::<wbr>Transaction</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Build</a>::<wbr><a href="../index.html">Transaction</a></div><h1>Module <span>Frontend</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Build/Transaction/Frontend.rs.html#1-81">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="buildtransactionfrontend-content-addressed-skip-cache-for-the-frontend-stage"><a class="doc-anchor" href="#buildtransactionfrontend-content-addressed-skip-cache-for-the-frontend-stage">§</a>Build::Transaction::Frontend: content-addressed skip cache for the frontend stage</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Run::Fn(Root, Env, Generator, Full, Materialize)</code>: with
+<code>LAND_REACTOR_BUILD=1</code>, computes a content fingerprint over the frontend
+stage inputs (<code>Fingerprint</code>), and when the recorded marker for that
+fingerprint still matches the output tree (<code>Outputs</code>) and the Sky pages
+(<code>Sky_Digest</code>), skips <code>Full</code> (the <code>pnpm ... prepublishOnly --filter= @codeeditorland/sky</code> Sky pages build plus <code>Prepare_Frontend</code>). When the
+fingerprint matches and the Sky pages still match the marker but the
+materialized frontend is missing or altered, runs only <code>Materialize</code>
+(<code>Prepare_Frontend</code>) and refreshes the marker. Otherwise runs <code>Full</code>
+unchanged and records the marker on success.</li>
+<li><code>MUST</code> leave the default (env unset) path byte-identical: <code>Run::Fn</code> calls
+<code>Full</code> directly without reading or writing the cache or hashing inputs.</li>
+<li><code>MUST</code> never fail a build because cache I/O failed: a missing, malformed
+or unwritable marker is a miss and <code>Full</code> still runs.</li>
+<li><code>MUST</code> return <code>Full</code>/<code>Materialize</code> errors unchanged and never record a
+marker for a failed run.</li>
+<li>Cache location: <code>LAND_REACTOR_FRONTEND_CACHE</code> when set (absolute or
+relative to the workspace root), else
+<code>&lt;workspace&gt;/Target/build-reactor/frontend-cache</code>; the single typed record
+is one <code>Hosted::Cache::Manager</code> entry (namespace <code>maintain-frontend</code>, slot
+<code>frontend</code>, producer <code>FORMAT</code>, source the input fingerprint) under the
+manager’s <code>entries/</code> layout. A changed input fingerprint reads as stale (a
+miss) and a write atomically replaces the slot through the manager.</li>
+<li>Traces: with <code>LAND_REACTOR_BUILD=1</code>, one <code>[land-reactor-build] frontend-cache ...</code> line per decision (hit, repair, miss, skip, gc) to
+stderr, and fixed-size hit/repair/miss/skip/pruned counters
+(<code>Counters::Snapshot</code>).</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>The fingerprint is conservative, not minimal: every non-generated file
+under <code>Element/Sky</code> (excluding <code>Target*</code>, <code>node_modules</code>, <code>.astro</code>,
+<code>.turbo</code>, <code>.git</code>, <code>Test</code>, <code>Documentation</code>), <code>Element/Wind/Source</code>,
+<code>Element/Worker/Target</code>, the compiled Rest tree (<code>out</code>, extensions,
+product.json, extensions.manifest.json, node_modules.asar and
+node_modules), the frontend-shaping environment variables and the explicit
+test-build identity (<code>Environment::Test_Build</code>: mode, normalized roots and
+harness), plus the <code>Maintain</code> binary’s size/mtime. A rebuild of the
+generator is a conservative miss.</li>
+<li>A time-based development <code>Increment</code> (<code>__INCREMENT__</code> and <code>Increment</code>
+unset with <code>NODE_ENV</code> not <code>production</code>) embeds the current time in the
+pages, so the stage is uncacheable and always runs (<code>skip</code>).</li>
+<li>Output validity is a metadata manifest (relative path, kind, size), not a
+content digest: the 1.6 GB <code>Target/frontend</code> tree is not re-hashed on
+every build; content changes that preserve a file’s size are not detected,
+while input changes and missing/altered-size files are.</li>
+<li>The record is one small manager entry with no read-modify-write;
+concurrent frontend builds each publish a complete entry and the last
+rename wins. The manager’s collection lock guards only the temp sweep,
+which removes stale <code>.land-cache-*</code> temp files older than
+<code>LAND_REACTOR_FRONTEND_CACHE_TEMP_GRACE_SECS</code> (default 300 s) while
+protecting the just-written slot. The retired <code>frontend.rec</code> marker file
+is inert and ignored.</li>
+<li>Does not run or own the Sky/Astro build, the Rest tree or the
+materialization; callers pass them as <code>Full</code> and <code>Materialize</code>.</li>
+</ul>
+<p>Because: <code>Maintain Build</code> and <code>Maintain Run</code> both rebuild the Sky pages
+(<code>pnpm run prepublishOnly --filter=@codeeditorland/sky --force</code>) and copy
+<code>Sky/Target</code>, the compiled Rest tree and the Worker runtime into
+<code>Mountain/Target/frontend</code> before Tauri validates <code>frontendDist</code>; both are
+pure functions of those inputs, so an unchanged tree need not be rebuilt or
+copied again.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Fingerprint/index.html" title="mod LibraryMaintain::Build::Transaction::Frontend::Fingerprint">Fingerprint</a></dt><dd>Build::Transaction::Frontend::Fingerprint: content digest over the frontend stage inputs</dd><dt><a class="mod" href="Marker/index.html" title="mod LibraryMaintain::Build::Transaction::Frontend::Marker">Marker</a></dt><dd>Build::Transaction::Frontend::Marker: the single frontend-cache record on Hosted::Cache::Manager</dd><dt><a class="mod" href="Outputs/index.html" title="mod LibraryMaintain::Build::Transaction::Frontend::Outputs">Outputs</a></dt><dd>Build::Transaction::Frontend::Outputs: metadata manifest digest of the materialized frontend</dd><dt><a class="mod" href="Run/index.html" title="mod LibraryMaintain::Build::Transaction::Frontend::Run">Run</a></dt><dd>Build::Transaction::Frontend::Run: skip, repair or run the frontend stage</dd><dt><a class="mod" href="Sky_Digest/index.html" title="mod LibraryMaintain::Build::Transaction::Frontend::Sky_Digest">Sky_<wbr>Digest</a></dt><dd>Build::Transaction::Frontend::Sky_Digest: content digest of the built Sky pages</dd></dl></section></div></main></body></html>

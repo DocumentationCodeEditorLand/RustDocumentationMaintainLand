@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Build::Transaction::Mountain::Model::Cache: content-addressed memoization for the Model emit stages"><title>LibraryMaintain::Build::Transaction::Mountain::Model::Cache - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../../../" data-static-root-path="../../../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Cache</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Cache</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#buildtransactionmountainmodelcache-content-addressed-memoization-for-the-model-emit-stages" title="Build::Transaction::Mountain::Model::Cache: content-addressed memoization for the Model emit stages">Build::Transaction::Mountain::Model::Cache: content-addressed memoization for the Model emit stages</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Build::<wbr>Transaction::<wbr>Mountain::<wbr>Model</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../../../index.html">LibraryMaintain</a>::<wbr><a href="../../../../index.html">Build</a>::<wbr><a href="../../../index.html">Transaction</a>::<wbr><a href="../../index.html">Mountain</a>::<wbr><a href="../index.html">Model</a></div><h1>Module <span>Cache</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../../../src/LibraryMaintain/Build/Transaction/Mountain/Model/Cache.rs.html#1-218">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="buildtransactionmountainmodelcache-content-addressed-memoization-for-the-model-emit-stages"><a class="doc-anchor" href="#buildtransactionmountainmodelcache-content-addressed-memoization-for-the-model-emit-stages">§</a>Build::Transaction::Mountain::Model::Cache: content-addressed memoization for the Model emit stages</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Run(Stage, Knowledge, Generated, Outputs, Extra, Directives, Execute)</code>:
+with <code>LAND_REACTOR_BUILD=1</code>, delegates to the registry reactor cache in
+<code>Registry::SettleRegistries::Reactor</code>, keyed by stage name, the
+<code>Knowledge.redb</code> fingerprint, the generator source fingerprint, the extra
+Model input fingerprint (<code>Extra(&amp;Workspace)</code>) and the output slots. On a
+matching record whose output exists with the recorded SHA-256, returns the
+recorded answer without calling <code>Execute</code> and replays the recorded Cargo
+directives. Missing or differing outputs are repaired from the verified
+content-addressed blob; corrupt records, missing or corrupt blobs and lock
+contention fall back to the unchanged <code>Execute</code> path.</li>
+<li><code>Run_Flagged(...)</code>: same, but <code>Execute</code> returns <code>(answer, cacheable)</code>. A
+stage that took a non-emitting fallback returns <code>false</code> and is never
+recorded, so a later hit cannot skip its warning path.</li>
+<li><code>MUST</code> leave the default (env unset) path byte-identical: <code>Run</code> and
+<code>Run_Flagged</code> call <code>Execute</code> directly without reading or writing the cache
+or computing <code>Extra</code>.</li>
+<li><code>Editor_Inputs</code> fingerprints the <code>Lower</code> generator tree that lowers the
+Editor plan; <code>Track_Inputs</code> fingerprints the Track source tree, the
+generated <code>EffectClaims.rs</code> read by its predicates, the generated
+<code>MainThreadOwnership.rs</code> read by the dispatcher’s ownership gate and the
+<code>Lower</code> tree.</li>
+<li>Model records (<code>model-editor.rec</code>, <code>model-track.rec</code>) and blobs share the
+registry cache directory and its lock/collection, so the same eviction and
+concurrency rules apply.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Only <code>EditorModel.rs</code> and <code>TrackModel.rs</code> are memoized; the <code>Verify</code>
+stages are read-only checks and stay uncached.</li>
+<li><code>Track_Inputs</code> hashes every non-test <code>.rs</code> file under
+<code>Element/Mountain/Configuration/Source</code> plus the generated
+<code>EffectClaims.rs</code> and <code>MainThreadOwnership.rs</code>; it is broader than the
+derivation’s declared inputs but guarantees any source edit invalidates
+the key.</li>
+<li>Model outputs are final Eliminate-emitted bytes; a repair writes them
+directly (identical bytes) and does not touch the Eliminate emit manifest.</li>
+</ul>
+<p>Because: lowering the Editor plan and deriving the Track model from the
+Mountain source tree are pure functions of the store, the generator sources
+and the Model input trees, and they dominate the Model stage when those
+inputs did not change.</p>
+</div></details></section></div></main></body></html>

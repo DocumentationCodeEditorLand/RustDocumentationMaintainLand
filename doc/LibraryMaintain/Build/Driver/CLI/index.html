@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Build::Driver::CLI: the configuration-driven build"><title>LibraryMaintain::Build::Driver::CLI - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module CLI</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module CLI</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#builddrivercli-the-configuration-driven-build" title="Build::Driver::CLI: the configuration-driven build">Build::Driver::CLI: the configuration-driven build</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Build::<wbr>Driver</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Build</a>::<wbr><a href="../index.html">Driver</a></div><h1>Module <span>CLI</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Build/Driver/CLI.rs.html#1-220">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="builddrivercli-the-configuration-driven-build"><a class="doc-anchor" href="#builddrivercli-the-configuration-driven-build">§</a>Build::Driver::CLI: the configuration-driven build</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Fn(&amp;Struct, Option&lt;Verb&gt;) -&gt; Type&lt;()&gt;</code>: loads the optional configuration
+(default <code>.vscode/land-config.json</code>; an absent file uses an empty root so
+Route-record profiles still resolve), takes the per-store build lock
+(<code>Build::Transaction::Lock</code>, <code>Target/Build.lock</code>) for a real build (not a
+dry run or a subcommand), dispatches a subcommand or builds the named
+profile, merges the profile environment, resolves the constraint and
+selection when the profile declares features, and starts the legacy child
+build.</li>
+<li><code>Build</code> runs <code>Codegen::Sync</code> before <code>Prepare</code> (skipped on <code>--DryRun</code>) so
+every generated TS mirror is derived by the build itself.</li>
+<li><code>Prepare</code> compiles Wind first (<code>Compile_Wind</code>) and keys the <code>Rest/Tree</code>
+reuse marker on
+<code>Product|LandBundleMode|Wind_IPC_Digest|Rest_Rewrite_Digest|test=&lt;identity&gt;</code>
+(<code>Wind_IPC_Digest</code>, <code>Rest_Rewrite_Digest</code>), where <code>&lt;identity&gt;</code> is the
+normalized <code>LandTestMode</code>/<code>LandTestRoots</code>/<code>LandTestHarness</code> contract
+(<code>Environment::Test_Build</code>), so the Rest tree always bundles the current
+Wind channel tables, the current Rewrite program/polyfill sources and the
+explicit test selection.</li>
+<li><code>Execute(&amp;str, &amp;Configuration::Struct, &amp;HashMap&lt;String, String&gt;, &amp;[String]) -&gt; Type&lt;()&gt;</code>: builds Cocoon (<code>Compile_Cocoon</code>) when the route
+spawns the Cocoon extension host, then starts the <code>Maintain</code> binary with
+<code>Legacy -- &lt;command&gt;</code> and the resolved environment.</li>
+<li><code>MUST</code> a dry run stop before the child process and write no store rows or
+receipts.</li>
+<li><code>MUST</code> the profile environment be merged in layer order: compiler default,
+template, shell when <code>MergeEnvironment</code>, profile, CLI overrides.</li>
+<li>Refuses an unknown profile name when the map lookup is <code>None</code> (mechanism:
+<code>Result</code> via <code>Enum::Refused</code>).</li>
+<li>Refuses a missing subcommand and profile when neither is given (mechanism:
+<code>match</code> and <code>Enum::Refused</code>).</li>
+<li>Refuses a constraint, plan, settle or receipt failure when the store call
+returns <code>Err</code> (mechanism: <code>Result</code> mapped to <code>Enum::Refused</code>).</li>
+<li>Refuses a <code>Rest/Tree</code> junction that is not closed after its producer runs
+when the store exists (mechanism: <code>Result</code> from
+<code>Store::Runtime::Junction::Close::Fn</code>); without a store the producer runs
+directly.</li>
+<li><code>Relevant</code>: whether a key belongs to the build system, read from
+<code>Common::Environment::Keys::Build::Const</code>.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Does not implement the Tauri or Rest build; it resolves a profile and
+invokes the child binaries.</li>
+<li>Does not write the constraint or selection when <code>Target/Knowledge.redb</code> is
+absent.</li>
+<li><code>Resolve</code> honours every <code>Configuration::Output::Format</code> value: <code>Table</code>
+prints the human report, <code>JSON</code> one JSON object and <code>Env</code> sorted shell
+assignments.</li>
+<li>Does not own the build-key vocabulary; <code>Common::Environment::Keys</code> owns
+it.</li>
+<li>Does not select <code>tauri.conf.prod.json</code>: the tracked <code>tauri.conf.json</code> is
+the base config for every build and the per-host <code>--config</code> override
+(<code>TauriConfigOverride</code>) is the effective release and dev shape.</li>
+</ul>
+<p>Implementation detail: <code>Dispatch</code>, <code>Build</code>, <code>VariantBuild</code>, <code>Relevant</code>,
+<code>Web</code>, <code>Server</code>, <code>Prepare</code>, <code>Compile_Cocoon</code> and <code>Rest_Producer</code> are the
+private steps <code>Fn</code> and <code>Execute</code> use; <code>TauriConfigOverride</code>,
+<code>Featureless_Defaults</code>, <code>Publish_Environment</code> and
+<code>Prepare_Embedded_Frontend</code> are <code>pub(crate)</code> and shared with
+<code>Run::Setup::CLI</code> and <code>Run::Lifecycle::Process::Orchestrate</code>;
+<code>List</code>,
+<code>Show</code>, <code>Validate</code>, <code>Resolve</code>, <code>Header</code>, <code>Print</code>, <code>Alias</code>, <code>Command</code>,
+<code>Dual</code>, <code>Overrides</code> and <code>Print_Workbench</code> live in
+<code>Configuration::Profile::CLI</code>; <code>Execute</code> is <code>pub(crate)</code> and is also called
+by <code>Build::Driver::Export</code>.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Compile/index.html" title="mod LibraryMaintain::Build::Driver::CLI::Compile">Compile</a></dt><dd>Build.Driver.CLI.Compile: the Cocoon, Wind and digest compilers</dd><dt><a class="mod" href="Environment/index.html" title="mod LibraryMaintain::Build::Driver::CLI::Environment">Environment</a></dt><dd>Build.Driver.CLI.Environment: the shared build environment helpers</dd><dt><a class="mod" href="Producer/index.html" title="mod LibraryMaintain::Build::Driver::CLI::Producer">Producer</a></dt><dd>Build.Driver.CLI.Producer: the Rest server junction producer</dd><dt><a class="mod" href="Resolve/index.html" title="mod LibraryMaintain::Build::Driver::CLI::Resolve">Resolve</a></dt><dd>Build.Driver.CLI.Resolve: the subcommand dispatch and profile build</dd><dt><a class="mod" href="Size/index.html" title="mod LibraryMaintain::Build::Driver::CLI::Size">Size</a></dt><dd>Build.Driver.CLI.Size: the build size report</dd><dt><a class="mod" href="Stage/index.html" title="mod LibraryMaintain::Build::Driver::CLI::Stage">Stage</a></dt><dd>Build.Driver.CLI.Stage: the prepare, icon, execute and sidecar steps</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn LibraryMaintain::Build::Driver::CLI::Fn">Fn</a></dt><dd>Run one configuration-driven build, or one of its subcommands.</dd></dl></section></div></main></body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Build::Resolution::Route: Maintain Build profiles and overlays mapped onto the single Route record"><title>LibraryMaintain::Build::Resolution::Route - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Route</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Route</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#buildresolutionroute-maintain-build-profiles-and-overlays-mapped-onto-the-single-route-record" title="Build::Resolution::Route: Maintain Build profiles and overlays mapped onto the single Route record">Build::Resolution::Route: Maintain Build profiles and overlays mapped onto the single Route record</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Build::<wbr>Resolution</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Build</a>::<wbr><a href="../index.html">Resolution</a></div><h1>Module <span>Route</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Build/Resolution/Route.rs.html#1-71">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="buildresolutionroute-maintain-build-profiles-and-overlays-mapped-onto-the-single-route-record"><a class="doc-anchor" href="#buildresolutionroute-maintain-build-profiles-and-overlays-mapped-onto-the-single-route-record">§</a>Build::Resolution::Route: Maintain Build profiles and overlays mapped onto the single Route record</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li>Reads the single Route record owned by
+<code>Element/Mountain/Configuration/Source/Route.rs</code> (<code>PRESETS</code> 23, <code>PROFILES</code>
+39, <code>OVERLAYS</code> 13) - nothing is copied or discarded here; a parse failure
+is <code>Enum::Refused</code> naming the file/table.</li>
+<li><code>For_Profile(LandRoot, Profile) -&gt; Option&lt;Route_Row&gt;</code>: maps every profile
+(existing and route profiles) through its preset to a Route/Variant row:
+<code>LandRoute</code> (representative Wind route id <code>R1</code>..<code>R43</code>), <code>Variant</code> (Sky
+shell variant), <code>Pack</code>/<code>Boot</code> (bundled packs), <code>Rest</code> (<code>Product</code> flavour)
+and <code>Overlays</code> (the <code>.env.Land.*</code> overlays the profile loads).</li>
+<li><code>For_Overlay(LandRoot, Overlay) -&gt; Option&lt;Overlay_Row&gt;</code>: maps every
+<code>.env.Land.*</code> overlay to its implied preset row (<code>Bundled</code> -&gt; Bundled) or
+a tier-only row (<code>Preset: None</code>) - every overlay is preserved.</li>
+<li><code>Env_Pairs(&amp;Route_Row)</code> returns the env the build receives: <code>LandRoute</code>,
+<code>LandPreset</code>, <code>Variant</code>, <code>Pack</code>, <code>Boot</code>, <code>Product</code>.</li>
+<li><code>Output::Features</code> returns the real Cargo route gates a preset selects
+(plus <code>DevLog</code> for debug route profiles); the build script uses it only as
+a fallback when no real route feature is active.</li>
+<li><code>Preset_Wind_Route(Preset)</code> maps Mountain’s 23 presets to Wind route ids
+(<code>Bundled</code> R14, <code>Electron</code> R7, <code>Embedded</code> R30, <code>Grove</code> R6, <code>GroveWeb</code> R18,
+<code>Headless</code> R33, <code>IPC</code> R5, <code>Minimal</code> R31, <code>Remote</code> R12, <code>Server</code> R2,
+<code>ServerBrowser</code> R1, <code>ServerNode</code> R33, <code>Sidecar</code> R3, <code>Sky</code> R25, <code>Static</code>
+R4, <code>Worker</code> R10, <code>WorkerBrowser</code> R23, <code>HeadlessWorker</code> R34; unknown names
+fall back to R3).</li>
+<li><code>Shells()</code>/<code>Route_Of(Shell)</code>: read the reflected route shell rows
+(<code>Store::Upstream::RouteShell</code>, rows of <code>Common::RouteShell::Row::Row</code>
+with <code>Origin</code>) from the typed <code>Target/Knowledge.redb</code> store at runtime,
+locating the store from the cwd (<code>../Target/Knowledge.redb</code>,
+<code>Target/Knowledge.redb</code>, <code>../../Target/Knowledge.redb</code>) through a
+<code>OnceLock</code> cache. No JSON fact file is read. <code>Shells()</code> returns the ten
+fact <code>Variant</code>s; <code>Route_Of(Shell)</code> looks up the row by <code>Variant</code> and
+returns its <code>RouteID</code> (e.g. Browser R1, Mountain R3, Node R33). The
+authored lists below are fallback only: when the store is absent,
+unreadable or the table is empty the authored shell list and mapping are
+used and one warning is printed. <code>Build::Resolution::Variant</code> re-exposes
+these names and declares none of its own.</li>
+<li><code>Presets::List()</code>: the Wind route preset names are read from Wind’s
+<code>RoutePresets.ts</code> (<code>Element/Wind/Source/Configuration/Route/Value/ RoutePresets.ts</code>), which carries presets Mountain’s <code>PRESETS</code> omits
+(<code>Legacy</code>, <code>Offline</code>); the authored <code>Presets::Const</code> list is the fallback
+when that source cannot be read.</li>
+<li>Bundled profiles (<code>*-bundled</code>) carry <code>Boot=true</code> and the pack of their
+layout (<code>electron</code>/<code>browser</code>/<code>workbench</code>); <code>debug-bundled-all</code> carries all
+four packs.</li>
+<li><code>EXTRA_PROFILES</code> also preserves Wind’s <code>release-server</code>, <code>release-sidecar</code>
+and <code>release-minimal</code> (in Wind <code>Profiles</code>, not in Mountain <code>PROFILES</code>).</li>
+<li><code>MUST</code> refuse an unknown profile/overlay naming the known names.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Parses the declared tuple tables of <code>Route.rs</code> (string tuples and
+<code>Some("X")</code>/<code>None</code>); it does not compile Mountain.</li>
+<li>Does not read <code>.env.Land*</code> files; overlays are names mapped to rows, the
+env merge stays in <code>Build::Resolution::Variant</code>/<code>Configuration</code>.</li>
+</ul>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Output/index.html" title="mod LibraryMaintain::Build::Resolution::Route::Output">Output</a></dt><dd>Build.Resolution.Route.Output: the Route row output</dd><dt><a class="mod" href="Overlay/index.html" title="mod LibraryMaintain::Build::Resolution::Route::Overlay">Overlay</a></dt><dd>Build.Resolution.Route.Overlay: the overlay-to-row mapping</dd><dt><a class="mod" href="Parse/index.html" title="mod LibraryMaintain::Build::Resolution::Route::Parse">Parse</a></dt><dd>Build.Resolution.Route.Parse: the Route record table parser</dd><dt><a class="mod" href="Preset/index.html" title="mod LibraryMaintain::Build::Resolution::Route::Preset">Preset</a></dt><dd>Build.Resolution.Route.Preset: the route preset and shell mappings</dd><dt><a class="mod" href="Profile/index.html" title="mod LibraryMaintain::Build::Resolution::Route::Profile">Profile</a></dt><dd>Build.Resolution.Route.Profile: the profile-to-row mapping</dd><dt><a class="mod" href="Shell/index.html" title="mod LibraryMaintain::Build::Resolution::Route::Shell">Shell</a></dt><dd>Build.Resolution.Route.Shell: the reflected routeShell fact cache</dd><dt><a class="mod" href="Table/index.html" title="mod LibraryMaintain::Build::Resolution::Route::Table">Table</a></dt><dd>Build.Resolution.Route.Table: the Route record row types</dd></dl></section></div></main></body></html>

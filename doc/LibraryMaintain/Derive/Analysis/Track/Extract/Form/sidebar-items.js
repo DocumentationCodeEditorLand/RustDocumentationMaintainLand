@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Arms","ExprForms","Forms","IsMethod","Literal","Patterns","Text"]};

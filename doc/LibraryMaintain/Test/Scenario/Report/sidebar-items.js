@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Verdict"],"fn":["Create","Finalize","Markdown","Record","Timestamp","Write","Write_Text"],"mod":["Markdown"],"struct":["Report","Scenario_Reference","Step_Result","Summary"]};

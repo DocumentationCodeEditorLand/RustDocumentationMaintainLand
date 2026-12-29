@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Bare","Cargo","Kind","Lock","NPM"],"struct":["Struct"]};

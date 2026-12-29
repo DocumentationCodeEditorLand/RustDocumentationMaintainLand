@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="LanguageAssociations: derived VS Code language-association tables"><title>LibraryMaintain::LanguageAssociations - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module LanguageAssociations</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Language<wbr>Associations</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#languageassociations-derived-vs-code-language-association-tables" title="LanguageAssociations: derived VS Code language-association tables">LanguageAssociations: derived VS Code language-association tables</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Library<wbr>Maintain</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">LibraryMaintain</a></div><h1>Module <span>Language<wbr>Associations</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/LibraryMaintain/LanguageAssociations.rs.html#1-55">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="languageassociations-derived-vs-code-language-association-tables"><a class="doc-anchor" href="#languageassociations-derived-vs-code-language-association-tables">§</a>LanguageAssociations: derived VS Code language-association tables</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Facts</code>: reads the canonical Rest contribution fact
+(<code>Target/Knowledge.redb</code>) and the authored supplemental manifest
+(<code>Element/Mountain/Configuration/LanguageAssociations.json</code>); never
+re-scans upstream <code>package.json</code> manifests.</li>
+<li><code>Model</code>: typed association tables — lowercased extension suffixes, exact
+filenames, filename glob patterns, lowercased aliases and the built-in
+language-id baseline.</li>
+<li><code>Compute</code>: pure normalization over the typed fact rows. Built-in rows keep
+the fact’s canonical order (extension id ascending, manifest language
+order, sorted association lists); supplemental languages are appended;
+equal-length/duplicate ties resolve to the last row in that order,
+mirroring VS Code’s “last registered association wins” rule. A fact row
+without the <code>Filenames</code>/<code>FilenamePatterns</code> keys is refused as incomplete
+with the <code>Rest Fact</code> regeneration instruction.</li>
+<li><code>Render</code>: deterministic Rust projection
+(<code>Element/Mountain/Configuration/Generated/Fact/LanguageAssociations.rs</code>)
+plus its canonical <code>Land.Certificate/1</code> certificate.</li>
+<li><code>Derive::Domain</code>: the <code>Hosted::Derivation::Domain</code> adapter
+(<code>Maintain.LanguageAssociations</code>, version <code>language-associations/1</code>),
+callable through <code>Hosted::Derivation::Machine::{Derive,Emit,Check}</code> and
+the derivation catalog.</li>
+<li><code>Gate</code>: freshness and invariant check consumed by <code>Maintain Gate</code> and
+<code>Maintain LanguageAssociations --Check</code>.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Path associations only: <code>firstLine</code> content detection, user-configured
+<code>files.associations</code> and runtime extension registration outside the
+scanned snapshot are not evaluated here.</li>
+<li>The generated tables are a typed projection for Mountain’s resolver; the
+derivation itself never parses the generated Rust file back.</li>
+</ul>
+<p>Because: Mountain’s built-in extension/filename tables, syntax-highlighting
+aliases and language-id baseline were hand-checked-in copies of VS Code
+manifest data; one derived projection keeps them aligned with the Rest
+contribution fact and the vendored manifests.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Compute/index.html" title="mod LibraryMaintain::LanguageAssociations::Compute">Compute</a></dt><dd>LanguageAssociations::Compute: normalize contribution rows into typed tables</dd><dt><a class="mod" href="Derive/index.html" title="mod LibraryMaintain::LanguageAssociations::Derive">Derive</a></dt><dd>LanguageAssociations::Derive: the shared-derivation domain adapter</dd><dt><a class="mod" href="Facts/index.html" title="mod LibraryMaintain::LanguageAssociations::Facts">Facts</a></dt><dd>LanguageAssociations::Facts: read the canonical language-association inputs</dd><dt><a class="mod" href="Gate/index.html" title="mod LibraryMaintain::LanguageAssociations::Gate">Gate</a></dt><dd>LanguageAssociations::Gate: freshness and invariant gate</dd><dt><a class="mod" href="Model/index.html" title="mod LibraryMaintain::LanguageAssociations::Model">Model</a></dt><dd>LanguageAssociations::Model: typed language-association tables</dd><dt><a class="mod" href="Render/index.html" title="mod LibraryMaintain::LanguageAssociations::Render">Render</a></dt><dd>LanguageAssociations::Render: deterministic Rust projection and certificate</dd></dl></section></div></main></body></html>

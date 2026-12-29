@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Changed","Skipped","Unchanged"],"struct":["Struct"]};

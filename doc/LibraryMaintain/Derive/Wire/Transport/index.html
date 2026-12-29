@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Derive::Transport: derive the transport manifest rows from the source tables"><title>LibraryMaintain::Derive::Wire::Transport - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Transport</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Transport</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#derivetransport-derive-the-transport-manifest-rows-from-the-source-tables" title="Derive::Transport: derive the transport manifest rows from the source tables">Derive::Transport: derive the transport manifest rows from the source tables</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Derive::<wbr>Wire</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Derive</a>::<wbr><a href="../index.html">Wire</a></div><h1>Module <span>Transport</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Derive/Transport.rs.html#1-102">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="derivetransport-derive-the-transport-manifest-rows-from-the-source-tables"><a class="doc-anchor" href="#derivetransport-derive-the-transport-manifest-rows-from-the-source-tables">§</a>Derive::Transport: derive the transport manifest rows from the source tables</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Fn(LandRoot:&amp;Path) -&gt; Type&lt;Project::Model::Struct&gt;</code>: derives one
+transport manifest from the existing source tables, reusing their row
+types and readers instead of a parallel hand list:
+<ul>
+<li><code>Common::IPC::Channel::Enum::All()</code> (588 wires, their priority lane and
+<code>Channel::Route</code>/<code>ChannelStub::Table</code> policy) and
+<code>Common::IPC::SkyEvent::Enum::All()</code> (192 wires);</li>
+<li>the Rest fact tree through <code>Build::Contract::Fact::Read::Fn</code>
+(<code>channels</code>, <code>proxies</code>, <code>services</code>, <code>schemas</code>, <code>surfaces</code>, <code>events</code>,
+<code>commands</code>), with the <code>channels</code> rows resolved against
+<code>ChannelServer::CHANNELS</code>, the <code>proxies</code> rows giving each reverse route
+its <code>ProxyRef</code>, the <code>schemas</code> rows giving its <code>ShapeRef::SchemaID</code>, the
+<code>services</code>/<code>events</code> rows giving each classified channel its service and
+event count, and the <code>surfaces</code>/<code>commands</code> rows classified as inventory
+facts;</li>
+<li><code>Generated/ReverseRoutes.ts</code> through <code>Extract::Entry::Reverse::Fn</code> (688
+rows: 347 notifications and 341 requests over 684 keys);</li>
+<li><code>Generated/Water/RPC.rs</code> through <code>Extract::Entry::WaterRPC::Fn</code> (172
+handlers, 1037 methods, 565 dispatch rows, 3 gaps),
+<code>Generated/Water/Route.rs</code> through <code>Extract::Entry::WaterRoute::Fn</code>
+(every <code>ROUTES</code> row; 176 at HEAD) and the generated
+<code>MainThreadProtocol.ts</code> <code>MainThreadMethodRows</code> through
+<code>Derive::Relay::Source::MainContext</code> (86 shapes with methods, 565
+methods) as the coverage cross-check;</li>
+<li><code>Generated/RPC.rs</code> and <code>Generated/Water.proto</code> of Vine through
+<code>Extract::Entry::VineShapes::Fn</code>/<code>Extract::Entry::ProtoShapes::Fn</code> as
+parity inputs for the Water RPC handler table;</li>
+<li>the typed <code>HandlerRegistry.rs</code> table through
+<code>Extract::Entry::Handlers::Fn</code> (287 rows) and
+<code>Generated/Rest/EffectClaims.rs</code> through <code>Derive::Relay::Source::Claims</code>
+(805 rows);</li>
+<li><code>ChannelServer::Registry::CHANNELS</code> through
+<code>Extract::Entry::ChannelServer::Fn</code> (76 pairs).</li>
+</ul>
+</li>
+<li><code>Entries</code>: one row per IPC channel (588), one per handler-only wire (114),
+one per Sky event (192), one per reverse route (688) and one per Water RPC
+dispatch (565); an IPC row’s <code>Handler</code> is the HandlerRegistry row for its
+wire, or the <code>Unhandled</code> marker when none exists.</li>
+<li><code>Channels</code>: one <code>IPC/&lt;prefix&gt;</code> call channel per Common IPC prefix (98),
+the <code>Reverse</code> duplex channel, and one <code>ExtHostRPC/&lt;Shape&gt;</code> call channel
+per Water RPC handler with method rows (167); a shape with no methods is
+classified, never emitted as an empty channel.</li>
+<li><code>Classified</code>: every source row that is not a manifest row: Water RPC
+gaps/empty shapes, Water route rows, ChannelServer pairs with no IPC
+prefix, ChannelStub rows, Rest channels without a ChannelServer route,
+proxies without a reverse route, surface/command inventory facts,
+MainContext rows without a channel/dispatch row, and effect claims that
+name no manifest row (pattern claims classified by kind, exact claims as
+unreferenced).</li>
+<li><code>MUST</code> refuse a duplicate entry/channel id, an unresolved <code>ChannelID</code> or
+any malformed row: the model is validated with
+<code>Common::Transport::Manifest::Validate::Manifest</code> before it is returned
+(mechanism: <code>Result</code>).</li>
+<li><code>MUST</code> refuse a Vine RPC shape or proto rpc set that differs from the
+Water RPC handler shape set: the three generated tables are one authority
+and drift is an error, never a second manifest row set (mechanism: set
+equality).</li>
+<li>Refuses an unreadable source, a malformed fact, an unparseable table or a
+validation failure as <code>Enum::Manifest</code> naming the cause.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li><code>MainThreadProtocol.ts</code> <code>MainThreadMethodRows</code> is read through
+<code>Derive::Relay::Source::MainContext</code>; its shape/method rows are a
+cross-check, so the ExtHostRPC channel methods come from <code>Water/RPC.rs</code>
+<code>METHODS</code> only and are not duplicated from the MainThreadProtocol table.
+The three Water metadata-only shapes with no methods are handled by the
+Water RPC empty-shape classification, not by this cross-check.</li>
+<li><code>Vine/Generated/RPC.rs</code> and <code>Vine/Generated/Water.proto</code> are parity
+inputs, not a second row source; the manifest’s ExtHostRPC rows come from
+the Water RPC tables they mirror.</li>
+<li>An IPC wire with no HandlerRegistry row is still a manifest row, with the
+<code>Unhandled</code> handler marker; it is not an error.</li>
+<li>Water route rows are route-selection facts, not callable rows; they are
+classified by kind, never emitted as entries.</li>
+<li>A <code>Prefix</code>, <code>Suffix</code> or <code>Gate</code> effect claim cannot name one transport row
+and is classified as a pattern; an exact claim that names no manifest row
+is classified as unreferenced.</li>
+<li>Reads the generated fact/table trees at derivation time; does not
+dispatch, encode or prove a handler executes.</li>
+</ul>
+<p>Because: the manifest is one projection of the tables that already own the
+transport facts, so <code>Codegen::Output::Transport</code>,
+<code>Gate::Check::Surface::Codegen_Check::Fn</code> and the Maintain coverage tests
+compare the same rows.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Extract/index.html" title="mod LibraryMaintain::Derive::Wire::Transport::Extract">Extract</a></dt><dd>Derive::Transport::Extract: the transport source tables read as data</dd><dt><a class="mod" href="Fn/index.html" title="mod LibraryMaintain::Derive::Wire::Transport::Fn">Fn</a></dt><dd>Derive::Transport::Fn: Derive the transport manifest rows from the source tables.</dd><dt><a class="mod" href="Path/index.html" title="mod LibraryMaintain::Derive::Wire::Transport::Path">Path</a></dt><dd>Derive::Transport::Path: the store and generated-table locations the transport derivation reads.</dd><dt><a class="mod" href="Policy/index.html" title="mod LibraryMaintain::Derive::Wire::Transport::Policy">Policy</a></dt><dd>Derive::Transport::Policy: the authored transport spelling and classification policy</dd><dt><a class="mod" href="Project/index.html" title="mod LibraryMaintain::Derive::Wire::Transport::Project">Project</a></dt><dd>Derive::Transport::Project: the derived transport manifest rows</dd></dl></section></div></main></body></html>

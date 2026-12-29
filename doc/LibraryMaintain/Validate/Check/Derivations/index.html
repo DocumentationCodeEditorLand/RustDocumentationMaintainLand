@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validate::Check::Derivations: freshness, coverage and parity of structured derivations"><title>LibraryMaintain::Validate::Check::Derivations - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Derivations</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Derivations</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#validatecheckderivations-freshness-coverage-and-parity-of-structured-derivations" title="Validate::Check::Derivations: freshness, coverage and parity of structured derivations">Validate::Check::Derivations: freshness, coverage and parity of structured derivations</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Validate::<wbr>Check</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Validate</a>::<wbr><a href="../index.html">Check</a></div><h1>Module <span>Derivations</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Validate/Check/Derivations.rs.html#1-1034">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="validatecheckderivations-freshness-coverage-and-parity-of-structured-derivations"><a class="doc-anchor" href="#validatecheckderivations-freshness-coverage-and-parity-of-structured-derivations">§</a>Validate::Check::Derivations: freshness, coverage and parity of structured derivations</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li>Reads <code>Element/Maintain/Configuration/Validate/Derivations.json</code> (Schema
+1), the structured registry of derivations this harness consumes. Nothing
+in this file hardcodes a fact-table, certificate or matrix path.</li>
+<li>Facts: parses <code>Facts.Generator</code> with <code>syn</code> to derive the fact-table names
+emitted by Rest’s <code>FactTable/Tree.rs</code> (<code>Table!("&lt;name&gt;", …)</code> macro
+invocations), then requires <code>&lt;Facts.Directory&gt;/&lt;name&gt;.json</code> to exist and
+parse as JSON for every name. Files above <code>Facts.MaxValueBytes</code> are
+syntax-checked with <code>serde::de::IgnoredAny</code> instead of materialised as a
+<code>Value</code>. <code>Facts.Meta</code> must carry <code>matched</code> (array), <code>scanned</code> and
+<code>skipped</code> (numbers).</li>
+<li>Catalog: the registry’s <code>Catalog</code> section is metadata only (schema tag,
+ledger path and domain count) and is validated against
+<code>crate::Derivation::Catalog</code>; <code>Catalog::Ledger_Findings(Root)</code> enforces
+that every registered domain has exactly one matching row in the published
+<code>DerivedGenerationRegistry</code> rows of <code>Target/Knowledge.redb</code> (producer,
+source, schema, certificate, inputs, outputs, regen, policy, gate).</li>
+<li>Certificates: every catalog domain whose <code>Ledger.Certificate</code> is non-empty
+is checked through one generic canonical path, with no per-domain shape
+table: the typed provider derives through the registered domain, compares
+the committed <code>Land.Certificate/1</code> document with the fresh engine
+certificate through <code>Hosted::Derivation::Drift::Verify_Certificate_With</code>
+(structural <code>Verify</code>, <code>Fresh_With</code>, authority and canonical
+<code>Hosted::Provenance::Emit::JSON</code> equality) and compares every rendered
+artifact with disk through the catalog’s own <code>Check</code>. Findings are typed
+<code>Drift::Finding</code> rows (<code>CertificateDrift</code>, <code>CertificateProblem</code>,
+<code>StaleOutput</code>, <code>MissingOutput</code>, <code>FindingError</code>). The file-level fallback
+(no typed provider) parses the committed certificate at the catalog path
+and runs the same typed <code>Hosted::Certificate::Verify</code>/<code>Fresh</code> checks.</li>
+<li>Profile/feature matrix: compares <code>Plan.Profiles[*].Descriptor</code> with the
+generated <code>Profile_Descriptors.rs</code> entries field by field, requires the
+Plan profile set to equal the descriptor set, requires descriptor
+<code>Features</code> to equal <code>pairings.toml</code> <code>features</code>, and requires every feature
+named by any pairing to be declared by its owning crate (Mountain, or Rest
+for <code>RestReactorBuild</code> on Rest-kind <code>-reactor</code> profiles). The matrix is
+consumed as data, never as a hand-maintained list.</li>
+<li><code>MUST</code> skip cleanly (info) when a registered artifact has not been
+generated yet (for example a fresh checkout before <code>Maintain FactKeys</code>).</li>
+<li><code>MUST NOT</code> write; this validator only reads and compares.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>A missing optional derivation is reported as info; a present but stale or
+malformed derivation is an error.</li>
+<li><code>Run</code> uses the typed <code>Validate::Derivation::Shared</code> provider when the Land
+root resolves; <code>Run_With(…, None)</code> is the file-level fallback. The
+profile-matrix parity still reads the generated descriptor/pairings files
+as data (the typed matrix report owns the same comparison).</li>
+</ul>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Run.html" title="fn LibraryMaintain::Validate::Check::Derivations::Run">Run</a></dt><dd>Run the structured-derivation checks through the shared-Deriver seam when
+one is wired, otherwise through the serialized artifacts.</dd><dt><a class="fn" href="fn.Run_With.html" title="fn LibraryMaintain::Validate::Check::Derivations::Run_With">Run_<wbr>With</a></dt><dd>Run the structured-derivation checks with an explicit typed provider.</dd></dl></section></div></main></body></html>

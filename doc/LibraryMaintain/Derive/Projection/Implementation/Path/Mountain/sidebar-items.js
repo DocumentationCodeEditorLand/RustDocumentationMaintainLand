@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["DispatchMatch","EffectClaims","HandlerRegistry","InvokeCommand","RoutePresets","Tile","TrackModel","TransportManifest"]};

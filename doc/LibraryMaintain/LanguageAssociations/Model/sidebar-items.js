@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Output_Schema","Supplemental_Schema"],"struct":["AliasRow","Counts","ExtensionRow","FilenameRow","Finding","InputDigest","Output","PatternRow"]};

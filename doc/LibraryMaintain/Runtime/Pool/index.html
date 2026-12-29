@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Runtime::Pool: the executors every parallel pass shares"><title>LibraryMaintain::Runtime::Pool - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Pool</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Pool</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#runtimepool-the-executors-every-parallel-pass-shares" title="Runtime::Pool: the executors every parallel pass shares">Runtime::Pool: the executors every parallel pass shares</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Runtime</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">LibraryMaintain</a>::<wbr><a href="../index.html">Runtime</a></div><h1>Module <span>Pool</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/LibraryMaintain/Runtime/Pool.rs.html#1-59">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="runtimepool-the-executors-every-parallel-pass-shares"><a class="doc-anchor" href="#runtimepool-the-executors-every-parallel-pass-shares">§</a>Runtime::Pool: the executors every parallel pass shares</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Ordered::Fn::Fn(Items:&amp;[Item], Work:Work) -&gt; Type&lt;Vec&lt;Out&gt;&gt;</code>: run CPU or
+file work on the rayon pool, preserving input order and returning the
+first error in input order.</li>
+<li><code>Ordered::Each::Fn(Items:&amp;[Item], Work:Work) -&gt; Result&lt;Vec&lt;Out&gt;, Cause&gt;</code>:
+the same ordered executor for a work closure with its own error type.</li>
+<li><code>Blocking::Async::Fn(Items:Vec&lt;Item&gt;, Work:Arc&lt;Work&gt;) -&gt; Type&lt;Vec&lt;Out&gt;&gt;</code>:
+run blocking work on the tokio blocking pool with <code>Capacity::Limit::Fn</code>
+workers.</li>
+<li><code>Blocking::Within::Fn(Items:Vec&lt;Item&gt;, Work:Arc&lt;Work&gt;, Workers:usize) -&gt; Type&lt;Vec&lt;Out&gt;&gt;</code>: run blocking work on at most <code>Workers</code> workers, clamped
+to at least one and at most <code>Items.len()</code>, preserving input order.</li>
+<li><code>Capacity::Workers::Fn() -&gt; usize</code>: the worker limit: <code>MAINTAIN_WORKERS</code>
+when it parses to a positive integer, else the machine’s available
+parallelism, else 1.</li>
+<li><code>MUST</code> preserve input order in every returned <code>Vec</code> (mechanism: ordered
+<code>collect</code> in <code>Ordered::Fn::Fn</code>/<code>Ordered::Each::Fn</code> and index-addressed
+<code>Slots</code> in <code>Blocking::Within::Fn</code>).</li>
+<li><code>MUST</code> report an error after the workers join rather than drop it;
+<code>Ordered::Fn::Fn</code>/<code>Ordered::Each::Fn</code> return the first failure in input
+order and <code>Blocking::Within::Fn</code> returns a failure recorded in <code>Failure</code>
+(mechanism: <code>Result</code> and the <code>Failure</code> mutex).</li>
+<li><code>MUST</code> size the rayon and tokio pools once from <code>Capacity::Limit::Fn</code>
+(mechanism: <code>OnceLock</code>).</li>
+<li><code>MUST</code> give every rayon worker a 64 MiB stack (mechanism:
+<code>Capacity::Stack::Const</code>): parsing a deeply nested source recurses past
+the 2 MiB default only when the whole tree is walked on the pool.</li>
+<li><code>MUST</code> run sequentially when the rayon pool cannot be built (mechanism:
+the <code>None</code> arm of <code>match Capacity::Rayon::Fn()</code> in <code>Ordered::Fn::Fn</code> and
+<code>Ordered::Each::Fn</code>).</li>
+<li><code>MUST</code> return <code>Err(Enum::Refused)</code> when the tokio runtime is unavailable
+or a slot is missing or poisoned (mechanism: <code>M!(Let_Some(...))</code> and the
+slot <code>match</code> arms).</li>
+<li>Refuses unbounded threads: workers are bounded by <code>Capacity::Limit::Fn</code> or
+the passed <code>Workers</code> (mechanism: <code>ThreadPoolBuilder::num_threads</code>,
+<code>worker_threads</code> and the <code>Workers</code> loop).</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Does not guarantee which failure <code>Blocking::Within::Fn</code> reports when
+several workers fail; it stores whichever error last locks <code>Failure</code>.</li>
+<li>Does not cancel other workers after one item fails in
+<code>Blocking::Within::Fn</code>; the failing worker stops and the others keep
+draining the queue.</li>
+<li>Does not bound memory: <code>Blocking::Within::Fn</code> keeps every item clone and
+output slot in memory for the whole batch.</li>
+</ul>
+<p>Implementation detail: <code>Capacity::{Limit,Machine,Rayon,Runtime}</code> and
+<code>Capacity::Stack</code> are the private pool helpers shared by the ordered and
+blocking executors and <code>Capacity::Workers</code>.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Blocking/index.html" title="mod LibraryMaintain::Runtime::Pool::Blocking">Blocking</a></dt><dd>Runtime::Pool::Blocking: the tokio blocking executors</dd><dt><a class="mod" href="Capacity/index.html" title="mod LibraryMaintain::Runtime::Pool::Capacity">Capacity</a></dt><dd>Runtime::Pool::Capacity: the worker limit and the sized pools</dd><dt><a class="mod" href="Ordered/index.html" title="mod LibraryMaintain::Runtime::Pool::Ordered">Ordered</a></dt><dd>Runtime::Pool::Ordered: the ordered rayon executors</dd></dl></section></div></main></body></html>

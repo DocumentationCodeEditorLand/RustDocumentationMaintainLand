@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Artifact","Finding","Owner","Row"],"struct":["Struct"]};

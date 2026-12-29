@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["DeadBranches_JSON","DecideOne","DecideProfiles","Defines_JSON","InvalidTiers_JSON","Is_Host_Tier","ReachableSidesOf","ResolveHostOf","ResolveSharedDefines"],"struct":["DeadBranch","Decision","Decisions","InvalidTier","VariantDecision"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["All_Caps_Improper","Baseline_Relative","Internal_Mappings","Registry_Mappings"],"fn":["Find_Improper","Normalize","Run","Scan","Scan_Text","Valid"],"struct":["Counts"]};

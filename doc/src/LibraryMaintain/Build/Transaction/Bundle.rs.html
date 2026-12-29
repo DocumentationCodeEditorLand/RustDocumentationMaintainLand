@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element\Maintain\Configuration\Source\Build\Transaction\Bundle.rs`."><title>Bundle.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">LibraryMaintain\Build\Transaction/</div>Bundle.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Build::Transaction::Bundle: the Rest workbench bundle handoff
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! ## Contract
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! - `Request`: the `land.rest.bundle.request.v1` document written to
+<a href=#6 id=6 data-nosnippet>6</a>//!   `Element/Rest/Target/Bundle/request-&lt;buildID&gt;.json`.
+<a href=#7 id=7 data-nosnippet>7</a>//! - `Ensure(LandRoot, Decision, Environment, Rest, Release) -&gt; Type&lt;Handoff&gt;`:
+<a href=#8 id=8 data-nosnippet>8</a>//!   computes the compiled Rest source digest and request cache key, writes the
+<a href=#9 id=9 data-nosnippet>9</a>//!   request, runs `Rest WorkbenchBundle --Request &lt;path&gt; --Out
+<a href=#10 id=10 data-nosnippet>10</a>//!   Element/Rest/Target/Bundle/&lt;buildID&gt;/&lt;variant&gt;`, validates the emitted
+<a href=#11 id=11 data-nosnippet>11</a>//!   manifest's schema, base, files, sha256 hashes, entry and runtime root,
+<a href=#12 id=12 data-nosnippet>12</a>//!   inserts `LAND_REST_BUNDLE_MANIFEST`, `LAND_REST_BUNDLE_DIR`,
+<a href=#13 id=13 data-nosnippet>13</a>//!   `LAND_REST_BUNDLE_VARIANT`, `LAND_REST_BUNDLE_BASE`,
+<a href=#14 id=14 data-nosnippet>14</a>//!   `LAND_REST_BUNDLE_BUILD_ID` and the cache/manifest digests into
+<a href=#15 id=15 data-nosnippet>15</a>//!   `Environment`, and returns the handoff.
+<a href=#16 id=16 data-nosnippet>16</a>//! - `Cache`: with `LAND_REACTOR_BUILD=1`, `Ensure` routes the Rest invocation
+<a href=#17 id=17 data-nosnippet>17</a>//!   and manifest validation through `Cache::Run::Fn`, which skips the Rest
+<a href=#18 id=18 data-nosnippet>18</a>//!   bundler when the request fingerprint and validated manifest still match,
+<a href=#19 id=19 data-nosnippet>19</a>//!   repairs missing or altered outputs from content-addressed blobs, and
+<a href=#20 id=20 data-nosnippet>20</a>//!   otherwise runs the unchanged stage and records the marker. With the env
+<a href=#21 id=21 data-nosnippet>21</a>//!   unset the cache is bypassed and the path is unchanged.
+<a href=#22 id=22 data-nosnippet>22</a>//! - `MUST` refuse a non-bundled decision, a missing compiled Rest tree, a
+<a href=#23 id=23 data-nosnippet>23</a>//!   non-zero Rest exit, an unknown manifest schema, a missing or mismatched
+<a href=#24 id=24 data-nosnippet>24</a>//!   file/hash, and a missing or unlisted entry (mechanism: `Result` and the
+<a href=#25 id=25 data-nosnippet>25</a>//!   validation helpers).
+<a href=#26 id=26 data-nosnippet>26</a>//! - `MUST` require, in bundled mode, a manifest `base` equal to the plan base
+<a href=#27 id=27 data-nosnippet>27</a>//!   and a safe `runtime.vscodeFileRoot` under that base (mechanism:
+<a href=#28 id=28 data-nosnippet>28</a>//!   `Validate_Manifest` and `Safe_URL_Path`).
+<a href=#29 id=29 data-nosnippet>29</a>//! - `MUST` pass the same request and output paths to Rest that the request
+<a href=#30 id=30 data-nosnippet>30</a>//!   names (mechanism: `Request_Path`, `Out_Dir`).
+<a href=#31 id=31 data-nosnippet>31</a>//!
+<a href=#32 id=32 data-nosnippet>32</a>//! ## Limits
+<a href=#33 id=33 data-nosnippet>33</a>//!
+<a href=#34 id=34 data-nosnippet>34</a>//! - Does not implement Rest's compiler, graph plan or bundler; it invokes the
+<a href=#35 id=35 data-nosnippet>35</a>//!   Rest binary and validates its manifest.
+<a href=#36 id=36 data-nosnippet>36</a>//! - Does not scan entry/chunk text for undeclared `/Static/Application/vs/**`
+<a href=#37 id=37 data-nosnippet>37</a>//!   imports beyond the manifest's `runtime.vscodeFileRoot` check; Rest owns
+<a href=#38 id=38 data-nosnippet>38</a>//!   the bundle graph.
+<a href=#39 id=39 data-nosnippet>39</a>//! - Does not require the optional receipt file; the manifest is the handoff
+<a href=#40 id=40 data-nosnippet>40</a>//!   Sky consumes.
+<a href=#41 id=41 data-nosnippet>41</a>//!
+<a href=#42 id=42 data-nosnippet>42</a>//! Because: the Rest–Sky protocol makes Maintain the validator between Rest's
+<a href=#43 id=43 data-nosnippet>43</a>//! atomic publish and Sky's page build, so one module owns the request, the
+<a href=#44 id=44 data-nosnippet>44</a>//! Rest invocation, the manifest checks and the explicit environment handoff.
+<a href=#45 id=45 data-nosnippet>45</a>
+<a href=#46 id=46 data-nosnippet>46</a></span><span class="kw">pub mod </span>Contract;
+<a href=#47 id=47 data-nosnippet>47</a>
+<a href=#48 id=48 data-nosnippet>48</a><span class="kw">pub mod </span>Handoff;
+<a href=#49 id=49 data-nosnippet>49</a>
+<a href=#50 id=50 data-nosnippet>50</a><span class="kw">pub mod </span>Cache;
+</code></pre></div></section></main></body></html>

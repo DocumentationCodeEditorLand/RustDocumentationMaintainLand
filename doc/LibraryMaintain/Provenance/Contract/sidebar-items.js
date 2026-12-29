@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Digest_Algorithm","Domain_ID","Domain_Version","Generator","Ledger_Relative","Manifest_Relative","Manifest_Schema","Regen_Command"],"fn":["Certificate_Policy_Allowed","Expected_Certificate_Policy","Expected_Policy","Is_Build_Only","Policy_Allowed"]};

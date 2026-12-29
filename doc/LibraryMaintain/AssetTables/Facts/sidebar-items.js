@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Codicon_Library_Path","Codicon_Metadata_Path","Contribution_Path","Editor_Extensions_Path","Gallery_Keys","Gallery_Product_Path","Icon_Source_Directory","MIME_Path"],"fn":["Fn","NLS_Paths"],"struct":["ContributionFact","InputFacts","ManifestExtension","ThemeContribution"]};

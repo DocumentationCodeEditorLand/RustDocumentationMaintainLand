@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Update::Planning::Plan::Run::Build: build the plan one mode decides"><title>LibraryMaintain::Update::Planning::Plan::Run::Build - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../../../" data-static-root-path="../../../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Build</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Build</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#updateplanningplanrunbuild-build-the-plan-one-mode-decides" title="Update::Planning::Plan::Run::Build: build the plan one mode decides">Update::Planning::Plan::Run::Build: build the plan one mode decides</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Update::<wbr>Planning::<wbr>Plan::<wbr>Run</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../../../index.html">LibraryMaintain</a>::<wbr><a href="../../../../index.html">Update</a>::<wbr><a href="../../../index.html">Planning</a>::<wbr><a href="../../index.html">Plan</a>::<wbr><a href="../index.html">Run</a></div><h1>Module <span>Build</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../../../src/LibraryMaintain/Update/Planning/Plan/Run/Build.rs.html#1-170">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="updateplanningplanrunbuild-build-the-plan-one-mode-decides"><a class="doc-anchor" href="#updateplanningplanrunbuild-build-the-plan-one-mode-decides">§</a>Update::Planning::Plan::Run::Build: build the plan one mode decides</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Fn(&lt;LandRoot&gt;, &lt;Resolved&gt;, &lt;Targets&gt;, &lt;Ecosystem&gt;, &lt;Intent&gt;) -&gt; Type&lt;Plan::Struct&gt;</code>: builds the ordered actions, refusals and notes one
+mode and one intent decide, reading the manifests, the lock file and the
+policy.</li>
+<li><code>MUST</code> read only: a plan names writes and never performs one (mechanism:
+no write call in this file).</li>
+<li><code>MUST</code> take modes from <code>Policy::Mode::Enum</code> and intents from
+<code>Intent::Enum</code>, never a string (mechanism: parameter types).</li>
+<li><code>MUST</code> record every entry seen and left alone as a <code>Refusal::Struct</code> with
+its reason (mechanism: <code>Util::Record::Fn</code> calls <code>Refuse::Fn</code>).</li>
+<li><code>MUST</code> take a chained dependency’s version from <code>registry.effectiveLatest</code>
+or leave it alone with a note (mechanism:
+<code>Manifest::Cargo::Governed::Fn</code>).</li>
+<li><code>MUST</code> push <code>cargo update</code> after <code>cargo upgrade</code> so the lock file is not
+left stale (mechanism: <code>Plan::Rewrite::Fn</code> pushes both actions).</li>
+<li><code>MUST NOT</code> touch npm in <code>defined</code> mode: a note says <code>--mode latest</code> is the
+only path to a rewrite (mechanism: <code>Write::Writes::Fn</code> early return).</li>
+<li>Refuses <code>Write::Pin::Fn</code> under <code>outdated</code>: returns <code>Enum::Refused</code> because
+that mode writes nothing (mechanism: <code>Result</code>).</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Does not write or execute anything; <code>Apply</code> carries out the plan.</li>
+<li>Does not support writing Python manifests; a Python tree is report-only
+unless <code>uv</code> is the manager.</li>
+<li>Does not guarantee <code>cargo upgrade --exclude</code> is honoured by older
+cargo-edit; a rejected Cargo entry outside <code>Dependency/</code> is restored by a
+write after the command (second fence).</li>
+</ul>
+<p>Implementation detail: <code>cargo upgrade</code> has no exclude flag on older
+cargo-edit, and the comma form is ignored on every version, so a
+rejected crate is also put back by a write after the command runs. That
+write is the second fence behind the <code>--exclude</code> pairs, not a duplicate
+of them.</p>
+<p>Implementation detail: <code>Plan::Refresh::Fn</code>, <code>Plan::Rewrite::Fn</code>,
+<code>Plan::Upgrade::Fn</code>, <code>Plan::Ncu::Fn</code>, <code>Write::Writes::Fn</code>,
+<code>Write::CargoSide::Fn</code>, <code>Manifest::Cargo::Install::Fn</code>,
+<code>Manifest::Cargo::Pinned::Fn</code>, <code>Write::CargoWrites::Fn</code>, <code>Write::Pin::Fn</code>,
+<code>Manifest::Cargo::Governed::Fn</code>, <code>Manifest::Ecosystem::NPMWrites::Fn</code>,
+<code>Manifest::Ecosystem::Python::Fn</code>, <code>Manifest::Ecosystem::Verify::Fn</code>,
+<code>Util::Owners::Fn</code>, <code>Util::Of::Fn</code>, <code>Util::Record::Fn</code> and <code>Util::Need::Fn</code>
+are the arms of one decision - which writes Land performs itself - and each
+is named for the question it answers instead of being exported, because no
+other module may plan a write of its own.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Manifest/index.html" title="mod LibraryMaintain::Update::Planning::Plan::Run::Build::Manifest">Manifest</a></dt><dd>Update::Planning::Plan::Run::Build::Manifest: Manifest leaves</dd><dt><a class="mod" href="Plan/index.html" title="mod LibraryMaintain::Update::Planning::Plan::Run::Build::Plan">Plan</a></dt><dd>Update::Planning::Plan::Run::Build::Plan: Plan leaves</dd><dt><a class="mod" href="Util/index.html" title="mod LibraryMaintain::Update::Planning::Plan::Run::Build::Util">Util</a></dt><dd>Update::Planning::Plan::Run::Build::Util: Util leaves</dd><dt><a class="mod" href="Write/index.html" title="mod LibraryMaintain::Update::Planning::Plan::Run::Build::Write">Write</a></dt><dd>Update::Planning::Plan::Run::Build::Write: Write leaves</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn LibraryMaintain::Update::Planning::Plan::Run::Build::Fn">Fn</a></dt><dd>Build the plan one mode and one intent decide, reading the manifests.</dd></dl></section></div></main></body></html>

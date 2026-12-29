@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Check","Fn","Projected_Texts","Projection_Texts"]};

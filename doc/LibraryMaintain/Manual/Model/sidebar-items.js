@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["Catalog","Dimensions","Flavor","IconEntry","Preset","Profile","Shell"]};

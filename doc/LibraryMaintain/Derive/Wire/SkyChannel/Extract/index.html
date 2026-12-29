@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Derive::SkyChannel::Extract: channel call sites read from syntax"><title>LibraryMaintain::Derive::Wire::SkyChannel::Extract - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../../" data-static-root-path="../../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Extract</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Extract</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#deriveskychannelextract-channel-call-sites-read-from-syntax" title="Derive::SkyChannel::Extract: channel call sites read from syntax">Derive::SkyChannel::Extract: channel call sites read from syntax</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Derive::<wbr>Wire::<wbr>SkyChannel</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../../index.html">LibraryMaintain</a>::<wbr><a href="../../../index.html">Derive</a>::<wbr><a href="../../index.html">Wire</a>::<wbr><a href="../index.html">SkyChannel</a></div><h1>Module <span>Extract</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../../src/LibraryMaintain/Derive/SkyChannel/Extract.rs.html#1-142">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="deriveskychannelextract-channel-call-sites-read-from-syntax"><a class="doc-anchor" href="#deriveskychannelextract-channel-call-sites-read-from-syntax">§</a>Derive::SkyChannel::Extract: channel call sites read from syntax</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Rust(Text:&amp;str, Path:&amp;str, Events:&amp;[Event::Struct]) -&gt; Result&lt;Vec&lt;Emit::Struct&gt;, Vec&lt;String&gt;&gt;</code>: parses one Rust module and
+returns every call whose callee is <code>Emit*</code>/<code>emit</code>/<code>emit_str</code> (channel is
+the first argument), <code>emit_to</code> (the target is the first argument and the
+channel is the second argument), <code>LogSkyEmit</code> (channel is the second
+argument) or <code>SendNotification::Fn</code>/<code>RelayToSky::Fn</code> (channel is the
+second argument), an <code>Emit*</code> helper whose first argument does not resolve
+to a wire and whose second argument does (the <code>EmitSky(handle, channel, payload)</code> shape), or a <code>LogSkyEmit</code> whose channel is a tuple-destructured
+binding (<code>let (Channel, Payload) = Helper(...)</code> where <code>Helper</code> is a
+function in the same module returning a tuple whose first element
+resolves, or an <code>Option</code>/<code>Result</code> of that tuple through <code>Some</code>/<code>Ok</code>,
+<code>match</code>, block or <code>?</code>), whose channel resolves to a <code>sky://</code> wire: a
+string literal, a <code>SkyEvent::Enum::&lt;Variant&gt;.AsStr()</code> path resolved
+through <code>Events</code> (optionally wrapped in <code>.to_string()</code>/<code>.to_owned()</code>), a
+local <code>let</code> binding or a module-level <code>const</code> to one of those, a local
+function’s tuple first element (or the first element of a tuple
+expression), a <code>match</code> expression whose every arm resolves to a <code>sky://</code>
+wire (each arm’s wire is recorded), or a <code>format!</code> whose template starts
+with <code>sky://</code> and whose literal prefix before the first <code>{</code> matches one or
+more <code>Events</code> wires (each matching wire is recorded, narrowed to the
+suffix literals named in the module when any match), in source order.</li>
+<li><code>Rust</code> ignores a module whose leading doc header carries <code>//! ## Legacy</code>
+(an unreachable legacy handler is not provenance) and records a
+module-level <code>const EVENT</code> whose initializer resolves to a <code>sky://</code> wire
+as one emit row for that file.</li>
+<li><code>Rust</code> narrows a <code>format!</code> channel prefix to the suffix literals named in
+the same module (doc comments included) when at least one names an
+<code>Events</code> wire suffix, and otherwise falls back to every <code>Events</code> wire
+sharing the prefix.</li>
+<li><code>Legacy(Text:&amp;str) -&gt; bool</code> reports whether a module’s leading doc header
+carries <code>//! ## Legacy</code>; <code>Rust</code>, <code>Helpers</code> and the generator’s
+<code>SendUserInterfaceRequest</code> scan use it to exclude legacy modules.</li>
+<li><code>Helpers(Text:&amp;str, Path:&amp;str) -&gt; Result&lt;Vec&lt;Helper&gt;, Vec&lt;String&gt;&gt;</code>:
+parses one Rust module and returns every <code>...::&lt;Module&gt;::Fn</code> path
+reference with at least two module segments (a call callee or a
+function-pointer table entry), in source order; it descends into macro
+token groups whose tokens parse as a block or match arms.</li>
+<li><code>Resolve(Emits:&amp;[Emit::Struct], Helpers:&amp;[Helper]) -&gt; Vec&lt;Emit::Struct&gt;</code>:
+adds one emit row per helper reference whose module path suffix (at least
+two segments, longest suffix first) matches the module path of a scanned
+file that emits a wire, so the live caller file is recorded in
+<code>EmittedFrom</code>.</li>
+<li><code>TypeScript(Text:&amp;str, Path:&amp;str, Events:&amp;[Event::Struct]) -&gt; Result&lt;Vec&lt;Listen::Struct&gt;, Vec&lt;String&gt;&gt;</code>: parses one TypeScript module
+and returns every <code>listen</code>/<code>Register</code> call with a <code>sky://</code> string literal
+plus every <code>SkyEvent.&lt;Variant&gt;</code> member resolved through <code>Events</code>, in
+source order.</li>
+<li><code>Join(Emits:&amp;[Emit::Struct], Listens:&amp;[Listen::Struct]) -&gt; Vec&lt;Channel::Struct&gt;</code>: folds both sides into one row per channel, in
+wire-name order (<code>BBTreeMap</code>), keeping the emitter files in input order
+and listing each emitting file once.</li>
+<li><code>MUST</code> match the callee by its identifier, never by a substring of the
+file text (mechanism: <code>syn</code> and OXC visitors).</li>
+<li><code>MUST</code> ignore comments and string contents that are not call arguments
+(mechanism: the parsed AST has no comments and only typed arguments).</li>
+<li>Refuses a source that does not parse with <code>Err(Vec&lt;String&gt;)</code> prefixed with
+<code>Path</code> (mechanism: <code>syn::parse_file</code> and <code>Editor::Parse::Fn::Fn</code>).</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li><code>Rust</code> recognises a callee path by its last segment; a macro or a function
+pointer that emits the channel is invisible.</li>
+<li><code>Rust</code> accepts a method call (<code>self.emit(...)</code>, <code>handle.emit_to(...)</code>) and
+a free/path call (<code>Host.EmitToRenderer(...)</code>), not a call whose argument
+is a parameter passed into the function; <code>emit_to</code> is read with its target
+at index 0 and its channel at index 1 (a UFCS <code>Emitter::emit_to(&amp;handle, target, channel, payload)</code> call has its channel at index 2), and
+<code>LogSkyEmit</code>, <code>SendNotification::Fn</code> and <code>RelayToSky::Fn</code> are the other
+wrappers whose channel argument is read.</li>
+<li><code>Rust</code> reads only the literal text before the first <code>{</code> of a <code>format!</code>
+template; it does not evaluate the arguments, so a suffix that picks one
+concrete event records every <code>Events</code> wire sharing the prefix, and a
+template whose prefix is exactly <code>sky://</code> is ignored.</li>
+<li><code>Rust</code> resolves <code>SkyEvent::Enum::&lt;Variant&gt;</code> only when <code>Events</code> carries the
+variant; an unknown variant yields no emit row rather than a guess.</li>
+<li><code>Rust</code> resolves an <code>Emit*</code> helper’s channel at argument index 1 only when
+argument index 0 does not resolve to a <code>sky://</code> wire; a helper whose
+channel sits at a later index, or whose arguments are reordered, is
+invisible.</li>
+<li><code>Rust</code> resolves a tuple-returning helper only when it is defined in the
+same module, returns a tuple as the block’s last expression, and its first
+element is one of the forms above; a helper in another module or one that
+returns a named struct or binds the tuple before returning is invisible.</li>
+<li><code>Rust</code> narrows a <code>format!</code> suffix only from string literals in the same
+module; a suffix supplied only by a caller or built at run time is not
+recovered (the fallback covers a module with no matching suffix literal),
+and a suffix literal named only in a doc comment counts as a candidate.</li>
+<li><code>Rust</code> tracks a local <code>let</code> binding only inside the block that declares
+it, and does not follow a rebinding or a mutation. A <code>const</code> is resolved
+by its initializer across the whole file, but only when that initializer
+itself resolves to a literal, an event-table variant, a <code>format!</code> template
+or another resolvable <code>const</code>; a <code>const</code> built by a call or a macro other
+than <code>format!</code> is invisible. A <code>match</code> expression is resolved only when
+every arm’s body resolves to a <code>sky://</code> target; an arm with a guard, a
+block or a non-<code>sky://</code> body is skipped, so a match mixing sky and non-sky
+arms records only the sky arms.</li>
+<li><code>Rust</code> descends into macro tokens: the whole invocation token stream and
+each token group are tried as a block, a match-arm list or a parenthesized
+expression list (<code>Compositional::Trigger!</code>, <code>Compositional::Lookup!</code>,
+<code>effect!</code>, <code>assert_eq!</code>, <code>assert!</code>), so an emit call nested in an
+expression macro’s argument list is read with the enclosing local <code>let</code>
+bindings still in scope. A group whose DSL tokens parse as none of those
+is descended token by token and its non-Rust tokens are skipped, so a call
+written in a wholly non-Rust macro grammar can still be missed.</li>
+<li><code>TypeScript</code> resolves <code>SkyEvent.&lt;Variant&gt;</code> only when <code>Events</code> carries the
+variant; an unknown variant yields no listener row rather than a guess.</li>
+<li><code>TypeScript</code> does not follow aliases (<code>const E = SkyEvent</code>) or computed
+member access (<code>SkyEvent[Name]</code>).</li>
+<li><code>Helpers</code> resolves a <code>::Fn</code> reference only against the scanned files’
+module paths (the path after <code>Configuration/Source/</code>, without <code>.rs</code>, with
+<code>::</code> separators); a reference with fewer than two module segments, to a
+module outside the scanned tree or to a module with no emit is invisible.
+<code>Resolve</code> treats every matching path reference as a possible call,
+including a function-pointer table entry or a path that never executes; it
+does not evaluate conditions or call graphs.</li>
+<li><code>Join</code> does not prove a listener is installed; a syntactic use is the
+evidence it records.</li>
+</ul>
+<p>Cohesive mechanism: the two visitors, <code>MacroTokens</code> and <code>Join</code> are one
+derivation of the channel set from its call sites; the private <code>Emitter</code>,
+<code>Notify</code>, <code>Target</code>, <code>Resolve</code>, <code>Format</code>, <code>Visit_Group</code>, <code>CallName</code>,
+<code>FirstArgument</code> and <code>Event</code> helpers serve those passes alone.
+<code>Collect_Tuples</code> resolves the tuple-returning helper bindings
+<code>Resolve_Expression</code> reads; <code>Helpers</code>, <code>HelperMacroTokens</code>, <code>Resolve</code>,
+<code>Module_Key</code> and <code>Common_Suffix</code> read and resolve live helper callers.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Emit/index.html" title="mod LibraryMaintain::Derive::Wire::SkyChannel::Extract::Emit">Emit</a></dt><dd>Derive::SkyChannel::Extract::Emit: the Rust emit call sites and the targets they resolve to.</dd><dt><a class="mod" href="Helper/index.html" title="mod LibraryMaintain::Derive::Wire::SkyChannel::Extract::Helper">Helper</a></dt><dd>Derive::SkyChannel::Extract::Helper: the <code>...::&lt;Module&gt;::Fn</code> helper references and their resolution.</dd><dt><a class="mod" href="Join/index.html" title="mod LibraryMaintain::Derive::Wire::SkyChannel::Extract::Join">Join</a></dt><dd>Derive::SkyChannel::Extract::Join: Fold the emitter and listener rows into one row per channel.</dd><dt><a class="mod" href="Listen/index.html" title="mod LibraryMaintain::Derive::Wire::SkyChannel::Extract::Listen">Listen</a></dt><dd>Derive::SkyChannel::Extract::Listen: the TypeScript listener uses read from syntax.</dd></dl></section></div></main></body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Build::Transaction::Bundle::Cache: content-addressed skip cache for the workbench bundle stage"><title>LibraryMaintain::Build::Transaction::Bundle::Cache - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../../" data-static-root-path="../../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Cache</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Cache</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#buildtransactionbundlecache-content-addressed-skip-cache-for-the-workbench-bundle-stage" title="Build::Transaction::Bundle::Cache: content-addressed skip cache for the workbench bundle stage">Build::Transaction::Bundle::Cache: content-addressed skip cache for the workbench bundle stage</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Build::<wbr>Transaction::<wbr>Bundle</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../../index.html">LibraryMaintain</a>::<wbr><a href="../../../index.html">Build</a>::<wbr><a href="../../index.html">Transaction</a>::<wbr><a href="../index.html">Bundle</a></div><h1>Module <span>Cache</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../../src/LibraryMaintain/Build/Transaction/Bundle/Cache.rs.html#1-85">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="buildtransactionbundlecache-content-addressed-skip-cache-for-the-workbench-bundle-stage"><a class="doc-anchor" href="#buildtransactionbundlecache-content-addressed-skip-cache-for-the-workbench-bundle-stage">§</a>Build::Transaction::Bundle::Cache: content-addressed skip cache for the workbench bundle stage</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Run::Fn(Root, Request, Out_Dir, Out_Rel, Generator, Env, Full, Validate)</code>: with <code>LAND_REACTOR_BUILD=1</code>, computes a content fingerprint
+over the bundle stage inputs (<code>Fingerprint</code>: the request document, the
+resolved bundle-shaping environment and the Rest generator binary’s
+size/mtime), and when the recorded marker for that fingerprint still
+matches the output manifest digest (<code>Validate</code>) and every output file
+(<code>Outputs</code>), skips <code>Full</code> (the <code>Rest WorkbenchBundle</code> invocation plus
+manifest validation) and returns the validated manifest digest. When the
+marker matches but output files or the manifest are missing or altered,
+restores them from the content-addressed blobs (<code>Outputs::Restore</code>) and
+returns the re-validated manifest digest; otherwise runs <code>Full</code> unchanged
+and records the marker and blobs on success.</li>
+<li><code>MUST</code> leave the default (env unset) path byte-identical: <code>Run::Fn</code> calls
+<code>Full</code> directly without reading or writing the cache or hashing inputs.</li>
+<li><code>MUST</code> never fail a build because cache I/O failed: a missing, malformed
+or unwritable marker or blob is a miss and <code>Full</code> still runs.</li>
+<li><code>MUST</code> return <code>Full</code> errors unchanged and never record a marker for a
+failed run; a <code>Validate</code> error on a cached candidate is a miss or repair,
+never a build failure.</li>
+<li>Cache location: <code>LAND_REACTOR_BUNDLE_CACHE</code> when set (absolute or relative
+to the workspace root), else
+<code>&lt;workspace&gt;/Target/build-reactor/bundle-cache</code>; one typed
+<code>Hosted::Cache::Manager</code> entry per fingerprint lives under
+<code>entries/maintain-bundle/...</code> (namespace <code>maintain-bundle</code>, name and
+source the fingerprint, producer <code>FORMAT</code>), replaced atomically through
+the manager, and output bytes live under <code>blobs/&lt;sha256&gt;</code>.</li>
+<li>Collection uses <code>Hosted::Cache::Manager::Collect_Keeping</code> to keep the
+just-recorded entry and at most <code>LAND_REACTOR_BUNDLE_CACHE_MAX_RECORDS</code>
+(default 8, <code>0</code> unbounded) newest records, then deletes orphan blobs older
+than the temp grace and prunes only <code>.land-cache-*</code> leftover temp files
+older than <code>LAND_REACTOR_BUNDLE_CACHE_TEMP_GRACE_SECS</code> (default 300 s).</li>
+<li>Traces: with <code>LAND_REACTOR_BUILD=1</code>, one <code>[land-reactor-build] bundle-cache ...</code> line per decision (hit, repair, miss, skip, gc) to
+stderr, and fixed-size hit/repair/miss/skip/pruned counters
+(<code>Counters::Snapshot</code>).</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>The fingerprint is conservative, not minimal: the request fields and cache
+key, the selected bundle-shaping environment names, the explicit
+test-build identity (<code>Environment::Test_Build</code>: mode, normalized roots and
+harness) and the Rest generator binary’s size/mtime. A rebuild of Rest is
+a conservative miss.</li>
+<li>The compiled Rest tree is covered by <code>Request.Source_Digest</code> (Rest’s
+<code>out</code>, extensions, product, manifest and asar digests), computed by the
+caller before the request is written.</li>
+<li>Output validity is Rest’s manifest plus the SHA-256 of every listed file
+and of the manifest text itself, not a fresh scan of unlisted files in
+<code>Out_Dir</code>; Rest publishes <code>Out_Dir</code> atomically, so an unlisted extra file
+is ignored. Missing or altered listed files and manifest are repaired from
+verified blobs.</li>
+<li>Repairs write output files through a sibling temp and remove it on
+failure; a crash between write and rename can leave one hidden temp file
+in <code>Out_Dir</code>, which the next full Rest publish replaces.</li>
+<li>Records are content-addressed and written atomically through the shared
+manager; the manager’s lock guards only collection/refresh. Each run holds
+an advisory slot lease so concurrent collection never evicts the entry
+under an in-flight hit, repair or capture. Orphan blob collection only
+removes blobs older than the grace period, so a concurrent capture is
+never robbed of a fresh blob. A concurrent eviction can at worst force the
+other build’s repair to fall back to <code>Full</code>.</li>
+<li>Does not run or own the Rest bundler or manifest schema; the caller passes
+<code>Full</code> and <code>Validate</code>.</li>
+</ul>
+<p>Because: <code>Rest WorkbenchBundle</code> bundles the whole compiled workbench with
+Rolldown on every bundled <code>Maintain Build</code>, while the published bundle is a
+pure function of the request (which already carries a content cache key and
+compiled-tree source digest) and the Rest binary.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Fingerprint/index.html" title="mod LibraryMaintain::Build::Transaction::Bundle::Cache::Fingerprint">Fingerprint</a></dt><dd>Build::Transaction::Bundle::Cache::Fingerprint: content digest over the workbench bundle stage inputs</dd><dt><a class="mod" href="Marker/index.html" title="mod LibraryMaintain::Build::Transaction::Bundle::Cache::Marker">Marker</a></dt><dd>Build::Transaction::Bundle::Cache::Marker: per-fingerprint bundle-cache records on Hosted::Cache::Manager</dd><dt><a class="mod" href="Outputs/index.html" title="mod LibraryMaintain::Build::Transaction::Bundle::Cache::Outputs">Outputs</a></dt><dd>Build::Transaction::Bundle::Cache::Outputs: validate, capture and restore workbench bundle outputs</dd><dt><a class="mod" href="Run/index.html" title="mod LibraryMaintain::Build::Transaction::Bundle::Cache::Run">Run</a></dt><dd>Build::Transaction::Bundle::Cache::Run: skip, repair or run the workbench bundle stage</dd></dl></section></div></main></body></html>

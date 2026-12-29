@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validate::Check::Shared_Framework: cross-repository regression checks"><title>LibraryMaintain::Validate::Check::Shared_Framework - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Shared_Framework</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Shared_<wbr>Framework</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#validatecheckshared_framework-cross-repository-regression-checks" title="Validate::Check::Shared_Framework: cross-repository regression checks">Validate::Check::Shared_Framework: cross-repository regression checks</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#constants">Module Items</a></h3><ul class="block"><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Validate::<wbr>Check</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Validate</a>::<wbr><a href="../index.html">Check</a></div><h1>Module <span>Shared_<wbr>Framework</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Validate/Check/Shared_Framework.rs.html#1-1022">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="validatecheckshared_framework-cross-repository-regression-checks"><a class="doc-anchor" href="#validatecheckshared_framework-cross-repository-regression-checks">§</a>Validate::Check::Shared_Framework: cross-repository regression checks</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li>Hard rules (always fail):
+<ul>
+<li><code>.fcd</code> is not reintroduced anywhere in authored trees;</li>
+<li>the <code>PartZIndex</code> payload rewrite stays disabled in <code>Payload_Table.rs</code>,
+and built Sky/Rest assets never contain <code>data-land-part-zindex</code>;</li>
+<li>generated artifacts under <code>.config/land/generated</code> carry no TODO/FIXME/
+PLACEHOLDER/todo!/unimplemented! markers;</li>
+<li>every authored JSON manifest (package/tsconfig/turbo/tauri/DTO/gen
+schema) parses as strict JSON;</li>
+<li>no Substrate crate depends on an Element crate (layering).</li>
+</ul>
+</li>
+<li>Ratchet rules (fail when the count rises above the checked-in baseline):
+<ul>
+<li><code>lock_unwrap</code>: <code>.lock()/.read()/.write()</code> followed by
+<code>.unwrap()/.expect()</code> in production Rust outside tests;</li>
+<li><code>ignored_io_write</code>: <code>let _ = std::fs::{write,rename,create_dir_all,copy}</code> in production Rust outside
+tests;</li>
+<li><code>empty_object_fallback</code>: <code>unwrap_or_else(|_| "{}")</code>;</li>
+<li><code>reqwest_client_new</code>: <code>reqwest::Client::new()</code> (no timeout configured);</li>
+<li><code>chars_next_unwrap</code>: <code>.chars().next().unwrap()</code>;</li>
+<li><code>to_string_pretty_fallback</code>: pretty JSON serialization falling back to
+<code>{}</code>.</li>
+<li><code>hex_outside_hosted</code>: direct <code>hex::encode</code>/<code>hex::decode</code> calls outside
+<code>Hosted::Hex</code> (the baseline is the one canonical <code>hex::encode</code> inside
+<code>Hosted::Hex::Fn</code>);</li>
+<li><code>local_record_escape_codec</code>: local <code>Escape</code>/<code>Unescape</code> backslash record
+codec definitions (the baseline is <code>Hosted::Escape::Record::Unescape</code>);</li>
+<li><code>local_wildcard_backtracking</code>: local <code>(mut Star, mut Mark)</code> wildcard
+backtracking loops (the baseline is the three <code>Hosted::Glob</code> matchers).</li>
+</ul>
+</li>
+<li>Baseline update (only after reviewing the reduction): <code>Maintain Validate --Only shared-framework --UpdateBaseline</code>; the baseline lives at
+<code>Element/Maintain/Configuration/Validate/Baseline/shared-framework.json</code>.</li>
+<li><code>MUST</code> read Cargo manifests with the <code>toml</code> crate, manifests with
+<code>serde_json</code>, the <code>Disabled</code> list with <code>syn</code>, and JSON manifests with
+<code>serde_json</code> (mechanism: <code>Parse::TOML</code>, <code>Read_JSON</code>,
+<code>Parse::Extract_Named_Const_Strings</code>).</li>
+<li><code>MUST NOT</code> write unless <code>Options.Update_Baseline</code> is true.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>The ratchet patterns are line-oriented Rust <code>regex</code> scans over production
+Rust: test files, items carrying <code>#[cfg(test)]</code> (parsed with <code>syn</code> for
+their line ranges), comment lines and this validator’s own source are
+skipped so test assertions, doc snippets and the pattern table never count
+as production debt.</li>
+<li>The <code>.fcd</code> scan covers the authored trees (<code>Element</code>, <code>Substrate</code>,
+<code>Container</code>, <code>Script</code>, <code>Documentation</code>, <code>Model</code>, <code>Require</code>, <code>.config</code>,
+<code>.github</code>, <code>.vscode</code>, <code>.cargo</code>) plus the top-level authored files, while
+skipping build output, vendored dependencies and generated rustdoc. It
+excludes only the validator’s own sources/tests and the validator
+reference doc, because they intentionally name the forbidden extension.</li>
+<li>Generated artifacts are scanned for placeholders with Rust <code>regex</code> because
+generated files are not all Rust/TS; the marker vocabulary is the shared
+one.</li>
+<li>Defensive-coding helpers (<code>Hosted::Poison::Recover::Fn</code>,
+<code>Hosted::File::WriteAtomic::Fn</code>, <code>Hosted::Text::Next_Char::Fn</code>) are the
+intended replacements; these ratchets only keep the debt moving down.</li>
+</ul>
+</div></details><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt><a class="constant" href="constant.Baseline_Relative.html" title="constant LibraryMaintain::Validate::Check::Shared_Framework::Baseline_Relative">Baseline_<wbr>Relative</a></dt><dd>Relative path of the ratchet baseline.</dd><dt><a class="constant" href="constant.Ratchet_Rules.html" title="constant LibraryMaintain::Validate::Check::Shared_Framework::Ratchet_Rules">Ratchet_<wbr>Rules</a></dt><dd>Production anti-pattern ratchets (single-line regexes).</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fcd_Hits.html" title="fn LibraryMaintain::Validate::Check::Shared_Framework::Fcd_Hits">Fcd_<wbr>Hits</a></dt><dd>Collect every authored <code>.fcd</code> reference under <code>Root</code>, as <code>path:line</code>.</dd><dt><a class="fn" href="fn.Run.html" title="fn LibraryMaintain::Validate::Check::Shared_Framework::Run">Run</a></dt><dd>Run the shared-framework checks; returns a report.</dd></dl></section></div></main></body></html>

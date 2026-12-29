@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Baseline_Schema","Schema"],"enum":["Flavor","Plan"],"fn":["Find_Cell"],"struct":["AssignmentRow","Baseline","BaselineCell","CapabilityRow","CellRow","CountsRow","FeatureRow","FindingRow","InvariantRow","Matrix","OmissionRow","ParityRow","ProfileAssignment","ProfileRow","RegressionRow"]};

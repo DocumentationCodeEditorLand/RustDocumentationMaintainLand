@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["All","Availability_Of","Available","Capabilities_Of","Capability_Values","Effective_Features","Expand_Features","Has_Capability","Implementation_Of","Is_Reactor_Feature","Snapshot"]};

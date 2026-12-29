@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Derivation::KnowledgeDCE: the knowledge-DCE machine as a shared typed domain"><title>LibraryMaintain::Derivation::KnowledgeDCE - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module KnowledgeDCE</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module KnowledgeDCE</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#derivationknowledgedce-the-knowledge-dce-machine-as-a-shared-typed-domain" title="Derivation::KnowledgeDCE: the knowledge-DCE machine as a shared typed domain">Derivation::KnowledgeDCE: the knowledge-DCE machine as a shared typed domain</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Derivation</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">LibraryMaintain</a>::<wbr><a href="../index.html">Derivation</a></div><h1>Module <span>KnowledgeDCE</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/LibraryMaintain/Derivation/KnowledgeDCE.rs.html#1-346">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="derivationknowledgedce-the-knowledge-dce-machine-as-a-shared-typed-domain"><a class="doc-anchor" href="#derivationknowledgedce-the-knowledge-dce-machine-as-a-shared-typed-domain">§</a>Derivation::KnowledgeDCE: the knowledge-DCE machine as a shared typed domain</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Input::New(Root)</code>: the Land root the DCE machine reads plus two lazily
+initialized snapshots owned by that input value: the digest map
+(<code>KnowledgeDCE::Ingest::Digests_Only</code>) used by <code>Fingerprint</code>, and the full
+<code>Ingest::Ingested</code> (values + digests) used by <code>Derive</code>. When the opt-in
+incremental cache is disabled (the default), <code>Fingerprint</code> runs the full
+ingest exactly as before and <code>Derive</code> reuses that one snapshot. When it is
+enabled, <code>Fingerprint</code> only computes the digest map through the
+metadata-validated file-digest cache (no reads for unchanged files) and a
+memory/persistent cache hit never runs the full ingest; a miss runs it
+once in <code>Derive</code>. Construct a fresh <code>Input</code> for every lookup that must
+observe changed sources; reusing one input value reuses its snapshots and
+key.</li>
+<li><code>Output</code>: adapter-owned typed projection of
+<code>KnowledgeDCE::Run::RunOutcome</code> (<code>Ok</code>, <code>Plan</code>, <code>Certificate</code>, <code>State</code>,
+<code>Texts</code>, typed <code>Invariants</code>, <code>Stages</code>, <code>Services</code>), with <code>Plan</code> kept as
+the owner’s sorted-key JSON value for byte parity.</li>
+<li><code>Fingerprint</code> folds the exact <code>KnowledgeDCE::Ingest::Digests</code> map (the
+certificate’s <code>Inputs</code>) through <code>KnowledgeDCE::Contract::Fingerprint_Of</code>,
+the same helper <code>KnowledgeDCE::Derive::Fn</code> uses to stamp the canonical
+certificate key; no absolute root enters the key.</li>
+<li><code>Derive</code> calls <code>KnowledgeDCE::Run::Fn_Ingested(Root, Options { Write: false, Services:true }, Ingested)</code> with the snapshot <code>Fingerprint</code> already
+digested; it never writes and never ingests again. <code>Artifacts</code> maps
+<code>Texts</code> to the two output paths (<code>Certificate.json</code> and the generated
+<code>RouteDispatch.ts</code>) for <code>Machine::Emit</code>; the plan/state are published as
+typed <code>Derived::KnowledgeDCEPlan</code> / <code>Derived::KnowledgeDCEState</code> rows to
+<code>Target/Knowledge.redb</code> by <code>KnowledgeDCE::Rows::Publish</code>, never as JSON
+artifacts.</li>
+<li><code>Provenance</code> copies the canonical certificate fields rendered by
+<code>KnowledgeDCE::Derive::Fn</code> (<code>Generator</code>, <code>Stages</code>, <code>Inputs</code>, <code>Outputs</code>,
+<code>Invariants</code>, <code>Regen</code>, <code>Policy</code>, <code>Metadata</code>) onto the engine certificate,
+so <code>Outcome.Certificate</code> and <code>Certificate.json</code> are one document.</li>
+<li><code>Encode</code>/<code>Decode</code> persist the typed output; a persistent hit returns the
+typed result without running the DCE stages.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>With the incremental cache enabled, <code>Fingerprint</code> computes the digest map
+without parsing; the expensive ingest parse, graph/decide/services/ plan
+stages run only on a miss. The services stage itself is not part of the
+snapshot: on a miss it still reads the ServiceGraph trees and the previous
+typed state rows.</li>
+<li><code>Plan</code>/<code>Certificate</code>/<code>State</code> stay <code>serde_json::Value</code> until the
+KnowledgeDCE owner exposes typed equivalents; the adapter does not
+re-shape their sorted keys.</li>
+</ul>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Domain.html" title="struct LibraryMaintain::Derivation::KnowledgeDCE::Domain">Domain</a></dt><dd>The KnowledgeDCE domain registered with <code>Hosted::Derivation</code>.</dd><dt><a class="struct" href="struct.Input.html" title="struct LibraryMaintain::Derivation::KnowledgeDCE::Input">Input</a></dt><dd>Typed input of the KnowledgeDCE derivation.</dd><dt><a class="struct" href="struct.Invariant.html" title="struct LibraryMaintain::Derivation::KnowledgeDCE::Invariant">Invariant</a></dt><dd>One typed structural invariant row.</dd><dt><a class="struct" href="struct.Output.html" title="struct LibraryMaintain::Derivation::KnowledgeDCE::Output">Output</a></dt><dd>Typed in-memory output of the KnowledgeDCE derivation.</dd><dt><a class="struct" href="struct.Services.html" title="struct LibraryMaintain::Derivation::KnowledgeDCE::Services">Services</a></dt><dd>The compact services-stage result when present.</dd><dt><a class="struct" href="struct.Stage.html" title="struct LibraryMaintain::Derivation::KnowledgeDCE::Stage">Stage</a></dt><dd>One typed keyed-stage row.</dd><dt><a class="struct" href="struct.Texts.html" title="struct LibraryMaintain::Derivation::KnowledgeDCE::Texts">Texts</a></dt><dd>The rendered texts of the four DCE artifacts.</dd></dl></section></div></main></body></html>

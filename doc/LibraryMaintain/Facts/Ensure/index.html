@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Facts::Ensure: verify facts and auto-regenerate them when stale"><title>LibraryMaintain::Facts::Ensure - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Ensure</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Ensure</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#factsensure-verify-facts-and-auto-regenerate-them-when-stale" title="Facts::Ensure: verify facts and auto-regenerate them when stale">Facts::Ensure: verify facts and auto-regenerate them when stale</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Facts</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">LibraryMaintain</a>::<wbr><a href="../index.html">Facts</a></div><h1>Module <span>Ensure</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/LibraryMaintain/Facts/Ensure.rs.html#1-299">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="factsensure-verify-facts-and-auto-regenerate-them-when-stale"><a class="doc-anchor" href="#factsensure-verify-facts-and-auto-regenerate-them-when-stale">§</a>Facts::Ensure: verify facts and auto-regenerate them when stale</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Auto(Root) -&gt; Result&lt;Outcome, String&gt;</code>: effective mode is
+<code>LAND_FACTS_MODE</code> (<code>auto</code>, <code>check</code>, <code>off</code>; default <code>auto</code>) unless the
+current thread is read-only (<code>Facts::Read_Only::Active()</code>), in which case
+it is <code>check</code>.
+<ul>
+<li><code>off</code>: returns immediately without reading anything.</li>
+<li><code>check</code>: verifies read-only and fails with the exact regeneration
+instruction when stale; never writes and never runs Rest.</li>
+<li><code>auto</code>: verifies; when fresh returns. When stale it takes the
+cross-process facts lock (<code>&lt;Root&gt;/Target/Facts.lock</code>), re-verifies
+(another process may have refreshed while waiting), runs the existing
+<code>Rest Fact</code> generator, invalidates the memo and re-verifies the deep
+check. A missing Rest binary, a failed run or facts that remain stale
+are refused with the problems and the exact instruction.</li>
+</ul>
+</li>
+<li><code>Auto_Gated(Root)</code>: <code>Auto</code> unless this build has the <code>Reactor</code> feature and
+<code>LAND_REACTOR_FACTS</code> is enabled, in which case the same ensure runs
+through <code>Facts::Proactor::Ensure_Sync</code> (a current-thread session); the
+build-driver call sites use this so the default path stays identical.</li>
+<li><code>Auto_With_Mode</code> / <code>Auto_Cancellable</code> (crate-internal): the same protocol
+with the effective mode captured by the caller and, for the cancellable
+form, a cooperative cancel flag. <code>Facts::Proactor</code> uses them so a request
+admitted on an async worker keeps the caller’s read-only/mode decision and
+can stop a running <code>Rest Fact</code> child through <code>Facts::Rest</code>.</li>
+<li><code>Check(Root) -&gt; Result&lt;Outcome, String&gt;</code>: read-only deep check; fails with
+the instruction when stale.</li>
+<li><code>Outcome { Regenerated, Report }</code>: whether this call ran the generator and
+the final report.</li>
+<li><code>MUST</code> be idempotent and safe for concurrent/reentrant callers: the
+in-process mutex serializes threads, the lock file serializes processes,
+and the second verification after acquiring the lock avoids duplicate
+generation.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>It does not build Rest; a missing or stale binary is a refusal naming the
+build command.</li>
+<li>The lock wait is bounded (30 minutes); a lock older than 45 minutes is
+treated as abandoned and removed.</li>
+<li><code>Auto</code> checks the shallow tables (services, commands, channels,
+conditions, proxies) plus manifest/input/upstream digests; the final
+post-regeneration check is deep (adds schemas).</li>
+</ul>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Outcome.html" title="struct LibraryMaintain::Facts::Ensure::Outcome">Outcome</a></dt><dd>Result of one ensure call.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Auto.html" title="fn LibraryMaintain::Facts::Ensure::Auto">Auto</a></dt><dd>Verify and, when stale, regenerate through the existing Rest generator.</dd><dt><a class="fn" href="fn.Auto_Gated.html" title="fn LibraryMaintain::Facts::Ensure::Auto_Gated">Auto_<wbr>Gated</a></dt><dd>Ensure facts, routing through the opt-in <code>Facts::Proactor</code> session when this
+build has the <code>Reactor</code> feature and <code>LAND_REACTOR_FACTS</code> is enabled;
+otherwise run <code>Auto</code> unchanged.</dd><dt><a class="fn" href="fn.Check.html" title="fn LibraryMaintain::Facts::Ensure::Check">Check</a></dt><dd>Verify only; fail with the regeneration instruction when stale.</dd></dl></section></div></main></body></html>

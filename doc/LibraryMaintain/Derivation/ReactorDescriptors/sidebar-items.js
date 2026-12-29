@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Domain_ID","Domain_Version","Generator","Inputs","Regen_Command"],"fn":["Derive_All","Stamp"],"struct":["Argument","Domain","Input","Output","Row","Table"]};

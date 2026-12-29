@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Install","Launch","Platform","Preset"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Auto","Auto_Gated","Check"],"struct":["Outcome"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Is_Host_Started","Parse","Strip_Prefix","Timestamp_Prefix","Truncate"],"struct":["Activation_Event","Duplicate_Registration","Error_Line","Failed_Activation","Proposal_Violation","Provider_Failure","Segment","Start"]};

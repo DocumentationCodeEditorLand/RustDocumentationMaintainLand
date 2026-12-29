@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Gate: re-runnable checks over the shared models"><title>LibraryMaintain::Gate - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Gate</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Gate</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#gate-re-runnable-checks-over-the-shared-models" title="Gate: re-runnable checks over the shared models">Gate: re-runnable checks over the shared models</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Library<wbr>Maintain</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">LibraryMaintain</a></div><h1>Module <span>Gate</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/LibraryMaintain/Gate.rs.html#1-367">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="gate-re-runnable-checks-over-the-shared-models"><a class="doc-anchor" href="#gate-re-runnable-checks-over-the-shared-models">§</a>Gate: re-runnable checks over the shared models</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Outcome::Struct</code>: one named gate result with <code>Name</code>, <code>Passed</code> and
+<code>Detail</code>.</li>
+<li><code>Outcome::New(&amp;str, Result&lt;(), String&gt;) -&gt; Self</code>: build one outcome;
+success sets <code>Detail</code> to <code>"ok"</code> and failure copies the error text.</li>
+<li><code>Fn() -&gt; Vec&lt;Outcome&gt;</code>: run every shared-model gate and return one named
+outcome per check; <code>CatalogueCount</code> requires 48 addresses. The final gates
+are <code>CodegenCheck</code> (R19), <code>Check::Surface::Services_Parity::Fn</code> (the
+authored Services manifest and committed <code>Services.d.ts</code> agree, every fact
+row resolves and every <code>FactMember</code> exists upstream), <code>FixtureEnvironment</code>
+(the store fixture’s determinism, provenance, digests, poison table and
+test-fixture exclusion), <code>WaterSelfcheck</code> (R19/R17: Water is the canonical
+inference owner and its Selfcheck must pass) and
+<code>MountainSourceGeneratedCheck</code> (the store-derived
+<code>Configuration/Generated/Rest</code> tree equals a fresh emit from the facts
+tree plus compiled-in defaults, <code>Route</code> included).
+<code>MountainEffectClaimsCheck</code> compares the committed
+<code>Configuration/Generated/Rest/EffectClaims.rs</code> with a fresh
+<code>Rest::Fact::Upstream::EffectClaims::Fn::Fn</code> reflection rendered through
+<code>Build::Transaction::Mountain::Fact::EffectClaims::Fn::Fn</code>, and
+<code>TrackModelCheck</code> compares the committed
+<code>Configuration/Generated/Rest/TrackModel.rs</code> with a fresh
+<code>Lower::Track::Pipeline::Emit::Fn::Fn</code> derivation carrying its
+<code>TrackModel.md</code> header. The generation checks are
+<code>GenerationRegistryCheck</code> (every discovered generator appears once in the
+typed <code>Registry</code> ledger view with an existing <code>Source</code>, no stale rows, one
+producer per output and owner roots spelled through
+<code>Common::Surface::Path</code>), <code>GenerationCollisionCheck</code> (one producer per
+output path/section, with the report-mode findings validated),
+<code>GenerationSpliceCheck</code> (<code>format!</code>/<code>push_str</code>/<code>replace</code>/<code>find</code> splice
+scan, explicitly allowlisted per source in the generation ledger) and
+<code>GenerationProvenanceCheck</code> (generated <code>.rs</code>/<code>.ts</code>/<code>.md</code> outputs carry the
+producer banner) and <code>TypeScriptValidity</code> (every generated <code>.ts</code> file,
+including <code>.ts</code>/<code>.d.ts</code> below a directory output, type-checks through the
+shared tsrs gate at its real path). <code>DTOParity</code> (the Mountain DTO
+classification covers every serde site, every Mapped target resolves with
+field parity, every Pending row names an owner and missing shape, every
+Allow row names a reason, and the generated Sky/Mountain DTO outputs are
+fresh). <code>TemplateCheck</code> runs the template projection in dry-run form so
+the generated Element index, <code>.npmrc</code>, <code>.config/land/generated/{profiles, pairings.toml,aliases.toml}</code>, Cargo config and tsconfig check must equal
+what their authored sources render (same call as <code>Maintain Template --Check</code>). <code>ProfileMatrixCheck</code> runs the single pure
+<code>Build::Resolution::Profile_Descriptor::Invariants</code> module over the
+generated descriptor table and refuses combinations no build can honour:
+descriptor coverage and name/base/reactor/icon agreement, the canonical
+feature composition (<code>ReactorBackend</code>, route gates, Rest-kind reactor
+<code>RestReactorBuild</code>, <code>DevLog</code>), route gates vs host dimensions, Tauri/
+Electron/Browser/Node host and packaging mapping, feature declaration by
+the owning Mountain/Rest manifest, the <code>ReactorBackend</code> umbrella, resolved
+source vs generated descriptor coverage, shell vs build-branch
+classification (<code>Is_Server_Shell</code>), Tauri capability/plugin facts consumed
+from <code>Tools::TauriSurface</code> and <code>Validate::Check::Tauri_Config</code>, and
+contradictory overlay declarations. <code>KnowledgeDCEServicesCheck</code> runs the
+typed static service graph (<code>ServiceGraph::Validate</code>) and checks Rest’s
+one disable witness (<code>Rest::Disable::Witness</code>) against it: no stale
+witness module, every <code>DisabledImpact</code> registrant withheld by
+<code>Rest::Disable::Retained</code>, every zero-dependent prune candidate a real
+module outside the disabled set. <code>KnowledgeDCEProfileCheck</code> resolves every
+generated profile through <code>Build::Resolution::Host::Resolve</code> (which
+consumes the typed <code>KnowledgeDCE::Decide::ResolveHostOf</code>) and requires the
+build host, embedded-assets flag and <code>frontendDist</code> shape to equal the
+typed <code>Decide::Decision</code>. <code>KnowledgeDCERouteCheck</code> requires every typed
+<code>Decision.RouteDispatch</code>/<code>__LAND_ROUTE_DISPATCH__</code> define, the
+<code>Plan::IPC_Tiers</code> view and the generated Wind <code>RouteDispatch.ts</code> to agree.</li>
+<li><code>MUST</code> fail a source-derived gate when the fact cannot be derived instead
+of reusing committed bytes (mechanism: <code>Result</code>).</li>
+<li><code>Shell::Fn(&lt;LandRoot&gt;) -&gt; Vec&lt;Outcome&gt;</code>: check the explicit shell
+decisions (allowlisted <code>.sh</code> names, sh shebang, <code>sh</code> package invocations)
+and return one named outcome per check.</li>
+<li><code>MUST</code> return a named outcome for every check and never stop at the first
+failure (mechanism: <code>Fn</code> pushes every <code>Outcome::New</code> call).</li>
+<li>Refuses a hidden failure: a failed check is an <code>Outcome::Struct</code> with
+<code>Passed:false</code> and the error detail (mechanism: <code>Outcome::New</code> match).</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Does not aggregate the outcomes into one pass/fail; the caller decides.</li>
+<li>Does not stop on a failing check or re-run it; every check runs once.</li>
+<li>Does not promise that <code>CatalogueCount</code> tracks the catalogue; the expected
+count 48 is a literal in this file.</li>
+</ul>
+<p>Because: a spike is closed by a re-runnable gate that prints a receipt
+instead of prose.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Check/index.html" title="mod LibraryMaintain::Gate::Check">Check</a></dt><dd>Gate::Check: Check category</dd><dt><a class="mod" href="Derivation/index.html" title="mod LibraryMaintain::Gate::Derivation">Derivation</a></dt><dd>Gate::Derivation: gate rows for the shared derivation registry and its consumers</dd><dt><a class="mod" href="Generation/index.html" title="mod LibraryMaintain::Gate::Generation">Generation</a></dt><dd>Gate::Generation: Generation category</dd><dt><a class="mod" href="Outcome/index.html" title="mod LibraryMaintain::Gate::Outcome">Outcome</a></dt><dd>Gate::Outcome: One named gate result.</dd><dt><a class="mod" href="Shell/index.html" title="mod LibraryMaintain::Gate::Shell">Shell</a></dt><dd>Gate::Shell: explicit decisions for every repository shell script</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn LibraryMaintain::Gate::Fn">Fn</a></dt><dd>Run every shared-model gate.</dd></dl></section></div></main></body></html>

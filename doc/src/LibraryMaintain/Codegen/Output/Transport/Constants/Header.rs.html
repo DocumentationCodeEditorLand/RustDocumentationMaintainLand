@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element\Maintain\Configuration\Source\Codegen\Output\Transport\Constants\Header.rs`."><title>Header.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../../../" data-static-root-path="../../../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../../../src-files.js"></script><script defer src="../../../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">LibraryMaintain\Codegen\Output\Transport\Constants/</div>Header.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Codegen::Output::Transport::Constants::Header: the generated Rust manifest module documentation
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! ## Contract
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! - `Const`: the Rust manifest module documentation prefixed to the generated
+<a href=#6 id=6 data-nosnippet>6</a>//!   `Manifest.rs`.
+<a href=#7 id=7 data-nosnippet>7</a>
+<a href=#8 id=8 data-nosnippet>8</a>/// The Rust manifest module documentation.
+<a href=#9 id=9 data-nosnippet>9</a></span><span class="kw">pub const </span>Const:<span class="kw-2">&amp;</span>str = <span class="string">r#"//! # Generated::Transport::Manifest: the generated transport manifest rows
+<a href=#10 id=10 data-nosnippet>10</a>//!
+<a href=#11 id=11 data-nosnippet>11</a>//! ## Contract
+<a href=#12 id=12 data-nosnippet>12</a>//!
+<a href=#13 id=13 data-nosnippet>13</a>//! - `RAW_ENTRIES` and `RAW_CHANNELS` are the compact borrowed tables over
+<a href=#14 id=14 data-nosnippet>14</a>//!   `Common::Transport::Manifest::Entry::Compact`: `&amp;'static str` references,
+<a href=#15 id=15 data-nosnippet>15</a>//!   Copy vocabulary enums and `&amp;'static` slices for `Transports`, `Methods`
+<a href=#16 id=16 data-nosnippet>16</a>//!   and `Events`.
+<a href=#17 id=17 data-nosnippet>17</a>//! - `Entries()` returns every generated
+<a href=#18 id=18 data-nosnippet>18</a>//!   `Common::Transport::Manifest::Entry::Entry` row, in declaration order:
+<a href=#19 id=19 data-nosnippet>19</a>//!   IPC channels, handler-only routes, Sky events, reverse routes and Water
+<a href=#20 id=20 data-nosnippet>20</a>//!   RPC dispatches, built one row at a time from `RAW_ENTRIES` by the Common
+<a href=#21 id=21 data-nosnippet>21</a>//!   compact builder.
+<a href=#22 id=22 data-nosnippet>22</a>//! - `Channels()` returns every generated
+<a href=#23 id=23 data-nosnippet>23</a>//!   `Common::Transport::Manifest::Entry::Channel` row: IPC prefix channels,
+<a href=#24 id=24 data-nosnippet>24</a>//!   the reverse duplex channel and the ExtHostRPC shape channels, built one
+<a href=#25 id=25 data-nosnippet>25</a>//!   row at a time from `RAW_CHANNELS` by the Common compact builder.
+<a href=#26 id=26 data-nosnippet>26</a>//! - `CLASSIFIED` lists every source row that is not a manifest row, with its
+<a href=#27 id=27 data-nosnippet>27</a>//!   source and reason; each row is built by the const `Classified::New`
+<a href=#28 id=28 data-nosnippet>28</a>//!   constructor.
+<a href=#29 id=29 data-nosnippet>29</a>//! - `ENTRY_COUNT`, `CHANNEL_COUNT` and `CLASSIFIED_COUNT` are the row counts.
+<a href=#30 id=30 data-nosnippet>30</a>//! - The `use` aliases live at the end of the module; the compact rows never
+<a href=#31 id=31 data-nosnippet>31</a>//!   repeat the `Common::Transport::Manifest::Entry` paths.
+<a href=#32 id=32 data-nosnippet>32</a>//! - `Catalog()` returns the validated `Common::Transport::Manifest::Lookup::Catalog`.
+<a href=#33 id=33 data-nosnippet>33</a>//! - `MUST NOT` be edited by hand: `Maintain Codegen Transport` writes this file.
+<a href=#34 id=34 data-nosnippet>34</a>//!
+<a href=#35 id=35 data-nosnippet>35</a>//! ## Limits
+<a href=#36 id=36 data-nosnippet>36</a>//!
+<a href=#37 id=37 data-nosnippet>37</a>//! - The compact tables are borrowed static rows; `Entries()` and `Channels()`
+<a href=#38 id=38 data-nosnippet>38</a>//!   still allocate the owned rows because `Entry::Transports`,
+<a href=#39 id=39 data-nosnippet>39</a>//!   `Channel::Methods` and `Channel::Events` are owned vectors and cannot be
+<a href=#40 id=40 data-nosnippet>40</a>//!   built in a const initialiser.
+<a href=#41 id=41 data-nosnippet>41</a>//! - A row is a declaration; nothing here dispatches, encodes or selects a
+<a href=#42 id=42 data-nosnippet>42</a>//!   wire at run time.
+<a href=#43 id=43 data-nosnippet>43</a>//!
+<a href=#44 id=44 data-nosnippet>44</a>//! Schema index: this file declares the generated transport manifest tables.
+<a href=#45 id=45 data-nosnippet>45</a>"#</span>;
+</code></pre></div></section></main></body></html>

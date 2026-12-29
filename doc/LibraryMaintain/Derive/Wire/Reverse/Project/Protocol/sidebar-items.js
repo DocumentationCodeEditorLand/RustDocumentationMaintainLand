@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Fn","Proxy","Shape","Struct"]};

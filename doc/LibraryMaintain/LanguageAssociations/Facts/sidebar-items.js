@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Contribution_Path","Supplemental_Path"],"fn":["Fn","From_Facts"],"struct":["ContributionFact","InputFacts","ManifestExtension","ManifestLanguage","Supplemental","SupplementalAlias","SupplementalLanguage"]};

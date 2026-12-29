@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["PLACEHOLDERS","TAURI_ROOT"],"fn":["Check","Run","SubstituteIPCTemplate"]};

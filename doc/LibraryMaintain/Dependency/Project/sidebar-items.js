@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["EDITOR"],"fn":["Fn","Parse_Package_Manager","Version_Of"],"struct":["Cargo","Cargo_Entry","Gitlink","Gitlinks","Package","Pnpm","Pnpm_Extension","Pnpm_Override","Product","Product_Extension","Struct","Upstream"]};

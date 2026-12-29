@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["Call","CollectionCall","Duplicate","DuplicateModule","Dynamic","DynamicOnlyService","Exposed","Finding","ImportBinding","MissingProvider","MultiRegistrant","Registration","TauriProvider","Unresolved","UnusedRegistration","UnusedService"],"type":["Consumer","Resolution","Service"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Docs","Rust","Tauri","TypeScript"]};

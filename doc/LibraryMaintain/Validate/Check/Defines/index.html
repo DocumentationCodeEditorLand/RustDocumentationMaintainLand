@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validate::Check::Defines: compile-time define and DCE static checks"><title>LibraryMaintain::Validate::Check::Defines - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Defines</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Defines</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#validatecheckdefines-compile-time-define-and-dce-static-checks" title="Validate::Check::Defines: compile-time define and DCE static checks">Validate::Check::Defines: compile-time define and DCE static checks</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Validate::<wbr>Check</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Validate</a>::<wbr><a href="../index.html">Check</a></div><h1>Module <span>Defines</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Validate/Check/Defines.rs.html#1-711">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="validatecheckdefines-compile-time-define-and-dce-static-checks"><a class="doc-anchor" href="#validatecheckdefines-compile-time-define-and-dce-static-checks">§</a>Validate::Check::Defines: compile-time define and DCE static checks</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li>Sources of truth:
+<ul>
+<li><code>Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs</code>
+(<code>Build::Define::Table</code>, 11 entries) and its generated TS mirror
+<code>Element/Wind/Source/Configuration/Defines.ts</code>.</li>
+<li><code>Element/Sky/astro.config.ts</code> <code>vite.define</code>: the shared vocabulary, the
+baked route (<code>__LAND_ROUTE__</code>), the shim level (<code>__LandTier_Shim__</code>) and
+one <code>import.meta.env.Tier&lt;Capability&gt;</code> literal per <code>BakedRoute.Tiers</code>
+key.</li>
+</ul>
+</li>
+<li>Checks:
+<ol>
+<li>Wind’s generated DefineTable equals Common’s Rust table (no manual
+drift).</li>
+<li><code>ResolveDefines</code> keeps the <code>__LAND_DEFINES__</code> passthrough and emits
+literal strings for every kind.</li>
+<li>Sky’s <code>define</code> block spreads <code>ResolveDefines</code>, emits <code>__LAND_ROUTE__</code>,
+<code>__LandTier_Shim__</code> (with a <code>None</code> fallback) and the Tier map derived
+from the static <code>BakedRoute.Tiers</code> table.</li>
+<li>Client runtime modules never read <code>process.env</code> or dynamic/bracket
+<code>import.meta.env[...]</code>; dotted <code>import.meta.env.X</code> is limited to Vite
+built-ins, the shared define keys and <code>Tier&lt;Capability&gt;</code>.</li>
+<li><code>globalThis.__LandTiers</code> reads in runtime modules stay inside a
+<code>__DEV__</code> guard; only the two build-time route resolvers may read it
+ungated.</li>
+</ol>
+</li>
+<li><code>MUST</code> read both define tables through syn/OXC extractors and every client
+module through the shared OXC parser; <code>.astro</code> files are parsed after
+masking to their frontmatter and <code>&lt;script&gt;</code> bodies.</li>
+<li><code>MUST NOT</code> write anything.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>A client file that OXC cannot parse is reported as a warning and skipped;
+the <code>--Strict</code> run fails until it is fixed.</li>
+<li><code>Tier&lt;Capability&gt;</code> keys are accepted by spelling (<code>Tier</code> + alphanumerics),
+matching the JavaScript validator.</li>
+</ul>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Run.html" title="fn LibraryMaintain::Validate::Check::Defines::Run">Run</a></dt><dd>Run the compile-time define checks; returns a report.</dd></dl></section></div></main></body></html>

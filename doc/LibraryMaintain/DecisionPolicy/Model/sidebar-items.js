@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Domain","Rust_Artifact","Schema","TypeScript_Artifact","Version"],"struct":["Decision","Finding","Output","Summary"]};

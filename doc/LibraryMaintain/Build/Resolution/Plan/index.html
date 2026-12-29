@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Build::Resolution::Plan: the one canonical build plan and resolver"><title>LibraryMaintain::Build::Resolution::Plan - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Plan</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Plan</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#buildresolutionplan-the-one-canonical-build-plan-and-resolver" title="Build::Resolution::Plan: the one canonical build plan and resolver">Build::Resolution::Plan: the one canonical build plan and resolver</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Build::<wbr>Resolution</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Build</a>::<wbr><a href="../index.html">Resolution</a></div><h1>Module <span>Plan</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Build/Resolution/Plan.rs.html#1-1936">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="buildresolutionplan-the-one-canonical-build-plan-and-resolver"><a class="doc-anchor" href="#buildresolutionplan-the-one-canonical-build-plan-and-resolver">§</a>Build::Resolution::Plan: the one canonical build plan and resolver</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Resolve(LandRoot, Name, Overrides, Supplied, Config) -&gt; Type&lt;Context&gt;</code>:
+the sole resolver for <code>Maintain Build</code>, <code>Run</code>, <code>ShowProfile</code>,
+<code>ValidateProfile</code>, <code>Resolve</code>, <code>Plan</code>, <code>--DryRun</code> and packaging. It follows
+a profile alias, resolves the <code>-reactor</code> variation of a route profile, and
+resolves a configured profile that has no generated descriptor from the
+same tables. A generated profile is resolved from the three generated
+artifacts: <code>.config/land/generated/profiles/&lt;Name&gt;.toml</code> (the route
+environment the cargo alias passes), <code>Profile_Descriptors.rs</code> (the
+route/feature descriptor) and the typed <code>FeatureCore::Resolve::All</code>
+snapshots (the expanded FeatureCore dependency closure, capabilities and
+defines). No generated JSON snapshot is read. The canonical feature list
+is composed by <code>Cargo_Features::From_Descriptor</code>, the same composer
+<code>Maintain Build</code> publishes.</li>
+<li><code>Context</code>: the plan plus the resolved profile entry, Route row, Decision
+row, canonical environment and server-shell classification. Every CLI
+consumer reads these fields instead of resolving the route, features,
+icon, Air features, bundle row or output paths again.</li>
+<li><code>Publish(&amp;Context, &amp;mut Environment)</code>: publish the resolved Route row,
+Decision row, Cargo features, icon key and Air features into one build
+environment.</li>
+<li><code>Fn(LandRoot, Name, Overrides) -&gt; Type&lt;Struct&gt;</code> / <code>With_Config(...)</code>: the
+plan-only projections for scripts, <code>Maintain Build Plan</code> and the package
+emitter.</li>
+<li><code>JSON(&amp;Struct) -&gt; Result&lt;String, String&gt;</code>: render the plan as one
+pretty-printed JSON object with the keys <code>schema</code>, <code>profile</code>, <code>base</code>,
+<code>reactor</code>, <code>features</code>, <code>airFeatures</code>, <code>route</code>, <code>landRoute</code>, <code>variant</code>,
+<code>bundleVariant</code>, <code>flavor</code>, <code>icon</code>, <code>outDir</code>, <code>staging</code>,
+<code>requiresDebugRepl</code>, <code>bundleMode</code>, <code>commands</code>, <code>cargoProfile</code>, <code>release</code>,
+<code>shell</code>, <code>preset</code>, <code>packagePath</code>, <code>buildId</code> and <code>toolchain</code>.</li>
+<li><code>MUST</code> refuse when the generated TOML, the descriptor and the FeatureCore
+snapshot disagree, when a required gate is missing from the FeatureCore
+closure, or when an explicit <code>--Env</code> override or ambient process
+environment variable conflicts with the canonical plan.</li>
+<li><code>MUST NOT</code> write files or run a build; it only reads generated data and
+the route table. Scripts and launchers consume this one plan instead of
+re-specifying profiles, feature lists, output paths or routes.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>A configured profile without a generated descriptor is resolved from its
+configured entry, the Route record and the shared feature composer; its
+compiler profile follows the resolved <code>Release</code> flag because it has no
+generated pairing row.</li>
+<li><code>outDir</code> is the compiled artifact directory (<code>Target/&lt;debug|release&gt;</code> for
+desktop shells, <code>Element/Rest/Target/Microsoft/VSCode</code> for Rest-kind
+Browser/Node shells). <code>staging</code> is the package staging path relative to
+the package root (<code>&lt;Preset&gt;/&lt;IconLabel&gt;/&lt;Profile&gt;</code>), matching the matrix
+package layout.</li>
+</ul>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Context.html" title="struct LibraryMaintain::Build::Resolution::Plan::Context">Context</a></dt><dd>The resolved build context: the canonical plan plus the pieces the build
+driver and CLI presenters consume without resolving anything again.</dd><dt><a class="struct" href="struct.Struct.html" title="struct LibraryMaintain::Build::Resolution::Plan::Struct">Struct</a></dt><dd>One canonical build plan for a generated route profile.</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt><a class="constant" href="constant.Schema_ID.html" title="constant LibraryMaintain::Build::Resolution::Plan::Schema_ID">Schema_<wbr>ID</a></dt><dd>The plan document schema identifier.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn LibraryMaintain::Build::Resolution::Plan::Fn">Fn</a></dt><dd>Resolve the canonical plan for one profile from the workspace configuration.</dd><dt><a class="fn" href="fn.JSON.html" title="fn LibraryMaintain::Build::Resolution::Plan::JSON">JSON</a></dt><dd>Render one plan as one pretty-printed JSON object.</dd><dt><a class="fn" href="fn.Resolve.html" title="fn LibraryMaintain::Build::Resolution::Plan::Resolve">Resolve</a></dt><dd>Resolve the one canonical build context for a requested profile name.</dd><dt><a class="fn" href="fn.With_Config.html" title="fn LibraryMaintain::Build::Resolution::Plan::With_Config">With_<wbr>Config</a></dt><dd>Resolve the canonical plan for one profile against an already loaded
+configuration (the <code>--Config</code> path and the build CLI use this entry).</dd></dl></section></div></main></body></html>

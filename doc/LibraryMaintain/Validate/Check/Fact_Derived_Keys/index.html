@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validate::Check::Fact_Derived_Keys: freshness for fact-derived key tables"><title>LibraryMaintain::Validate::Check::Fact_Derived_Keys - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Fact_Derived_Keys</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Fact_<wbr>Derived_<wbr>Keys</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#validatecheckfact_derived_keys-freshness-for-fact-derived-key-tables" title="Validate::Check::Fact_Derived_Keys: freshness for fact-derived key tables">Validate::Check::Fact_Derived_Keys: freshness for fact-derived key tables</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Validate::<wbr>Check</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Validate</a>::<wbr><a href="../index.html">Check</a></div><h1>Module <span>Fact_<wbr>Derived_<wbr>Keys</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Validate/Check/Fact_Derived_Keys.rs.html#1-156">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="validatecheckfact_derived_keys-freshness-for-fact-derived-key-tables"><a class="doc-anchor" href="#validatecheckfact_derived_keys-freshness-for-fact-derived-key-tables">§</a>Validate::Check::Fact_Derived_Keys: freshness for fact-derived key tables</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Maintain FactKeys</code> (derive-keys-from-facts) is the single owner of the
+derivation of the two Rust key tables from parsed VS Code facts and
+authored routing arms:
+<ul>
+<li><code>Element/Mountain/Configuration/Generated/Fact/Keys.rs</code>
+(<code>LanguageFeatureChannels::Const</code>)</li>
+<li><code>Element/Mountain/Configuration/Generated/Fact/Keys.certificate.json</code> <code>{ Generator, Schema, Inputs:[{Path,SHA256}], Outputs:[{Path,SHA256}], Counts }</code></li>
+</ul>
+</li>
+<li>This validator does not re-derive protocol methods or <code>Route.rs</code> channels
+itself. It calls the owning Rust API
+<code>crate::Derive::FactKeys::Check::At::Fn(&amp;Root)</code> — which recomputes both
+artifacts through <code>Compute::Fn</code> and compares the committed <code>Keys.rs</code> and
+certificate text (including their input/output digests, sorted/unique
+first-appearance <code>LanguageFeatureChannels</code> and counts) — and maps a
+refusal into one error finding. This keeps one derivation machine for
+generator, <code>Maintain FactKeys --Check</code> and <code>Maintain Validate</code>.</li>
+<li>It keeps only the consumer checks: the migrated consumers
+(<code>Routing/Channels.rs</code>) no longer carry a string-literal key array and
+reference <code>Generated_Fact_Keys</code> (warning until the migration lands).</li>
+<li><code>MUST</code> skip cleanly (info) while neither the generator output nor the
+certificate exists.</li>
+<li><code>MUST NOT</code> write; regeneration belongs to <code>Maintain FactKeys</code>.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li><code>Derive::FactKeys::Check::At::Fn</code> prints its own <code>unchanged</code>/<code>stale</code>
+status lines; a <code>--JSON</code> run of this validator therefore has those lines
+before the JSON document. The JSON document itself is unchanged.</li>
+<li>Consumer checks read the consumer source with <code>syn</code> and count the string
+literals of the first <code>const Const: &amp;[&amp;str] = &amp;[ … ];</code> array.</li>
+</ul>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Run.html" title="fn LibraryMaintain::Validate::Check::Fact_Derived_Keys::Run">Run</a></dt><dd>Run the fact-derived key freshness and consumer checks; returns a report.</dd></dl></section></div></main></body></html>

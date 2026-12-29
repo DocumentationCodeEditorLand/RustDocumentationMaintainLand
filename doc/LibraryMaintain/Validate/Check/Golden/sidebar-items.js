@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Artifact_Relative","Golden_Relative"],"fn":["Collect_Artifacts","Run"],"struct":["Artifact"]};

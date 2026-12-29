@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validate: the static validation framework behind `Maintain Validate`"><title>LibraryMaintain::Validate - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Validate</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Validate</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#validate-the-static-validation-framework-behind-maintain-validate" title="Validate: the static validation framework behind `Maintain Validate`">Validate: the static validation framework behind <code>Maintain Validate</code></a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Library<wbr>Maintain</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">LibraryMaintain</a></div><h1>Module <span>Validate</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/LibraryMaintain/Validate.rs.html#1-159">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="validate-the-static-validation-framework-behind-maintain-validate"><a class="doc-anchor" href="#validate-the-static-validation-framework-behind-maintain-validate">§</a>Validate: the static validation framework behind <code>Maintain Validate</code></h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Run(&amp;Options::Struct) -&gt; Report::Report</code>: runs the selected validators
+from <code>Registry::All</code> in execution order, prefixes every result with
+<code>[&lt;validator&gt;]</code>, reports an unknown <code>--Only</code> name as an error row, and
+isolates a panicking validator as a <code>[&lt;validator&gt;] validator crashed</code>
+error row so one broken check cannot hide the others.</li>
+<li><code>Report::Report</code>: the shared <code>{ Name, Results }</code> shape; every validator
+pushes <code>Error</code>, <code>Warning</code>, <code>Info</code> or <code>Pass</code> rows through it.</li>
+<li><code>Command::Fn</code>: the <code>Maintain Validate</code> handler; parses nothing itself (the
+clap <code>Validate</code> variant owns flag spelling) and returns
+<code>Runtime::Error::Enum::Refused</code> when the run fails, which the binary turns
+into exit code 1. Clap refuses bad flags with exit code 2.</li>
+<li><code>Proactor</code> (behind the <code>Reactor</code> Cargo feature): a single-owner completion
+session that owns one validation job per registered validator as a typed
+<code>Reactor::Operation::Operations</code> entry over bounded lanes/permits, with
+typed <code>Report</code> results, single-flight per <code>(validator, root, options)</code>
+within a session generation, cancellation/timeout/stale-generation
+rejection, bounded mailbox/ledger/counters and <code>Latest&lt;Arc&lt;Snapshot&gt;&gt;</code>
+progress observation. It wraps <code>Registry::Find</code> + <code>Checker::Run</code>; no
+validator is re-implemented.</li>
+<li><code>Run_Gated</code>: the opt-in dispatch used by <code>Validate::Command</code> and the
+<code>Gate::Derivation::ValidationHarnessCheck</code> row. It runs the selected
+validators through <code>Proactor::Run</code> only when this build has the <code>Reactor</code>
+feature and <code>LAND_REACTOR_VALIDATE</code> is truthy; otherwise it calls <code>Run</code>
+unchanged, so the default synchronous pipeline is untouched.</li>
+<li><code>MUST</code> keep the ten validators read-only unless <code>--Update</code> (golden) or
+<code>--UpdateBaseline</code> (ratchet baseline) is set; those two are the only
+writers (mechanism: <code>Check::Golden</code> and <code>Check::Shared_Framework</code> own the
+only <code>Write_JSON</code> calls).</li>
+<li><code>MUST</code> reuse the repository’s real parsers: <code>toml</code>, <code>serde_json</code>, <code>syn</code>
+and the shared OXC <code>Syntactic::TypeScript::Parse::File</code> boundary; no
+validator pattern-matches source text where a parser answers.</li>
+<li><code>MUST NOT</code> duplicate the Node <code>Script/Validate/**</code> scripts: they were
+removed when this module landed; the golden and baseline data now live
+under <code>Element/Maintain/Configuration/Validate/{Golden,Baseline}</code>.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>The <code>knowledge-dce</code> validator independently re-derives the expected sets
+from authored sources; stage-key freshness and the canonical PlanDigest
+owner remain the knowledge-DCE generator’s <code>--Check</code>.</li>
+<li>The <code>fact-keys</code> validator independently re-derives the expected sets from
+protocol facts and <code>Route.rs</code>; <code>Maintain FactKeys --Check</code> owns generator
+freshness.</li>
+<li>Tauri ACL/permissions/CSP/command-registry/MIME validation is owned by the
+Tauri tooling checks, not by <code>tauri-config</code>.</li>
+</ul>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Check/index.html" title="mod LibraryMaintain::Validate::Check">Check</a></dt><dd>Validate::Check: the static validator modules</dd><dt><a class="mod" href="Command/index.html" title="mod LibraryMaintain::Validate::Command">Command</a></dt><dd>Validate::Command: the <code>Maintain Validate</code> handler</dd><dt><a class="mod" href="Derivation/index.html" title="mod LibraryMaintain::Validate::Derivation">Derivation</a></dt><dd>Validate::Derivation: typed derivation facade for the shared Deriver</dd><dt><a class="mod" href="Options/index.html" title="mod LibraryMaintain::Validate::Options">Options</a></dt><dd>Validate::Options: the flags every static validator reads</dd><dt><a class="mod" href="Parse/index.html" title="mod LibraryMaintain::Validate::Parse">Parse</a></dt><dd>Validate::Parse: real parser-backed extractors shared by the validators</dd><dt><a class="mod" href="Registry/index.html" title="mod LibraryMaintain::Validate::Registry">Registry</a></dt><dd>Validate::Registry: the static validator view over the one registry</dd><dt><a class="mod" href="Report/index.html" title="mod LibraryMaintain::Validate::Report">Report</a></dt><dd>Validate::Report: the shared report and severity model for static validators</dd><dt><a class="mod" href="Repository/index.html" title="mod LibraryMaintain::Validate::Repository">Repository</a></dt><dd>Validate::Repository: read-only repository helpers for static validators</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Known_Names.html" title="fn LibraryMaintain::Validate::Known_Names">Known_<wbr>Names</a></dt><dd>The names of every registered validator, in execution order.</dd><dt><a class="fn" href="fn.Run.html" title="fn LibraryMaintain::Validate::Run">Run</a></dt><dd>Run every selected validator and return one aggregated report.</dd><dt><a class="fn" href="fn.Run_Gated.html" title="fn LibraryMaintain::Validate::Run_Gated">Run_<wbr>Gated</a></dt><dd>Run every selected validator through the opt-in validation proactor when
+this build has the <code>Reactor</code> feature and <code>LAND_REACTOR_VALIDATE</code> is truthy;
+otherwise run the synchronous <code>Run</code> unchanged.</dd></dl></section></div></main></body></html>

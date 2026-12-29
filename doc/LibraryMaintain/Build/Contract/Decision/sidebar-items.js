@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Env_Pairs","Normalize_Mode","Normalize_Variant","Resolve","Summary","Variant_Plan"],"struct":["Struct"]};

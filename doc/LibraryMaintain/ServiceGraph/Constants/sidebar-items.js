@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["BagReaderExtensions","DefaultAccessorModule","DefaultAccessorSource","DefaultBagDeclaration","DefaultBagReaderDirectories","DefaultEditorSource","DefaultMountainSource"]};

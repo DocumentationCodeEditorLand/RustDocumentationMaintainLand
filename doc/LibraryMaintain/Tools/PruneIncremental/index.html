@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Tools::PruneIncremental: the one owner of target cache cleanup"><title>LibraryMaintain::Tools::PruneIncremental - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module PruneIncremental</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Prune<wbr>Incremental</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#toolspruneincremental-the-one-owner-of-target-cache-cleanup" title="Tools::PruneIncremental: the one owner of target cache cleanup">Tools::PruneIncremental: the one owner of target cache cleanup</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Tools</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">LibraryMaintain</a>::<wbr><a href="../index.html">Tools</a></div><h1>Module <span>Prune<wbr>Incremental</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/LibraryMaintain/Tools/PruneIncremental.rs.html#1-1859">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="toolspruneincremental-the-one-owner-of-target-cache-cleanup"><a class="doc-anchor" href="#toolspruneincremental-the-one-owner-of-target-cache-cleanup">§</a>Tools::PruneIncremental: the one owner of target cache cleanup</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li>Dry run by default: reports stale entries and removes nothing.</li>
+<li><code>Incremental</code> (the <code>Maintain Clean</code> default) deletes every session beyond
+the newest <code>--Keep</code> (default 1, clamped to at least 1) per crate per
+target profile under <code>&lt;TargetDir&gt;/&lt;profile&gt;/incremental</code>. There is no
+per-invocation deletion cap; the display list is capped, the deletion set
+is not.</li>
+<li><code>Temp</code> deletes entries directly under <code>&lt;TargetDir&gt;/tmp</code> (Cargo’s shared
+temporary directory); the <code>tmp</code> directory itself is left in place.</li>
+<li><code>Cache</code> deletes <code>&lt;TargetDir&gt;/build-reactor</code>, the rebuildable Land cache
+(frontend, bundle and registry caches). Build artifacts under
+<code>&lt;TargetDir&gt;/&lt;profile&gt;/build</code>, <code>.turbo</code>, packages and sources are never
+touched.</li>
+<li><code>All</code> runs the three scopes above. <code>--Profile</code> restricts incremental
+scanning to one target profile and is refused for <code>Temp</code>, <code>Cache</code> and
+<code>All</code>.</li>
+<li><code>--Budget &lt;bytes&gt;</code> treats the whole <code>&lt;TargetDir&gt;</code> footprint as a ceiling:
+only the largest eligible candidates needed to bring the projected
+footprint to the budget are selected. Keep rules still win; a budget that
+cannot be met without deleting a kept session reports <code>budgetMet:false</code>.</li>
+<li><code>--Apply</code> performs the planned removals; <code>--Force</code> bypasses the active
+build guard; <code>--JSON</code> prints one machine-readable report
+(<code>land.maintain-clean/v1</code>).</li>
+<li>Refuses while cargo/rustc/Maintain/Rest processes are running (exit 2)
+unless <code>--Force</code> is passed. The current process is excluded from the probe
+so <code>Maintain Clean</code> does not refuse on itself.</li>
+<li>Deletion is two-phase and safe: the candidate path is re-validated, the
+parent must be the expected <code>incremental/</code>, <code>tmp/</code> or Target directory,
+symlinks/reparse points are skipped, the entry is atomically renamed into
+<code>&lt;TargetDir&gt;/.land-clean-trash/run-&lt;pid&gt;-&lt;nanos&gt;/</code>, then removed there. A
+failed rename leaves the original untouched; a failed trash cleanup is
+reported and retried by the next <code>--Apply</code>.</li>
+<li>Active-process detection is re-run immediately before the first rename
+when <code>--Apply</code> is used without <code>--Force</code>.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Process detection uses <code>tasklist</code> on Windows and <code>ps</code> elsewhere; an
+unavailable process lister is treated as no active build (same as the
+previous pruner). A process that starts after the pre-delete re-check can
+still race a deletion; run only while no build is active.</li>
+<li>Only <code>cargo</code>, <code>rustc</code>, <code>Maintain</code> and <code>Rest</code> are watched; linker, Tauri,
+Node or package-manager helper processes are not probed.</li>
+<li><code>--TargetDir</code> resolves relative to the Land root, defaulting to <code>Target</code>.</li>
+<li><code>--Keep</code> is per crate, per profile, and the newest session per crate is
+always kept even when <code>--Keep 0</code> is passed.</li>
+<li><code>--Budget</code> measures the whole target directory even when <code>--Profile</code>
+restricts incremental candidates; budget can therefore remain unmet when
+other profiles or build artifacts dominate.</li>
+<li><code>LAND_BUILD_GC</code> opt-in hook around <code>Maintain Build</code>: unset/<code>off</code>/<code>0</code> means
+no automatic cleanup; <code>dry-run</code>/<code>dryrun</code>/<code>report</code> reports before and
+after; <code>1</code>/<code>on</code>/<code>true</code>/<code>yes</code>/<code>apply</code>/<code>both</code> runs incremental GC with
+<code>--Apply --Keep ${LAND_BUILD_GC_KEEP:-1}</code> before and after a real profile
+build. Unknown values stay off. Hook failures are reported and never fail
+the build.</li>
+</ul>
+<p>Because: Cargo never garbage-collects sessions of other feature/metadata
+hashes, and one <code>LibraryMountain-*</code> session can be several GiB. The
+canonical surface is <code>Maintain Clean</code>; <code>Maintain Tools PruneIncremental</code>
+remains as a compatibility entry point over the same engine.</p>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Candidate.html" title="struct LibraryMaintain::Tools::PruneIncremental::Candidate">Candidate</a></dt><dd>One cleanup candidate; <code>Full</code> and <code>Parent</code> are internal path guards and are
+not serialized.</dd><dt><a class="struct" href="struct.Options.html" title="struct LibraryMaintain::Tools::PruneIncremental::Options">Options</a></dt><dd>One <code>Maintain Clean</code> request.</dd><dt><a class="struct" href="struct.Report.html" title="struct LibraryMaintain::Tools::PruneIncremental::Report">Report</a></dt><dd>The complete result of one <code>Maintain Clean</code> run; serialized verbatim by
+<code>--JSON</code>.</dd><dt><a class="struct" href="struct.SectionReport.html" title="struct LibraryMaintain::Tools::PruneIncremental::SectionReport">Section<wbr>Report</a></dt><dd>One scanned scope (one target profile’s <code>incremental</code>, <code>tmp</code> or
+<code>build-reactor</code>).</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.Build_Gc_Mode.html" title="enum LibraryMaintain::Tools::PruneIncremental::Build_Gc_Mode">Build_<wbr>Gc_<wbr>Mode</a></dt><dd>Whether the opt-in <code>Maintain Build</code> GC hook is active.</dd><dt><a class="enum" href="enum.Scope.html" title="enum LibraryMaintain::Tools::PruneIncremental::Scope">Scope</a></dt><dd>The cleanup scope selected by <code>Maintain Clean [Operation]</code>.</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt><a class="constant" href="constant.Schema_Tag.html" title="constant LibraryMaintain::Tools::PruneIncremental::Schema_Tag">Schema_<wbr>Tag</a></dt><dd>Schema tag printed by <code>Maintain Clean --JSON</code>.</dd><dt><a class="constant" href="constant.Session_Pattern.html" title="constant LibraryMaintain::Tools::PruneIncremental::Session_Pattern">Session_<wbr>Pattern</a></dt><dd>Session directory pattern: <code>&lt;crate&gt;-&lt;hash&gt;-&lt;mode&gt;</code>.</dd><dt><a class="constant" href="constant.Trash_Directory.html" title="constant LibraryMaintain::Tools::PruneIncremental::Trash_Directory">Trash_<wbr>Directory</a></dt><dd>Trash directory under the target directory used by two-phase deletion.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Build_Gc_Mode.html" title="fn LibraryMaintain::Tools::PruneIncremental::Build_Gc_Mode">Build_<wbr>Gc_<wbr>Mode</a></dt><dd>The effective <code>LAND_BUILD_GC</code> mode; unset means <code>Off</code>.</dd><dt><a class="fn" href="fn.Build_Gc_Mode_From_Value.html" title="fn LibraryMaintain::Tools::PruneIncremental::Build_Gc_Mode_From_Value">Build_<wbr>Gc_<wbr>Mode_<wbr>From_<wbr>Value</a></dt><dd>Parse <code>LAND_BUILD_GC</code>; unknown values stay off (the safe default).</dd><dt><a class="fn" href="fn.Execute.html" title="fn LibraryMaintain::Tools::PruneIncremental::Execute">Execute</a></dt><dd>Print the report (human text or <code>--JSON</code>) and return the process exit code.</dd><dt><a class="fn" href="fn.Parse_Bytes.html" title="fn LibraryMaintain::Tools::PruneIncremental::Parse_Bytes">Parse_<wbr>Bytes</a></dt><dd>Parse a <code>--Budget</code> value: bytes (<code>1048576</code>) or a binary suffix
+(<code>KiB</code>, <code>MiB</code>, <code>GiB</code>, <code>TiB</code>, <code>K</code>, <code>M</code>, <code>G</code>, <code>T</code>, <code>KB</code>, <code>MB</code>, <code>GB</code>, <code>TB</code>,
+<code>B</code>; case-insensitive, decimals allowed with a suffix).</dd><dt><a class="fn" href="fn.Render_JSON.html" title="fn LibraryMaintain::Tools::PruneIncremental::Render_JSON">Render_<wbr>JSON</a></dt><dd>Serialize one report as deterministic pretty JSON with a trailing newline
+(the <code>println!</code> in <code>Execute</code> adds the newline).</dd><dt><a class="fn" href="fn.Run.html" title="fn LibraryMaintain::Tools::PruneIncremental::Run">Run</a></dt><dd>Compatibility entry point for <code>Maintain Tools PruneIncremental</code>.</dd><dt><a class="fn" href="fn.Run_Build_Gc.html" title="fn LibraryMaintain::Tools::PruneIncremental::Run_Build_Gc">Run_<wbr>Build_<wbr>Gc</a></dt><dd>Best-effort pre/post incremental GC hook for <code>Maintain Build</code>, enabled only
+by <code>LAND_BUILD_GC</code>. Failures and active-build refusals are printed and
+never fail the build.</dd><dt><a class="fn" href="fn.Run_Report.html" title="fn LibraryMaintain::Tools::PruneIncremental::Run_Report">Run_<wbr>Report</a></dt><dd>Run <code>Maintain Clean</code> against the real process probe.</dd></dl></section></div></main></body></html>

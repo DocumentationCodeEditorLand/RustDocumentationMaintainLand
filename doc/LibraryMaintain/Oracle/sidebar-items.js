@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Build","Contract","Module","Origin","Record","Scan","Support"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Detail","Passed"],"struct":["Struct"]};

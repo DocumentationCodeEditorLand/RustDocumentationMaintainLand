@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element\Maintain\Configuration\Source\Build\Contract\Argument.rs`."><title>Argument.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">LibraryMaintain\Build\Contract/</div>Argument.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Build::Contract::Argument: the environment-driven argument set
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! ## Contract
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! - `Struct`: clap `Parser` for every environment-driven build switch; each
+<a href=#6 id=6 data-nosnippet>6</a>//!   switch field has a PascalCase long flag and an environment variable name,
+<a href=#7 id=7 data-nosnippet>7</a>//!   the directory, name and prefix fields have a `Fallback` default, and
+<a href=#8 id=8 data-nosnippet>8</a>//!   `Command` is the required trailing command.
+<a href=#9 id=9 data-nosnippet>9</a>//! - `MUST` every `env` name and long flag keep its shipped literal spelling.
+<a href=#10 id=10 data-nosnippet>10</a>//! - `MUST` `Struct::parse()` is the only reader of the flags and variables.
+<a href=#11 id=11 data-nosnippet>11</a>//! - Refuses a missing required build command when `Command` is absent
+<a href=#12 id=12 data-nosnippet>12</a>//!   (mechanism: clap `required = true` parser error).
+<a href=#13 id=13 data-nosnippet>13</a>//!
+<a href=#14 id=14 data-nosnippet>14</a>//! ## Limits
+<a href=#15 id=15 data-nosnippet>15</a>//!
+<a href=#16 id=16 data-nosnippet>16</a>//! - Does not validate flag or variable values beyond clap's parsing; the
+<a href=#17 id=17 data-nosnippet>17</a>//!   orchestration decides validity.
+<a href=#18 id=18 data-nosnippet>18</a>//! - The directory, name and prefix defaults come from `Fallback`; the compiler
+<a href=#19 id=19 data-nosnippet>19</a>//!   default `Rest` is stated here.
+<a href=#20 id=20 data-nosnippet>20</a>//!
+<a href=#21 id=21 data-nosnippet>21</a>//! Implementation detail: `DirEnvironmentVariable`, `NameEnvironmentVariable`,
+<a href=#22 id=22 data-nosnippet>22</a>//! `PrefixEnvironmentVariable`, `BrowserEnvironmentVariable`,
+<a href=#23 id=23 data-nosnippet>23</a>//! `BundleEnvironmentVariable`, `CompileEnvironmentVariable`,
+<a href=#24 id=24 data-nosnippet>24</a>//! `CleanEnvironmentVariable`, `DebugEnvironmentVariable`,
+<a href=#25 id=25 data-nosnippet>25</a>//! `MountainEnvironmentVariable`, `ElectronEnvironmentVariable`,
+<a href=#26 id=26 data-nosnippet>26</a>//! `CompilerEnvironmentVariable`, `CargoFeaturesEnvironmentVariable`,
+<a href=#27 id=27 data-nosnippet>27</a>//! `DependencyEnvironmentVariable`, `NodeEnvironmentVariable` and
+<a href=#28 id=28 data-nosnippet>28</a>//! `NodeVersionEnvironmentVariable` are the variable names this struct's own
+<a href=#29 id=29 data-nosnippet>29</a>//! attributes read, and no other definition reads them.
+<a href=#30 id=30 data-nosnippet>30</a>
+<a href=#31 id=31 data-nosnippet>31</a>/// The environment-driven argument set of one build.
+<a href=#32 id=32 data-nosnippet>32</a></span><span class="attr">#[derive(Parser, Debug, Clone)]
+<a href=#33 id=33 data-nosnippet>33</a>#[command(
+<a href=#34 id=34 data-nosnippet>34</a>	author,
+<a href=#35 id=35 data-nosnippet>35</a>	version,
+<a href=#36 id=36 data-nosnippet>36</a>	about = <span class="string">"Prepares, builds, and restores project configurations."
+<a href=#37 id=37 data-nosnippet>37</a></span>)]
+<a href=#38 id=38 data-nosnippet>38</a></span><span class="kw">pub struct </span>Struct {
+<a href=#39 id=39 data-nosnippet>39</a>	<span class="doccomment">/// The project directory that holds the manifests.
+<a href=#40 id=40 data-nosnippet>40</a>	</span><span class="attr">#[arg(long = <span class="string">"Directory"</span>, env = DirEnvironmentVariable, default_value = DirectoryDefault, alias = <span class="string">"directory"</span>)]
+<a href=#41 id=41 data-nosnippet>41</a>	</span><span class="kw">pub </span>Directory:String,
+<a href=#42 id=42 data-nosnippet>42</a>
+<a href=#43 id=43 data-nosnippet>43</a>	<span class="doccomment">/// The original base name of the project.
+<a href=#44 id=44 data-nosnippet>44</a>	</span><span class="attr">#[arg(long = <span class="string">"Name"</span>, env = NameEnvironmentVariable, default_value = NameDefault, alias = <span class="string">"name"</span>)]
+<a href=#45 id=45 data-nosnippet>45</a>	</span><span class="kw">pub </span>Name:String,
+<a href=#46 id=46 data-nosnippet>46</a>
+<a href=#47 id=47 data-nosnippet>47</a>	<span class="doccomment">/// The reverse-domain prefix of the bundle identifier.
+<a href=#48 id=48 data-nosnippet>48</a>	</span><span class="attr">#[arg(long = <span class="string">"Prefix"</span>, env = PrefixEnvironmentVariable, default_value = PrefixDefault, alias = <span class="string">"prefix"</span>)]
+<a href=#49 id=49 data-nosnippet>49</a>	</span><span class="kw">pub </span>Prefix:String,
+<a href=#50 id=50 data-nosnippet>50</a>
+<a href=#51 id=51 data-nosnippet>51</a>	<span class="doccomment">/// A browser-specific build flavour.
+<a href=#52 id=52 data-nosnippet>52</a>	</span><span class="attr">#[arg(long = <span class="string">"Browser"</span>, env = BrowserEnvironmentVariable, alias = <span class="string">"browser"</span>)]
+<a href=#53 id=53 data-nosnippet>53</a>	</span><span class="kw">pub </span>Browser:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#54 id=54 data-nosnippet>54</a>
+<a href=#55 id=55 data-nosnippet>55</a>	<span class="doccomment">/// A bundling-specific build flavour.
+<a href=#56 id=56 data-nosnippet>56</a>	</span><span class="attr">#[arg(long = <span class="string">"Bundle"</span>, env = BundleEnvironmentVariable, alias = <span class="string">"bundle"</span>)]
+<a href=#57 id=57 data-nosnippet>57</a>	</span><span class="kw">pub </span>Bundle:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#58 id=58 data-nosnippet>58</a>
+<a href=#59 id=59 data-nosnippet>59</a>	<span class="doccomment">/// A compile-specific build flavour.
+<a href=#60 id=60 data-nosnippet>60</a>	</span><span class="attr">#[arg(long = <span class="string">"Compile"</span>, env = CompileEnvironmentVariable, alias = <span class="string">"compile"</span>)]
+<a href=#61 id=61 data-nosnippet>61</a>	</span><span class="kw">pub </span>Compile:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#62 id=62 data-nosnippet>62</a>
+<a href=#63 id=63 data-nosnippet>63</a>	<span class="doccomment">/// A clean-specific build flavour.
+<a href=#64 id=64 data-nosnippet>64</a>	</span><span class="attr">#[arg(long = <span class="string">"Clean"</span>, env = CleanEnvironmentVariable, alias = <span class="string">"clean"</span>)]
+<a href=#65 id=65 data-nosnippet>65</a>	</span><span class="kw">pub </span>Clean:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#66 id=66 data-nosnippet>66</a>
+<a href=#67 id=67 data-nosnippet>67</a>	<span class="doccomment">/// A debug-specific build flavour.
+<a href=#68 id=68 data-nosnippet>68</a>	</span><span class="attr">#[arg(long = <span class="string">"Debug"</span>, env = DebugEnvironmentVariable, alias = <span class="string">"debug"</span>)]
+<a href=#69 id=69 data-nosnippet>69</a>	</span><span class="kw">pub </span>Debug:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#70 id=70 data-nosnippet>70</a>
+<a href=#71 id=71 data-nosnippet>71</a>	<span class="doccomment">/// The Mountain workbench profile.
+<a href=#72 id=72 data-nosnippet>72</a>	</span><span class="attr">#[arg(long = <span class="string">"Mountain"</span>, env = MountainEnvironmentVariable, alias = <span class="string">"mountain"</span>)]
+<a href=#73 id=73 data-nosnippet>73</a>	</span><span class="kw">pub </span>Mountain:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#74 id=74 data-nosnippet>74</a>
+<a href=#75 id=75 data-nosnippet>75</a>	<span class="doccomment">/// The Electron workbench profile.
+<a href=#76 id=76 data-nosnippet>76</a>	</span><span class="attr">#[arg(long = <span class="string">"Electron"</span>, env = ElectronEnvironmentVariable, alias = <span class="string">"electron"</span>)]
+<a href=#77 id=77 data-nosnippet>77</a>	</span><span class="kw">pub </span>Electron:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#78 id=78 data-nosnippet>78</a>
+<a href=#79 id=79 data-nosnippet>79</a>	<span class="doccomment">/// The compiler variant. Rest is the default: it compiles a project once
+<a href=#80 id=80 data-nosnippet>80</a>	/// per root in ~6 s for the whole editor tree.
+<a href=#81 id=81 data-nosnippet>81</a>	</span><span class="attr">#[arg(
+<a href=#82 id=82 data-nosnippet>82</a>		long = <span class="string">"Compiler"</span>,
+<a href=#83 id=83 data-nosnippet>83</a>		env = CompilerEnvironmentVariable,
+<a href=#84 id=84 data-nosnippet>84</a>		default_value = <span class="string">"Rest"</span>,
+<a href=#85 id=85 data-nosnippet>85</a>		alias = <span class="string">"compiler"
+<a href=#86 id=86 data-nosnippet>86</a>	</span>)]
+<a href=#87 id=87 data-nosnippet>87</a>	</span><span class="kw">pub </span>Compiler:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#88 id=88 data-nosnippet>88</a>
+<a href=#89 id=89 data-nosnippet>89</a>	<span class="doccomment">/// The Cargo features the route profile and tier selection produced.
+<a href=#90 id=90 data-nosnippet>90</a>	</span><span class="attr">#[arg(long = <span class="string">"CargoFeatures"</span>, env = CargoFeaturesEnvironmentVariable, aliases = [<span class="string">"cargofeatures"</span>, <span class="string">"cargo-features"</span>]</span>)]
+<a href=#91 id=91 data-nosnippet>91</a>	<span class="kw">pub </span>CargoFeatures:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#92 id=92 data-nosnippet>92</a>
+<a href=#93 id=93 data-nosnippet>93</a>	<span class="doccomment">/// The Cocoon tier defines the tier selection produced.
+<a href=#94 id=94 data-nosnippet>94</a>	</span><span class="attr">#[arg(long = <span class="string">"CocoonTierDefine"</span>, env = CocoonTierDefineEnvironmentVariable, aliases = [<span class="string">"cocoontierdefine"</span>, <span class="string">"cocoon-tier-define"</span>]</span>)]
+<a href=#95 id=95 data-nosnippet>95</a>	<span class="kw">pub </span>CocoonTierDefine:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#96 id=96 data-nosnippet>96</a>
+<a href=#97 id=97 data-nosnippet>97</a>	<span class="doccomment">/// The dependency source, as `org/repo`, `true`, or free text.
+<a href=#98 id=98 data-nosnippet>98</a>	</span><span class="attr">#[arg(long = <span class="string">"Dependency"</span>, env = DependencyEnvironmentVariable, alias = <span class="string">"dependency"</span>)]
+<a href=#99 id=99 data-nosnippet>99</a>	</span><span class="kw">pub </span>Dependency:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#100 id=100 data-nosnippet>100</a>
+<a href=#101 id=101 data-nosnippet>101</a>	<span class="doccomment">/// The Node.js environment.
+<a href=#102 id=102 data-nosnippet>102</a>	</span><span class="attr">#[arg(long = <span class="string">"Environment"</span>, env = NodeEnvironmentVariable, alias = <span class="string">"environment"</span>)]
+<a href=#103 id=103 data-nosnippet>103</a>	</span><span class="kw">pub </span>Environment:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#104 id=104 data-nosnippet>104</a>
+<a href=#105 id=105 data-nosnippet>105</a>	<span class="doccomment">/// The Node.js sidecar version to bundle.
+<a href=#106 id=106 data-nosnippet>106</a>	</span><span class="attr">#[arg(long = <span class="string">"NodeVersion"</span>, env = NodeVersionEnvironmentVariable, aliases = [<span class="string">"nodeversion"</span>, <span class="string">"node-version"</span>]</span>)]
+<a href=#107 id=107 data-nosnippet>107</a>	<span class="kw">pub </span>NodeVersion:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#108 id=108 data-nosnippet>108</a>
+<a href=#109 id=109 data-nosnippet>109</a>	<span class="doccomment">/// The build command and its arguments.
+<a href=#110 id=110 data-nosnippet>110</a>	</span><span class="attr">#[arg(required = <span class="bool-val">true</span>, last = <span class="bool-val">true</span>)]
+<a href=#111 id=111 data-nosnippet>111</a>	</span><span class="kw">pub </span>Command:Vec&lt;String&gt;,
+<a href=#112 id=112 data-nosnippet>112</a>}
+<a href=#113 id=113 data-nosnippet>113</a>
+<a href=#114 id=114 data-nosnippet>114</a><span class="kw">pub mod </span>Variable;
+<a href=#115 id=115 data-nosnippet>115</a>
+<a href=#116 id=116 data-nosnippet>116</a><span class="kw">use </span>clap::Parser;
+<a href=#117 id=117 data-nosnippet>117</a>
+<a href=#118 id=118 data-nosnippet>118</a><span class="kw">use </span><span class="kw">crate</span>::Build::Contract::{
+<a href=#119 id=119 data-nosnippet>119</a>	Argument::Variable::{
+<a href=#120 id=120 data-nosnippet>120</a>		Build::{
+<a href=#121 id=121 data-nosnippet>121</a>			CargoFeaturesEnvironmentVariable::Const <span class="kw">as </span>CargoFeaturesEnvironmentVariable,
+<a href=#122 id=122 data-nosnippet>122</a>			CompilerEnvironmentVariable::Const <span class="kw">as </span>CompilerEnvironmentVariable,
+<a href=#123 id=123 data-nosnippet>123</a>			DependencyEnvironmentVariable::Const <span class="kw">as </span>DependencyEnvironmentVariable,
+<a href=#124 id=124 data-nosnippet>124</a>		},
+<a href=#125 id=125 data-nosnippet>125</a>		Flavour::{
+<a href=#126 id=126 data-nosnippet>126</a>			BrowserEnvironmentVariable::Const <span class="kw">as </span>BrowserEnvironmentVariable,
+<a href=#127 id=127 data-nosnippet>127</a>			BundleEnvironmentVariable::Const <span class="kw">as </span>BundleEnvironmentVariable,
+<a href=#128 id=128 data-nosnippet>128</a>			CleanEnvironmentVariable::Const <span class="kw">as </span>CleanEnvironmentVariable,
+<a href=#129 id=129 data-nosnippet>129</a>			CompileEnvironmentVariable::Const <span class="kw">as </span>CompileEnvironmentVariable,
+<a href=#130 id=130 data-nosnippet>130</a>			DebugEnvironmentVariable::Const <span class="kw">as </span>DebugEnvironmentVariable,
+<a href=#131 id=131 data-nosnippet>131</a>			ElectronEnvironmentVariable::Const <span class="kw">as </span>ElectronEnvironmentVariable,
+<a href=#132 id=132 data-nosnippet>132</a>			MountainEnvironmentVariable::Const <span class="kw">as </span>MountainEnvironmentVariable,
+<a href=#133 id=133 data-nosnippet>133</a>		},
+<a href=#134 id=134 data-nosnippet>134</a>		Identity::{
+<a href=#135 id=135 data-nosnippet>135</a>			DirEnvironmentVariable::Const <span class="kw">as </span>DirEnvironmentVariable,
+<a href=#136 id=136 data-nosnippet>136</a>			NameEnvironmentVariable::Const <span class="kw">as </span>NameEnvironmentVariable,
+<a href=#137 id=137 data-nosnippet>137</a>			PrefixEnvironmentVariable::Const <span class="kw">as </span>PrefixEnvironmentVariable,
+<a href=#138 id=138 data-nosnippet>138</a>		},
+<a href=#139 id=139 data-nosnippet>139</a>		Node::{
+<a href=#140 id=140 data-nosnippet>140</a>			NodeEnvironmentVariable::Const <span class="kw">as </span>NodeEnvironmentVariable,
+<a href=#141 id=141 data-nosnippet>141</a>			NodeVersionEnvironmentVariable::Const <span class="kw">as </span>NodeVersionEnvironmentVariable,
+<a href=#142 id=142 data-nosnippet>142</a>		},
+<a href=#143 id=143 data-nosnippet>143</a>	},
+<a href=#144 id=144 data-nosnippet>144</a>	Environment::Cocoon::Const <span class="kw">as </span>CocoonTierDefineEnvironmentVariable,
+<a href=#145 id=145 data-nosnippet>145</a>	Fallback::{
+<a href=#146 id=146 data-nosnippet>146</a>		Const <span class="kw">as </span>DirectoryDefault,
+<a href=#147 id=147 data-nosnippet>147</a>		Name::Const <span class="kw">as </span>NameDefault,
+<a href=#148 id=148 data-nosnippet>148</a>		Prefix::Const <span class="kw">as </span>PrefixDefault,
+<a href=#149 id=149 data-nosnippet>149</a>	},
+<a href=#150 id=150 data-nosnippet>150</a>};
+</code></pre></div></section></main></body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Build::Driver::Integrality: every registered generator, domain, gate and validator is reachable from the normal build"><title>LibraryMaintain::Build::Driver::Integrality - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Integrality</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Integrality</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#builddriverintegrality-every-registered-generator-domain-gate-and-validator-is-reachable-from-the-normal-build" title="Build::Driver::Integrality: every registered generator, domain, gate and validator is reachable from the normal build">Build::Driver::Integrality: every registered generator, domain, gate and validator is reachable from the normal build</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Build::<wbr>Driver</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Build</a>::<wbr><a href="../index.html">Driver</a></div><h1>Module <span>Integrality</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Build/Driver/Integrality.rs.html#1-244">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="builddriverintegrality-every-registered-generator-domain-gate-and-validator-is-reachable-from-the-normal-build"><a class="doc-anchor" href="#builddriverintegrality-every-registered-generator-domain-gate-and-validator-is-reachable-from-the-normal-build">§</a>Build::Driver::Integrality: every registered generator, domain, gate and validator is reachable from the normal build</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Fn(&amp;Path) -&gt; Result&lt;(), String&gt;</code>: static, read-only check run inside
+<code>Build::Driver::Derive::Fn</code> (so every non-dry-run <code>Maintain Build</code> runs
+it) that fails when a registered producer or gate is no longer reachable
+from the normal build graph. It reads the build driver and gate sources at
+compile time (<code>include_str!</code>), so the check is a ratchet on the wiring
+itself, not a second registry.</li>
+<li><code>MUST</code> verify each link of the graph:
+<ul>
+<li><code>Build::Driver::Derive::Fn</code> still calls <code>Facts::Ensure::Auto_Gated</code>,
+<code>Codegen::Engine::All::Fn::Fn</code>, <code>Derivation::Catalog::All()</code> +
+<code>(Entry.Emit)</code>, <code>Build::Driver::Integrality::Fn</code> and <code>Gate::Fn()</code>;</li>
+<li>every <code>Codegen::Engine::Verb::Enum</code> spelling (<code>Verb.rs</code>) is either in
+<code>Codegen::Engine::All::Operations::Const</code> or one of the two classified
+non-<code>All</code> verbs: <code>Reconcile</code> (compares a Plan with an Export, emits
+nothing) and <code>Profiles</code> (emitted by <code>Template::Profiles::Project</code>,
+freshness-gated by <code>TemplateCheck</code> in <code>Gate::Fn</code>); every operation in
+<code>Operations::Const</code> names a declared verb and no name repeats;</li>
+<li><code>Gate::Fn</code> still calls <code>Codegen_Check::Fn</code>, <code>Template_Check::Fn</code> and
+<code>Gate::Derivation::Fn</code>;</li>
+<li><code>Gate::Derivation::Fn</code> still calls <code>Catalog::Validate</code>,
+<code>Catalog::Ledger_Findings</code> and <code>Validation_Harness_Check</code>, and
+<code>Validation_Harness_Check</code> still runs <code>Validate::Run_Gated</code>;</li>
+<li><code>Validate::Run_Gated</code> / <code>Validate::Run</code> still iterate
+<code>Validate::Registry::All()</code>, and the registry still exposes <code>All()</code>.</li>
+</ul>
+</li>
+<li><code>MUST</code> name every missing link in the error (mechanism: <code>Problems</code> is
+collected and joined, never short-circuited).</li>
+<li><code>MUST NOT</code> write or derive any artifact; the gate harness owns semantic
+freshness, this owns reachability.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Source-text reachability, not a call-graph proof: a call guarded by a
+false constant still counts as present. Semantic correctness stays with
+the gate rows and validators the hook runs.</li>
+<li>Because: a generator, derivation or gate that exists in a registry but is
+not reached by the ordinary build is a manual step in disguise.</li>
+</ul>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn LibraryMaintain::Build::Driver::Integrality::Fn">Fn</a></dt><dd>Verify the normal build graph reaches every registered producer and gate.</dd></dl></section></div></main></body></html>

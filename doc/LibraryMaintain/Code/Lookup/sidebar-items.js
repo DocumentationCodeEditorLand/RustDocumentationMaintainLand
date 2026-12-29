@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Hole","Meaning","Member","One","Rows","Schema","Type"]};

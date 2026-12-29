@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Asset_Plan","Clear_Resource_Destination","Configure_Tauri","Copy_Or_Replace","Embedded_Assets","Ensure_Extensions_Manifest","Materialize_Static_Application_At","Prepare_Frontend"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Flavors","Icons","JSON","Presets","Profiles","Reactor","Readme","Root","Shells"],"fn":["Flavor_Path","Icon_Dir","Icon_Image","Profile_Path","Shell_Path","Shell_Slug"]};

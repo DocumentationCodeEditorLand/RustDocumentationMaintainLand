@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Run::Setup::CLI: the configuration-driven run"><title>LibraryMaintain::Run::Setup::CLI - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module CLI</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module CLI</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#runsetupcli-the-configuration-driven-run" title="Run::Setup::CLI: the configuration-driven run">Run::Setup::CLI: the configuration-driven run</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Run::<wbr>Setup</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Run</a>::<wbr><a href="../index.html">Setup</a></div><h1>Module <span>CLI</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Run/Setup/CLI.rs.html#1-127">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="runsetupcli-the-configuration-driven-run"><a class="doc-anchor" href="#runsetupcli-the-configuration-driven-run">§</a>Run::Setup::CLI: the configuration-driven run</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Fn(Argument:&amp;Struct, Subcommand:Option&lt;Verb&gt;) -&gt; Type&lt;()&gt;</code>: load the
+configuration, dispatch a subcommand when one is given, otherwise run
+<code>Argument.Profile</code>; refuse when neither is given.</li>
+<li><code>MUST</code> resolve the profile through <code>Build::Resolution::Plan::Resolve</code> for
+<code>Run</code>, <code>ShowProfile</code>, <code>ValidateProfile</code> and <code>Resolve</code>: alias, generated
+route, <code>-reactor</code> variation, Route row, Decision row, features, icon,
+output paths and generated-artifact validation have one owner, the same
+plan <code>Maintain Build</code> resolves.</li>
+<li><code>MUST</code> layer the run environment once through <code>Dual</code>, then apply explicit
+flag overrides through <code>Overrides</code>, then publish the plan’s Route/Decision
+pairs through <code>Plan::Context::Publish</code>, so the route keys (<code>LandRoute</code>,
+<code>LandPreset</code>, <code>Variant</code>, <code>Pack</code>, <code>Boot</code>, <code>Product</code>) are authoritative
+exactly as they are for <code>Build</code>.</li>
+<li><code>MUST</code> default <code>Compiler</code> to <code>Rest</code>, apply the shared featureless-profile
+defaults (<code>NODE_ENV</code>, <code>NODE_VERSION</code>, <code>Bundle</code>, <code>Clean</code>, <code>Compile</code>),
+resolve <code>Build::Contract::Decision</code> and publish its <code>LandBundle*</code> pairs,
+and publish the
+<code>Increment</code>/<code>__INCREMENT__</code>/<code>__DEV__</code>/<code>__TRACK_DISPOSABLES__</code>/
+<code>__LAND_DEFINES__</code> environment exactly as <code>Build</code> does (mechanism: the
+shared <code>Build::Driver::CLI</code> helpers).</li>
+<li><code>MUST</code> accept the union of the shell and build key vocabularies when
+<code>MergeEnvironment</code> is true, so the dev child receives every variable
+<code>Build</code> would receive.</li>
+<li><code>MUST</code> stop before the child process when <code>DryRun</code> is true.</li>
+<li><code>MUST</code> start Maintain’s own polling watcher over the existing
+configuration inputs when the resolved environment enables hot reload or
+watch mode, refreshing <code>Target/Run/reload.signal</code> on a change and
+restarting the development child on the debounced change generation
+(mechanism:
+<code>Run::Lifecycle::Process::Orchestrate::Launch::Watcher::Attach::Fn</code> and
+<code>Runtime::Command::Stream::Supervised</code>).</li>
+<li><code>MUST</code> pass <code>--HotReload</code>, <code>--Watch</code> and <code>--LiveReloadPort</code> to the child
+as <code>HOT_RELOAD</code>, <code>WATCH</code> and <code>LIVE_RELOAD_PORT</code>, overriding template,
+shell, profile and <code>--Env</code> layers (mechanism:
+<code>Run::Values::Environment::Switch::Apply::Fn</code>).</li>
+<li><code>MUST</code> build the Sky pages and materialize the embedded frontend
+(<code>Build::Driver::CLI::Environment::Prepare_Embedded_Frontend::Fn</code>) before
+<code>pnpm tauri dev</code>, so Tauri’s <code>frontendDist</code> validation sees the same
+<code>Target/frontend</code> the build path prepares.</li>
+<li><code>MUST</code> pass <code>--config &lt;override&gt;</code> to <code>pnpm tauri dev</code>, built by
+<code>Build::Driver::CLI::Stage::TauriConfigOverride::Fn</code>, so the dev child
+resolves the same per-host <code>frontendDist</code> and resource map as <code>Build</code>.</li>
+<li>Refuses a missing or unreadable configuration file when
+<code>Configuration::Load::Fn</code> fails (mechanism: <code>Result</code> mapped to
+<code>Enum::Refused</code>).</li>
+<li>Refuses an unknown profile name in <code>Launch::Run::Fn</code>, <code>Show</code>, <code>Validate</code>
+and <code>Resolve</code> through <code>Build::Resolution::Plan::Resolve</code> (mechanism: the
+one resolver’s <code>Enum::Refused</code>).</li>
+<li><code>MUST NOT</code> rename the printed header or the resolved-environment summary;
+they are the output contract.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Does not write or migrate the configuration file.</li>
+<li><code>List</code> omits profiles whose names start with neither <code>debug</code> nor
+<code>production</code>, <code>release</code> or <code>web</code>.</li>
+</ul>
+<p>Implementation detail: <code>Resolve::Dispatch::Fn</code>, <code>Launch::Run::Fn</code>,
+<code>Resolve::Relevant::Fn</code> and <code>Launch::Execute::Fn</code> are the private steps of
+the run; <code>List</code>, <code>Show</code>, <code>Validate</code>, <code>Resolve</code>, <code>Header</code>, <code>Print</code>, <code>Alias</code>,
+<code>Dual</code> and <code>Overrides</code> live in <code>Configuration::Profile::CLI</code>.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Launch/index.html" title="mod LibraryMaintain::Run::Setup::CLI::Launch">Launch</a></dt><dd>Run::Setup::CLI::Launch: Launch leaves</dd><dt><a class="mod" href="Resolve/index.html" title="mod LibraryMaintain::Run::Setup::CLI::Resolve">Resolve</a></dt><dd>Run::Setup::CLI::Resolve: Resolve leaves</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn LibraryMaintain::Run::Setup::CLI::Fn">Fn</a></dt><dd>Run one configuration-driven development run, or one of its subcommands.</dd></dl></section></div></main></body></html>

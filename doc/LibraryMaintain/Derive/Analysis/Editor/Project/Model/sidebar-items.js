@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Field","Operation","OperationKind","Parameter","RecordField","Service","Type","Variant"]};

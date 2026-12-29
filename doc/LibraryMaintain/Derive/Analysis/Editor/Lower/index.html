@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Derive::Editor::Lower: one TypeScript construct into IR, or a refusal"><title>LibraryMaintain::Derive::Analysis::Editor::Lower - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../../" data-static-root-path="../../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Lower</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Lower</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#deriveeditorlower-one-typescript-construct-into-ir-or-a-refusal" title="Derive::Editor::Lower: one TypeScript construct into IR, or a refusal">Derive::Editor::Lower: one TypeScript construct into IR, or a refusal</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Derive::<wbr>Analysis::<wbr>Editor</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../../index.html">LibraryMaintain</a>::<wbr><a href="../../../index.html">Derive</a>::<wbr><a href="../../index.html">Analysis</a>::<wbr><a href="../index.html">Editor</a></div><h1>Module <span>Lower</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../../src/LibraryMaintain/Derive/Editor/Lower.rs.html#1-76">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="deriveeditorlower-one-typescript-construct-into-ir-or-a-refusal"><a class="doc-anchor" href="#deriveeditorlower-one-typescript-construct-into-ir-or-a-refusal">§</a>Derive::Editor::Lower: one TypeScript construct into IR, or a refusal</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Block(Nodes, Scope) -&gt; Result&lt;Vec&lt;Instruction&gt;, Refusal&gt;</code>: lowers a
+statement list in order, copying the scope so an inner block inherits
+names and returns none of its own, and marks a <code>Let</code> mutable when a later
+statement assigns it.</li>
+<li><code>One(Node, Scope) -&gt; Result&lt;Vec&lt;Instruction&gt;, Refusal&gt;</code>: lowers one
+statement into zero or more instructions.</li>
+<li><code>Value_(Node, Scope) -&gt; Result&lt;Expression, Refusal&gt;</code>: lowers one
+expression into an <code>Expression</code>.</li>
+<li><code>Refusal</code>: the reason one construct was not lowered; <code>Refusal::New</code>
+constructs one.</li>
+<li><code>Scope</code>: the names and types one body may refer to, including parameters,
+locals, realised operations, signatures, known types, owner and return
+type.</li>
+<li><code>MUST</code> lower only the closed vocabulary: <code>return</code> (with a value),
+<code>if</code>/<code>else</code>, <code>while</code>, <code>for</code>, blocks, variable bindings (<code>const</code>, <code>let</code>,
+<code>var</code>), assignments and increments to locals declared in the same block,
+<code>push</code>, member and optional-narrowed access, <code>length</code>, parameter and local
+reads, <code>this</code>, booleans, integers, strings, template literals, object
+literals, arrow closures, the eight comparisons, <code>&amp;&amp;</code>/<code>||</code>, <code>+</code>/<code>-</code>/<code>*</code>,
+<code>| 0</code>, <code>Math.max</code>/<code>Math.min</code>, <code>new Type(..)</code>, calls to realised static
+operations, calls to realised instance operations on the receiver, and
+invocation of a callback parameter.</li>
+<li><code>MUST</code> refuse an unknown identifier, an unknown callee, <code>/</code>, a non-numeric
+<code>+</code>, a wrong-arity <code>new</code> and any construct outside the vocabulary rather
+than approximating it (mechanism: <code>Result&lt;_, Refusal&gt;</code>).</li>
+<li><code>MUST</code> keep arithmetic domain-aware: unsigned addition and subtraction
+saturate, and mixed <code>U32</code>/<code>I32</code> operands are refused (mechanism:
+<code>Combine</code>).</li>
+<li><code>MUST</code> mark a local or parameter mutable only when the body writes it
+(mechanism: <code>Assigned_</code> and <code>Mutated</code>).</li>
+<li><code>MUST NOT</code> emit a fallback arm: every unsupported construct returns a
+<code>Refusal</code> naming the construct (mechanism: <code>match</code>).</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Does not lower destructuring, compound assignment, property assignment,
+division, <code>return</code> without a value, block-bodied arrow functions or unary
+operators other than <code>!</code>.</li>
+<li>Does not reject <code>var</code>: every variable declaration is lowered as a
+block-local binding and hoisting is not modelled.</li>
+<li>Does not resolve named or generic arrow-parameter annotations; only
+primitive annotations are read, and an unannotated parameter is <code>Any</code>.</li>
+<li>Does not resolve a type graph: types come only from <code>Scope::Known</code> and the
+selected operation signatures.</li>
+<li>Does not guarantee generated Rust compiles; it emits IR only for the
+lowered vocabulary.</li>
+</ul>
+<p>Because: <code>+</code> is addition or string concatenation and <code>-</code> differs by
+signedness, so the scope maps every known name to its projected type.</p>
+<p>Cohesive mechanism: <code>Refusal</code>, <code>Scope</code>, <code>Block</code>, <code>One</code> and <code>Value_</code> are the
+lowering vocabulary; the private helpers (<code>Assigned_</code>, <code>Bind</code>, <code>Declared</code>,
+<code>Assign</code>, <code>For_</code>, <code>Update_</code>, <code>Conditional</code>, <code>Construct</code>, <code>Record</code>,
+<code>Coerce</code>, <code>Template_</code>, <code>Unary_</code>, <code>Promote</code>, <code>Binary_</code>, <code>Integer</code>, <code>Call_</code>,
+<code>Method_</code>, <code>Intrinsic_</code>, <code>Argument_</code>, <code>Compare</code>, <code>Logic_</code> and <code>Combine</code>)
+and <code>Scope</code>’s private methods serve that vocabulary and splitting them
+would scatter the refusal rules.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Binding/index.html" title="mod LibraryMaintain::Derive::Analysis::Editor::Lower::Binding">Binding</a></dt><dd>Derive::Editor::Lower::Binding: the binding and declaration lowering</dd><dt><a class="mod" href="Contract/index.html" title="mod LibraryMaintain::Derive::Analysis::Editor::Lower::Contract">Contract</a></dt><dd>Derive::Editor::Lower::Contract: the refusal, scope and literal contract</dd><dt><a class="mod" href="Expression/index.html" title="mod LibraryMaintain::Derive::Analysis::Editor::Lower::Expression">Expression</a></dt><dd>Derive::Editor::Lower::Expression: the expression lowering</dd><dt><a class="mod" href="Operator/index.html" title="mod LibraryMaintain::Derive::Analysis::Editor::Lower::Operator">Operator</a></dt><dd>Derive::Editor::Lower::Operator: the operator and call lowering</dd><dt><a class="mod" href="Statement/index.html" title="mod LibraryMaintain::Derive::Analysis::Editor::Lower::Statement">Statement</a></dt><dd>Derive::Editor::Lower::Statement: the statement lowering</dd></dl></section></div></main></body></html>

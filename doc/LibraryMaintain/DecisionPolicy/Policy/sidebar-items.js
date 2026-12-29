@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Operation_Classes"],"fn":["Operation_Class_Decisions"],"struct":["Operation_Class"]};

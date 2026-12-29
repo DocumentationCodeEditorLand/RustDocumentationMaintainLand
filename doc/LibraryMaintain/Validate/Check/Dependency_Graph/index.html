@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validate::Check::Dependency_Graph: static Cargo dependency graph checks"><title>LibraryMaintain::Validate::Check::Dependency_Graph - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Dependency_Graph</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Dependency_<wbr>Graph</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#validatecheckdependency_graph-static-cargo-dependency-graph-checks" title="Validate::Check::Dependency_Graph: static Cargo dependency graph checks">Validate::Check::Dependency_Graph: static Cargo dependency graph checks</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Validate::<wbr>Check</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Validate</a>::<wbr><a href="../index.html">Check</a></div><h1>Module <span>Dependency_<wbr>Graph</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Validate/Check/Dependency_Graph.rs.html#1-1190">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="validatecheckdependency_graph-static-cargo-dependency-graph-checks"><a class="doc-anchor" href="#validatecheckdependency_graph-static-cargo-dependency-graph-checks">§</a>Validate::Check::Dependency_Graph: static Cargo dependency graph checks</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li>Reads the root <code>Cargo.toml</code> <code>[workspace]</code> (<code>members</code>, <code>exclude</code>,
+<code>[workspace.dependencies]</code>) and every member manifest, then classifies
+each member <code>.rs</code> file into normal, test or build scope:
+<ul>
+<li>test scope: any path component <code>Test</code>, <code>Tests</code>, <code>tests</code>, <code>TestHarness</code>
+or a test-shaped file name;</li>
+<li>build scope: the declared <code>package.build</code> script, <code>build.rs</code>,
+<code>Configuration/Build/**</code>, <code>build/**</code>, plus files reached through <code>#[path = "..."]</code> or <code>include!("...")</code> from a build-scope file;</li>
+<li>normal scope: everything else (including generated Rust compiled into
+the crate).</li>
+</ul>
+</li>
+<li>Dependency usage is a token-aware identifier scan (comments and strings
+skipped, shared with <code>Validate::Check::Acronym_Naming</code>). A dependency key
+is matched by its crate-root identifier (<code>-</code> → <code>_</code>); an optional
+dependency referenced by a feature (<code>dep:key</code>, <code>key/feature</code>,
+<code>key?/feature</code>) counts as used.</li>
+<li>Checks (report-only <code>Warning</code> rows, so a false positive from a macro,
+generated code or a build-driver feature never fails the gate):
+<ul>
+<li>unused normal, dev and build dependencies;</li>
+<li>test-only leakage: a normal dependency referenced only from test scope;</li>
+<li>feature integrity: <code>dep:</code>, <code>dep/feature</code>, <code>dep?/feature</code> and bare
+feature items resolve; <code>required-features</code> resolve;</li>
+<li>workspace consistency: <code>workspace = true</code> resolves in
+<code>[workspace.dependencies]</code>; a member <code>default-features = false</code> that the
+workspace entry overrides is reported; unreferenced workspace
+dependencies are <code>Info</code>;</li>
+<li>dead features: a declared non-<code>default</code> feature never named by <code>feature = "..."</code> in its own source, never in its own <code>required-features</code>, never
+named by another feature’s bare item and never named as a cross-member
+<code>dep/Feature</code>.</li>
+</ul>
+</li>
+<li>Ratchet: <code>legacy_direct_deps</code> counts non-dev direct <code>oxc_*</code>, <code>tsrs_*</code> and
+<code>lightningcss</code> dependencies outside <code>Substrate/Syntactic</code> and <code>hex</code> /
+<code>sha2</code> outside <code>Substrate/Hosted</code>. A count above the checked-in baseline
+is a <code>Warning</code>; below it is <code>Info</code> progress.</li>
+<li>Baseline update: <code>Maintain Validate --Only dependency-graph --UpdateBaseline</code> writes <code>Element/Maintain/Configuration/Validate/ Baseline/dependency-graph.json</code>; every other path is read-only.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Macro-generated references, <code>CARGO_FEATURE_*</code> reads, and dependencies used
+only through a derive macro without naming the crate are not modelled; the
+checks are report-only until the baseline is clean.</li>
+<li>Inline <code>#[cfg(test)] mod ...</code> blocks inside normal files count as normal
+scope, so a test-only dependency used only inside such a block is not
+reported.</li>
+<li>Target-specific dependency tables are merged with the top-level tables;
+duplicate declarations of the same key in the same kind are counted once.</li>
+<li>Cross-member feature references are matched by feature name, not by
+resolving the dependency to its owning member.</li>
+</ul>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Dependency.html" title="struct LibraryMaintain::Validate::Check::Dependency_Graph::Dependency">Dependency</a></dt><dd>One declared dependency of one member.</dd><dt><a class="struct" href="struct.Findings.html" title="struct LibraryMaintain::Validate::Check::Dependency_Graph::Findings">Findings</a></dt><dd>Result of one dependency-graph scan.</dd><dt><a class="struct" href="struct.Member.html" title="struct LibraryMaintain::Validate::Check::Dependency_Graph::Member">Member</a></dt><dd>One parsed workspace member.</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt><a class="constant" href="constant.Baseline_Relative.html" title="constant LibraryMaintain::Validate::Check::Dependency_Graph::Baseline_Relative">Baseline_<wbr>Relative</a></dt><dd>Relative path of the dependency-graph ratchet baseline.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Run.html" title="fn LibraryMaintain::Validate::Check::Dependency_Graph::Run">Run</a></dt><dd>Run the dependency-graph checks; returns a report.</dd><dt><a class="fn" href="fn.Scan.html" title="fn LibraryMaintain::Validate::Check::Dependency_Graph::Scan">Scan</a></dt><dd>Scan the workspace rooted at <code>Root</code>.</dd></dl></section></div></main></body></html>

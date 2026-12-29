@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Runtime::Command::Limit: run a program under a deadline"><title>LibraryMaintain::Runtime::Command::Limit - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Limit</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Limit</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#runtimecommandlimit-run-a-program-under-a-deadline" title="Runtime::Command::Limit: run a program under a deadline">Runtime::Command::Limit: run a program under a deadline</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Runtime::<wbr>Command</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Runtime</a>::<wbr><a href="../index.html">Command</a></div><h1>Module <span>Limit</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Runtime/Command/Limit.rs.html#1-37">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="runtimecommandlimit-run-a-program-under-a-deadline"><a class="doc-anchor" href="#runtimecommandlimit-run-a-program-under-a-deadline">§</a>Runtime::Command::Limit: run a program under a deadline</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Fn::Fn(Program:&amp;str, Args:&amp;[&amp;str], CWD:&amp;Path, Seconds:u64) -&gt; Type&lt;Struct&gt;</code>: spawn <code>Program</code> with <code>Args</code> in <code>CWD</code>, close standard input,
+capture stdout and stderr through <code>Hosted::Process::Run::Block</code>, and
+return the exit code and both streams; terminate the process tree and reap
+the child after <code>Seconds</code> when <code>Seconds</code> is non-zero.</li>
+<li><code>MUST</code> treat <code>Seconds == 0</code> as no deadline (mechanism: the early `Seconds
+<blockquote>
+<p>0<code>guard before setting</code>Specification.Timeout`).</p>
+</blockquote>
+</li>
+<li><code>MUST</code> drain stdout and stderr concurrently so a child writing more than a
+pipe buffer cannot deadlock (mechanism: the two concurrent Hosted
+readers).</li>
+<li><code>MUST</code> kill and reap a child that passes the deadline and return
+<code>Err(Enum::Command)</code> naming the program and timeout (mechanism:
+<code>Hosted::Process::Status::TimedOut</code> mapped to the legacy message).</li>
+<li><code>MUST</code> return <code>Err(Enum::Command)</code> only when the program cannot be
+spawned, waiting fails or the deadline expires; a non-zero exit is
+returned as <code>Code</code> (mechanism: <code>Result</code> and <code>Output::Struct</code>).</li>
+<li>Refuses a shell: <code>Program</code> and <code>Args</code> are passed as a list (mechanism:
+<code>std::process::Command::args</code>).</li>
+<li><code>MUST</code> resolve a bare <code>Program</code> with the host’s executable suffixes and
+give the child a <code>PATH</code> that includes the resolved POSIX shell’s directory
+(mechanism: <code>Resolve::Fn::Fn</code> and <code>Shell::Environment::Path::Fn</code>).</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Does not bound the captured output size; <code>OutputLimit: usize::MAX</code> keeps
+the legacy unbounded capture while still draining concurrently.</li>
+<li>Does not enforce a deadline when <code>Seconds</code> is zero.</li>
+<li>The total deadline starts before spawn, so spawn time counts against
+<code>Seconds</code>.</li>
+</ul>
+<p>Schema index: <code>Limit</code> declares its one leaf.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Fn/index.html" title="mod LibraryMaintain::Runtime::Command::Limit::Fn">Fn</a></dt><dd>Runtime::Command::Limit::Fn: run a program under a deadline and capture its result</dd></dl></section></div></main></body></html>

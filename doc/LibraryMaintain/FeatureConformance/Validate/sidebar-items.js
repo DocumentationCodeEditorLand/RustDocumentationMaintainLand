@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Expected_Profiles"],"fn":["Invariants"]};

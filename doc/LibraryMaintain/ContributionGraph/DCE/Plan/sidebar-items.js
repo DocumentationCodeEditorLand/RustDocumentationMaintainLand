@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Candidate","Kept","Policy","Schema"],"fn":["Canonical","Compiled_Of","Fn","Validate"],"struct":["Plan","Row"]};

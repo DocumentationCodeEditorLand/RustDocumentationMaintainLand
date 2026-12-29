@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Declarations","Node","NodeOf","Parse","Sheet","VariableOf","Variables"]};

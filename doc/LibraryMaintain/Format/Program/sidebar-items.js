@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Python","Rust","Shell","TypeScript"]};

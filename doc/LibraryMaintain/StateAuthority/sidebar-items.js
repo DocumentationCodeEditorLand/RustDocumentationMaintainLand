@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Domain_ID","Generator","Regen","Schema","TS_Artifact","Version"],"fn":["Artifacts","Check","Fn","Publish","Publish_To","Rows","TypeScript"],"struct":["CocoonOwnership","DerivedFrom","DomMirror","Domain","DomainRow","GateFact","Input","InstallSite","Mirror","Output","Projection","RemovedSymbol","ServiceFact","ServiceUpstream","Summary"]};

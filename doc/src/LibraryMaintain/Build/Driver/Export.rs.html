@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element\Maintain\Configuration\Source\Build\Driver\Export.rs`."><title>Export.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">LibraryMaintain\Build\Driver/</div>Export.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Build::Driver::Export: the export runner's functional driver
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! ## Contract
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! - `Context`: inputs one export handler reads (profile, store path, the two
+<a href=#6 id=6 data-nosnippet>6</a>//!   pure rows, root, Rest binary, environment, configuration, build args).
+<a href=#7 id=7 data-nosnippet>7</a>//! - `Outcome`: one handler's digest, command, gate and receipt.
+<a href=#8 id=8 data-nosnippet>8</a>//! - `Handler`: `fn(&amp;Context) -&gt; Result&lt;Outcome, String&gt;`.
+<a href=#9 id=9 data-nosnippet>9</a>//! - `Handler_For(&amp;str) -&gt; Option&lt;Handler&gt;`: resolves the eight non-retire
+<a href=#10 id=10 data-nosnippet>10</a>//!   hooks `resolve`, `derive`, `compile`, `stage`, `build`, `package`,
+<a href=#11 id=11 data-nosnippet>11</a>//!   `verify` and `settle`, or returns `None`.
+<a href=#12 id=12 data-nosnippet>12</a>//! - `Run(&amp;[Store::Workflow::Step::Type], &amp;Context) -&gt;
+<a href=#13 id=13 data-nosnippet>13</a>//!   (Vec&lt;Store::Workflow::Step::Type&gt;, Result&lt;(), String&gt;)`: folds the plan
+<a href=#14 id=14 data-nosnippet>14</a>//!   through `Store::Workflow::Procedure::Advance::Fn` in order, marking `Ran`
+<a href=#15 id=15 data-nosnippet>15</a>//!   on `Ok` and `Refused` plus a stop on `Err`.
+<a href=#16 id=16 data-nosnippet>16</a>//! - `Refresh_Derived(&amp;Path) -&gt; Result&lt;(), String&gt;`: refreshes `Cascade::Run`,
+<a href=#17 id=17 data-nosnippet>17</a>//!   `Key::Collect` and the derived boundaries when the store exists.
+<a href=#18 id=18 data-nosnippet>18</a>//! - `Refresh_Store(&amp;Path) -&gt; Result&lt;(), String&gt;`: refreshes derived tables and
+<a href=#19 id=19 data-nosnippet>19</a>//!   runs `Store::Build::Check::Run::Fn`; refuses on any diagnostic.
+<a href=#20 id=20 data-nosnippet>20</a>//! - `MUST` stop on the first refusal so later steps never claim to have run.
+<a href=#21 id=21 data-nosnippet>21</a>//! - Refuses an unknown hook by name (mechanism: `match` returns `None`, then
+<a href=#22 id=22 data-nosnippet>22</a>//!   `Run` returns `Err`).
+<a href=#23 id=23 data-nosnippet>23</a>//! - Refuses an absent bundle or server tree on `package` (mechanism:
+<a href=#24 id=24 data-nosnippet>24</a>//!   `M!(Guard(...))` returns `Err`).
+<a href=#25 id=25 data-nosnippet>25</a>//! - Refuses a `package` artefact that is not a non-empty directory (mechanism:
+<a href=#26 id=26 data-nosnippet>26</a>//!   `metadata`/`read_dir` before the digest).
+<a href=#27 id=27 data-nosnippet>27</a>//! - A Tauri profile built with `--no-bundle` packages its portable artefact:
+<a href=#28 id=28 data-nosnippet>28</a>//!   the host `Mountain` executable in the Cargo target directory (next to the
+<a href=#29 id=29 data-nosnippet>29</a>//!   copied resource map) must be a non-empty file and is digested. Configured
+<a href=#30 id=30 data-nosnippet>30</a>//!   distribution settings are still refused because no installer was produced;
+<a href=#31 id=31 data-nosnippet>31</a>//!   a build without `--no-bundle` keeps requiring the host bundle directory.
+<a href=#32 id=32 data-nosnippet>32</a>//! - Verifies the pre-existing distribution artefacts a configured
+<a href=#33 id=33 data-nosnippet>33</a>//!   `Configuration::Binary::{Sign,Notarize,Updater}` asks for on `package` and
+<a href=#34 id=34 data-nosnippet>34</a>//!   `verify`: the platform signature (`codesign --verify`, `signtool verify`
+<a href=#35 id=35 data-nosnippet>35</a>//!   or `gpg --verify`), the macOS notarization ticket (`xcrun stapler
+<a href=#36 id=36 data-nosnippet>36</a>//!   validate`) and the updater manifest structure (mechanism:
+<a href=#37 id=37 data-nosnippet>37</a>//!   `Verify_Distribution` returns `Err` naming the setting when the artefact
+<a href=#38 id=38 data-nosnippet>38</a>//!   cannot be verified). A setting for another host is refused naming that
+<a href=#39 id=39 data-nosnippet>39</a>//!   host rather than silently accepted; empty placeholder values are ignored
+<a href=#40 id=40 data-nosnippet>40</a>//!   so the shipped configuration still packages.
+<a href=#41 id=41 data-nosnippet>41</a>//! - A Windows signing configuration is active when either
+<a href=#42 id=42 data-nosnippet>42</a>//!   `binary.sign.windows.certificate` or `binary.sign.windows.thumbprint` is
+<a href=#43 id=43 data-nosnippet>43</a>//!   non-empty; a macOS notarization configuration is active when any of
+<a href=#44 id=44 data-nosnippet>44</a>//!   `apple_id`, `team_id`, `key_path`, `key_id` or `issuer` is non-empty.
+<a href=#45 id=45 data-nosnippet>45</a>//! - Refuses a non-zero `Rest server` exit or an unclosed `Rest/Tree` junction
+<a href=#46 id=46 data-nosnippet>46</a>//!   on `compile`, `stage` or the web `build` (mechanism: `match` and
+<a href=#47 id=47 data-nosnippet>47</a>//!   `Result`).
+<a href=#48 id=48 data-nosnippet>48</a>//! - Refuses a store with diagnostics on `verify` (mechanism: `Result` from
+<a href=#49 id=49 data-nosnippet>49</a>//!   `Refresh_Store`).
+<a href=#50 id=50 data-nosnippet>50</a>//! - Refuses `verify` when a configured distribution artefact cannot be
+<a href=#51 id=51 data-nosnippet>51</a>//!   verified on this host (mechanism: `Verify_Distribution` returns `Err`
+<a href=#52 id=52 data-nosnippet>52</a>//!   naming the setting before the store checks run).
+<a href=#53 id=53 data-nosnippet>53</a>//!
+<a href=#54 id=54 data-nosnippet>54</a>//! ## Limits
+<a href=#55 id=55 data-nosnippet>55</a>//!
+<a href=#56 id=56 data-nosnippet>56</a>//! - Does not own the plan, pure transitions or receipts;
+<a href=#57 id=57 data-nosnippet>57</a>//!   `Store::Workflow::Procedure` owns them.
+<a href=#58 id=58 data-nosnippet>58</a>//! - Does not sign, notarize or publish an update: signing is
+<a href=#59 id=59 data-nosnippet>59</a>//!   `Script::Release::Sign`, notarization is `Script::Release::Notarize` and
+<a href=#60 id=60 data-nosnippet>60</a>//!   the updater manifest/signatures are `Script::Release::Updater`; this hook
+<a href=#61 id=61 data-nosnippet>61</a>//!   only verifies what those scripts (or the release pipeline) already
+<a href=#62 id=62 data-nosnippet>62</a>//!   produced.
+<a href=#63 id=63 data-nosnippet>63</a>//! - Verifies only the host's own platform: a macOS signature or ticket is
+<a href=#64 id=64 data-nosnippet>64</a>//!   verified with `codesign`/`xcrun` on macOS, a Windows installer with
+<a href=#65 id=65 data-nosnippet>65</a>//!   `signtool` on Windows and a Linux package with `gpg` on Linux.
+<a href=#66 id=66 data-nosnippet>66</a>//! - Does not verify updater signatures cryptographically: it checks that the
+<a href=#67 id=67 data-nosnippet>67</a>//!   manifest exists, parses, carries a version and has a non-empty `url` and
+<a href=#68 id=68 data-nosnippet>68</a>//!   `signature` for every platform entry. `Script::Release::Updater` performs
+<a href=#69 id=69 data-nosnippet>69</a>//!   the structural minisign key-id check before writing the manifest; Tauri
+<a href=#70 id=70 data-nosnippet>70</a>//!   verifies the signature at install time.
+<a href=#71 id=71 data-nosnippet>71</a>//! - Does not inspect the produced artefact beyond path existence, the
+<a href=#72 id=72 data-nosnippet>72</a>//!   non-empty-directory or non-empty-executable check, the distribution
+<a href=#73 id=73 data-nosnippet>73</a>//!   verification and the digest.
+<a href=#74 id=74 data-nosnippet>74</a>//!
+<a href=#75 id=75 data-nosnippet>75</a>//! Cohesive mechanism: `Context`, `Outcome`, `Handler`, `Handler_For` and
+<a href=#76 id=76 data-nosnippet>76</a>//! `Run` share the hook table and fold that drive `Store::Workflow::Procedure`.
+<a href=#77 id=77 data-nosnippet>77</a>
+<a href=#78 id=78 data-nosnippet>78</a></span><span class="kw">pub mod </span>Contract;
+<a href=#79 id=79 data-nosnippet>79</a>
+<a href=#80 id=80 data-nosnippet>80</a><span class="kw">pub mod </span>Hook;
+<a href=#81 id=81 data-nosnippet>81</a>
+<a href=#82 id=82 data-nosnippet>82</a><span class="kw">pub mod </span>Bundle;
+<a href=#83 id=83 data-nosnippet>83</a>
+<a href=#84 id=84 data-nosnippet>84</a><span class="kw">pub mod </span>Distribution;
+<a href=#85 id=85 data-nosnippet>85</a>
+<a href=#86 id=86 data-nosnippet>86</a><span class="kw">pub mod </span>Store;
+<a href=#87 id=87 data-nosnippet>87</a>
+<a href=#88 id=88 data-nosnippet>88</a><span class="kw">pub mod </span>Pipeline;
+</code></pre></div></section></main></body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Derivation::Conformance: canonical provenance for recorded Reactor conformance rows"><title>LibraryMaintain::Derivation::Conformance - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Conformance</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Conformance</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#derivationconformance-canonical-provenance-for-recorded-reactor-conformance-rows" title="Derivation::Conformance: canonical provenance for recorded Reactor conformance rows">Derivation::Conformance: canonical provenance for recorded Reactor conformance rows</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Derivation</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">LibraryMaintain</a>::<wbr><a href="../index.html">Derivation</a></div><h1>Module <span>Conformance</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/LibraryMaintain/Derivation/Conformance.rs.html#1-1186">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="derivationconformance-canonical-provenance-for-recorded-reactor-conformance-rows"><a class="doc-anchor" href="#derivationconformance-canonical-provenance-for-recorded-reactor-conformance-rows">§</a>Derivation::Conformance: canonical provenance for recorded Reactor conformance rows</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Input { Root }</code>: the Land root holding the deterministic conformance
+certificate evidence in the typed
+<code>Store::Derived::Kind::ReactorConformanceCertificate</code> rows of
+<code>Target/Knowledge.redb</code> and the conformance producer/contract sources
+listed in <code>Inputs</code>.</li>
+<li><code>Fingerprint</code> digests the canonical derived-row digest and byte length of
+the typed evidence plus every declared source through
+<code>Provenance::Digest::Input</code> (the ReactorConformance <code>.rs</code> tree and the
+Reactor conformance contract as <code>Glob</code> rows); any row or
+conformance-source change changes the key.</li>
+<li><code>Derive</code> reads the typed rows, validates their shape and conformance
+semantics, and returns a typed <code>Output</code>. It never writes and never runs a
+behavioural suite.</li>
+<li>Validation enforces the Reactor conformance rules on the recorded rows:
+rows are sorted by raw <code>(surface, family)</code> and at most one row exists per
+ASCII case-insensitive <code>(surface, family)</code> group (duplicate spellings that
+differ only in letter case are rejected); <code>exact</code> only for a <code>Behavioural</code>
+certificate with at least one check and every check passed (<code>failed == unsupported == gaps == 0</code>); <code>fidelity</code> is <code>Exact</code> only when <code>exact</code>;
+structural certificates are never <code>Exact</code>; <code>exactSurfaces</code> equals the
+surfaces whose every certificate passed and which have at least one
+behavioural certificate; <code>families</code>, <code>counts</code> and the report
+totals/fidelity agree with the certificate rows.</li>
+<li><code>Provenance</code> stamps the canonical <code>Land.Certificate/1</code> fields: generator
+<code>Maintain Conformance</code>, the catalog regeneration command, <code>CheckedIn</code>
+policy, the source digest rows as <code>Inputs</code>, the typed-row evidence digest
+and counts as metadata, invariants and metadata recording that the
+evidence is the recorded rows only.</li>
+<li><code>Artifacts</code> emits one canonical certificate beside the typed evidence:
+<code>Element/Mountain/Configuration/Source/IPC/ReactorConformance/Generated/ Certificates.certificate.json</code>. <code>Outcome.Certificate</code> and the emitted
+certificate are the same document.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>The rows are evidence of a compiled conformance report produced by
+<code>Mountain::IPC::ReactorConformance::Report::Export</code>; this domain attests
+their canonical digest and recorded verdicts. It does not execute the
+behavioural suites and cannot prove the recorded results were freshly
+observed.</li>
+<li>Per-suite non-emptiness and the <code>report.suites</code> count are carried by the
+report-level <code>Report</code> summary row, never reconstructed from
+per-certificate rows; the gated export test <code>Test/CertificatesExport.rs</code>
+owns that report-level assertion.</li>
+<li>Refreshing the rows still requires the gated conformance test run
+(<code>LAND_CONFORMANCE_WRITE=1 cargo test -p Mountain --offline --lib --features ReactorBackend ReactorConformance -- IPC::ReactorConformance</code>);
+this domain only re-attests the refreshed rows.</li>
+<li>The rows live in build-local <code>Target/Knowledge.redb</code>; a fresh checkout has
+none until the gated export test runs, so this domain refuses with the
+refresh instruction instead of reading a checked-in manifest.</li>
+<li>Changing a conformance source without re-running the suites invalidates
+the certificate (its source digest is stale); re-emitting the certificate
+then attests the old rows again until the suites are re-run.</li>
+</ul>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Domain.html" title="struct LibraryMaintain::Derivation::Conformance::Domain">Domain</a></dt><dd>The recorded Reactor conformance rows provenance domain.</dd><dt><a class="struct" href="struct.Input.html" title="struct LibraryMaintain::Derivation::Conformance::Input">Input</a></dt><dd>Typed input of the conformance provenance derivation.</dd><dt><a class="struct" href="struct.Output.html" title="struct LibraryMaintain::Derivation::Conformance::Output">Output</a></dt><dd>Typed in-memory output: the recorded row facts this domain validated.</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt><a class="constant" href="constant.Certificate_Relative.html" title="constant LibraryMaintain::Derivation::Conformance::Certificate_Relative">Certificate_<wbr>Relative</a></dt><dd>Committed canonical <code>Land.Certificate/1</code> envelope emitted by this domain,
+relative to the Land root.</dd><dt><a class="constant" href="constant.Domain_ID.html" title="constant LibraryMaintain::Derivation::Conformance::Domain_ID">Domain_<wbr>ID</a></dt><dd>Stable derivation domain id.</dd><dt><a class="constant" href="constant.Domain_Version.html" title="constant LibraryMaintain::Derivation::Conformance::Domain_Version">Domain_<wbr>Version</a></dt><dd>Derivation version; bump when the validated shape or emitted certificate
+can change.</dd><dt><a class="constant" href="constant.Evidence_Table.html" title="constant LibraryMaintain::Derivation::Conformance::Evidence_Table">Evidence_<wbr>Table</a></dt><dd>Typed evidence table identity in <code>Target/Knowledge.redb</code>.</dd><dt><a class="constant" href="constant.Generator.html" title="constant LibraryMaintain::Derivation::Conformance::Generator">Generator</a></dt><dd>Producer recorded in the certificate and generation ledger.</dd><dt><a class="constant" href="constant.Inputs.html" title="constant LibraryMaintain::Derivation::Conformance::Inputs">Inputs</a></dt><dd>Declared source inputs of the derivation: every Rust source below the
+ReactorConformance tree (two glob depths so both top-level and nested suite
+files are covered regardless of separator matching) and the Reactor
+conformance contract sources. The typed evidence is read from
+<code>Target/Knowledge.redb</code> and bound by <code>Manifest_Digest</code>.</dd><dt><a class="constant" href="constant.Manifest_Generator.html" title="constant LibraryMaintain::Derivation::Conformance::Manifest_Generator">Manifest_<wbr>Generator</a></dt><dd>Stable producer name recorded inside the summary row.</dd><dt><a class="constant" href="constant.Manifest_Refresh_Command.html" title="constant LibraryMaintain::Derivation::Conformance::Manifest_Refresh_Command">Manifest_<wbr>Refresh_<wbr>Command</a></dt><dd>Exact gated test command that re-runs the suites and publishes the
+deterministic typed conformance rows. This domain never runs it.</dd><dt><a class="constant" href="constant.Manifest_Schema_Version.html" title="constant LibraryMaintain::Derivation::Conformance::Manifest_Schema_Version">Manifest_<wbr>Schema_<wbr>Version</a></dt><dd>Recorded manifest schema version understood by this domain.</dd><dt><a class="constant" href="constant.Regen_Command.html" title="constant LibraryMaintain::Derivation::Conformance::Regen_Command">Regen_<wbr>Command</a></dt><dd>Exact catalog command that re-emits the canonical certificate.</dd><dt><a class="constant" href="constant.Summary_Key.html" title="constant LibraryMaintain::Derivation::Conformance::Summary_Key">Summary_<wbr>Key</a></dt><dd>Key of the report-level summary row in the typed evidence; must match
+<code>Mountain::IPC::ReactorConformance::Report::Export::Summary_Key</code>.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Certificate_Text.html" title="fn LibraryMaintain::Derivation::Conformance::Certificate_Text">Certificate_<wbr>Text</a></dt><dd>Render the canonical <code>Land.Certificate/1</code> certificate for <code>Output</code> without
+writing it.</dd><dt><a class="fn" href="fn.Provenance_Generator.html" title="fn LibraryMaintain::Derivation::Conformance::Provenance_Generator">Provenance_<wbr>Generator</a></dt><dd>The shared provenance identity of this generator.</dd><dt><a class="fn" href="fn.Stamp.html" title="fn LibraryMaintain::Derivation::Conformance::Stamp">Stamp</a></dt><dd>Fill the canonical provenance fields of one conformance certificate.</dd></dl></section></div></main></body></html>

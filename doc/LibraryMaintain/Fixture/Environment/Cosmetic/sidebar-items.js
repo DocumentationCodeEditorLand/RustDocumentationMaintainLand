@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Command_Collector","Cosmetic","Extract"]};

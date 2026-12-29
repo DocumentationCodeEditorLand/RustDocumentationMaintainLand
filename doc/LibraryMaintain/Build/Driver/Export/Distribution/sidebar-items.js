@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Updater_Manifest","Verify_Command","Verify_Distribution"]};

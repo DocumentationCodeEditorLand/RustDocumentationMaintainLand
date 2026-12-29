@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Claim","Handler","Pin"]};

@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element\Maintain\Configuration\Source\Manual.rs`."><title>Manual.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">LibraryMaintain/</div>Manual.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Manual: generated build manual for every profile, flavor, shell and icon
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! ## Contract
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! - `Catalog` projects the live route tables, `.vscode/land-config.json`,
+<a href=#6 id=6 data-nosnippet>6</a>//!   `.config/land/profiles.toml`, `.env.Land*` and the icon recipes into one
+<a href=#7 id=7 data-nosnippet>7</a>//!   catalog of profiles, presets, flavors, shells and icons.
+<a href=#8 id=8 data-nosnippet>8</a>//! - `Text` loads the authored per-build `.md.template` sources from
+<a href=#9 id=9 data-nosnippet>9</a>//!   `Configuration/Source/Manual/Text/`, substitutes their `{{Name}}`
+<a href=#10 id=10 data-nosnippet>10</a>//!   variables and supplies fallback layouts for builds without authored text.
+<a href=#11 id=11 data-nosnippet>11</a>//! - `Render` turns the catalog into Topcoat-rendered Markdown pages.
+<a href=#12 id=12 data-nosnippet>12</a>//! - `JSON` exports the same catalog as `Documentation/Manual/index.json`.
+<a href=#13 id=13 data-nosnippet>13</a>//! - `Write` publishes the pages and calls the existing icon generator for
+<a href=#14 id=14 data-nosnippet>14</a>//!   every icon variant; `Check` compares instead of writing.
+<a href=#15 id=15 data-nosnippet>15</a>//! - `Maintain Manual` is the command entry point.
+<a href=#16 id=16 data-nosnippet>16</a>//!
+<a href=#17 id=17 data-nosnippet>17</a>//! ## Limits
+<a href=#18 id=18 data-nosnippet>18</a>//!
+<a href=#19 id=19 data-nosnippet>19</a>//! - Describes build identity, selection, launch and operating conditions; it
+<a href=#20 id=20 data-nosnippet>20</a>//!   does not describe the internal implementation of the editor.
+<a href=#21 id=21 data-nosnippet>21</a>//! - Does not replace `Building.md` or `BuildPipeline.md`; it is the generated
+<a href=#22 id=22 data-nosnippet>22</a>//!   per-build reference those pages link to.
+<a href=#23 id=23 data-nosnippet>23</a>//! - Icons are generated from `Element/Mountain/app-icon.svg` (and
+<a href=#24 id=24 data-nosnippet>24</a>//!   `app-icon-reactor.svg` for the Reactor variant) through the same
+<a href=#25 id=25 data-nosnippet>25</a>//!   `Icon::Fn::Ensure` entry point the build driver uses.
+<a href=#26 id=26 data-nosnippet>26</a>//! - Template variables are plain text blocks; authored sources are expanded
+<a href=#27 id=27 data-nosnippet>27</a>//!   once and are not recursively evaluated.
+<a href=#28 id=28 data-nosnippet>28</a>
+<a href=#29 id=29 data-nosnippet>29</a>/// Provenance producer named by the generated build manual.
+<a href=#30 id=30 data-nosnippet>30</a></span><span class="kw">pub const </span>Generator_ID:<span class="kw-2">&amp;</span>str = <span class="string">"Maintain Manual"</span>;
+<a href=#31 id=31 data-nosnippet>31</a>
+<a href=#32 id=32 data-nosnippet>32</a><span class="doccomment">/// Domain id recorded for the generated build manual.
+<a href=#33 id=33 data-nosnippet>33</a></span><span class="kw">pub const </span>Domain_ID:<span class="kw-2">&amp;</span>str = <span class="string">"Maintain.Manual"</span>;
+<a href=#34 id=34 data-nosnippet>34</a>
+<a href=#35 id=35 data-nosnippet>35</a><span class="doccomment">/// Exact regeneration command for the generated build manual.
+<a href=#36 id=36 data-nosnippet>36</a></span><span class="kw">pub const </span>Regen:<span class="kw-2">&amp;</span>str = <span class="string">"cargo run -q -p Maintain -- Manual"</span>;
+<a href=#37 id=37 data-nosnippet>37</a>
+<a href=#38 id=38 data-nosnippet>38</a><span class="doccomment">/// Typed provenance identity shared by every generated manual page.
+<a href=#39 id=39 data-nosnippet>39</a></span><span class="kw">pub fn </span>Provenance() -&gt; Hosted::Provenance::Emit::Generator {
+<a href=#40 id=40 data-nosnippet>40</a>	Hosted::Provenance::Emit::Generator::New(Generator_ID, <span class="string">""</span>, Domain_ID, Regen)
+<a href=#41 id=41 data-nosnippet>41</a>}
+<a href=#42 id=42 data-nosnippet>42</a>
+<a href=#43 id=43 data-nosnippet>43</a><span class="kw">pub mod </span>Catalog;
+<a href=#44 id=44 data-nosnippet>44</a>
+<a href=#45 id=45 data-nosnippet>45</a><span class="kw">pub mod </span>JSON;
+<a href=#46 id=46 data-nosnippet>46</a>
+<a href=#47 id=47 data-nosnippet>47</a><span class="kw">pub mod </span>Model;
+<a href=#48 id=48 data-nosnippet>48</a>
+<a href=#49 id=49 data-nosnippet>49</a><span class="kw">pub mod </span>Paths;
+<a href=#50 id=50 data-nosnippet>50</a>
+<a href=#51 id=51 data-nosnippet>51</a><span class="kw">pub mod </span>Render;
+<a href=#52 id=52 data-nosnippet>52</a>
+<a href=#53 id=53 data-nosnippet>53</a><span class="kw">pub mod </span>Run;
+<a href=#54 id=54 data-nosnippet>54</a>
+<a href=#55 id=55 data-nosnippet>55</a><span class="kw">pub mod </span>Text;
+<a href=#56 id=56 data-nosnippet>56</a>
+<a href=#57 id=57 data-nosnippet>57</a><span class="kw">pub mod </span>Write;
+</code></pre></div></section></main></body></html>

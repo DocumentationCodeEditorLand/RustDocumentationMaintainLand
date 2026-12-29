@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Schema"],"fn":["Render","Static","Validate"],"struct":["Struct"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ALLOWED","CONFORMANCE_ALLOWED","CONFORMANCE_FORBIDDEN","FORBIDDEN","PLATFORM_KEYS"],"enum":["Profile"],"fn":["Build","Build_For","Compose","Platform","Validate","Validate_For"],"struct":["Gate","Ports"]};

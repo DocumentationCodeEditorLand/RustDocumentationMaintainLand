@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["AUTHORED_ROUTES","AUTHORED_SHELLS","ROUTE_SHELL_FACT_PATHS","Route_Shell_Fact","Route_Shell_Fact_Cache","SHELLS","SHELL_ROUTES"]};

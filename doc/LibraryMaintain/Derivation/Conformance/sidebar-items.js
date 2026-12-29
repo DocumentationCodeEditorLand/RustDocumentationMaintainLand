@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Certificate_Relative","Domain_ID","Domain_Version","Evidence_Table","Generator","Inputs","Manifest_Generator","Manifest_Refresh_Command","Manifest_Schema_Version","Regen_Command","Summary_Key"],"fn":["Certificate_Text","Provenance_Generator","Stamp"],"struct":["Domain","Input","Output"]};

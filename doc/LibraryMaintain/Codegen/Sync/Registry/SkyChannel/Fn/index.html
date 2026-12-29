@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Codegen::Sync::Registry::SkyChannel::Fn: render the Sky channel mirror and return the channel rows"><title>LibraryMaintain::Codegen::Sync::Registry::SkyChannel::Fn - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../../../" data-static-root-path="../../../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Fn</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Fn</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#codegensyncregistryskychannelfn-render-the-sky-channel-mirror-and-return-the-channel-rows" title="Codegen::Sync::Registry::SkyChannel::Fn: render the Sky channel mirror and return the channel rows">Codegen::Sync::Registry::SkyChannel::Fn: render the Sky channel mirror and return the channel rows</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Codegen::<wbr>Sync::<wbr>Registry::<wbr>SkyChannel</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../../../index.html">LibraryMaintain</a>::<wbr><a href="../../../../index.html">Codegen</a>::<wbr><a href="../../../index.html">Sync</a>::<wbr><a href="../../index.html">Registry</a>::<wbr><a href="../index.html">SkyChannel</a></div><h1>Module <span>Fn</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../../../src/LibraryMaintain/Codegen/Sync/Registry/SkyChannel/Fn.rs.html#1-202">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="codegensyncregistryskychannelfn-render-the-sky-channel-mirror-and-return-the-channel-rows"><a class="doc-anchor" href="#codegensyncregistryskychannelfn-render-the-sky-channel-mirror-and-return-the-channel-rows">§</a>Codegen::Sync::Registry::SkyChannel::Fn: render the Sky channel mirror and return the channel rows</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Fn(LandRoot:&amp;Path) -&gt; Type&lt;Output::Struct&gt;</code>: read the <code>DefineSkyEvents!</code>
+table for the variant-to-wire map, scan the Mountain and Vine Rust call
+sites through <code>Derive::SkyChannel::Extract::Emit::Rust::Fn</code> with that
+table plus the <code>SendUserInterfaceRequest</code> helper scan
+(<code>RequestEmits::Fn</code>), scan the Sky TypeScript uses through
+<code>Derive::SkyChannel::Extract::Listen::TypeScript::Fn</code>, read each Rust
+file’s <code>...::&lt;Module&gt;::Fn</code> helper references through
+<code>Derive::SkyChannel::Extract::Helper::Helpers::Fn</code> and resolve them
+against the scanned files’ module paths through
+<code>Derive::SkyChannel::Extract::Helper::Resolve::Fn</code> so a live dispatcher
+caller is recorded in <code>EmittedFrom</code>, join them with
+<code>Derive::SkyChannel::Extract::Join::Fn</code>, and render <code>SkyChannels.ts</code>.
+<code>Emit::Rust::Fn</code> narrows a <code>format!("sky://...")</code> literal prefix (directly
+or through a local binding) to the suffix literals named in the module
+when any match a table wire, otherwise to every table wire that starts
+with it, resolves module-level <code>const</code> channels and <code>match</code> expressions
+whose arms name <code>sky://</code> wires, reads
+<code>SendNotification::Fn</code>/<code>RelayToSky::Fn</code> channel arguments, reads an
+<code>Emit*</code> helper’s argument-1 channel (<code>EmitSky(handle, channel, payload)</code>)
+when argument 0 does not resolve, and resolves a <code>LogSkyEmit</code> channel
+bound by destructuring a tuple-returning helper in the same module (<code>let (Channel, Payload) = AlreadyOpenEvent(uri)</code>); <code>Join::Fn</code> lists each
+emitting file once per channel. A <code>//! ## Legacy</code> module contributes no
+rows, and a module-level <code>const EVENT</code> wire (a VSCodeAPI relay tile)
+contributes one row for that file.</li>
+<li><code>MUST</code> every channel name come from parsed syntax or the event table,
+never from a regex over the file text (mechanism: the extract calls and
+<code>RequestEmits::Fn</code>’s <code>syn</code> parse).</li>
+<li><code>MUST</code> render through the sibling <code>SkyChannels.ts</code> skeleton and the
+TypeScript <code>Syntactic::TypeScript::Machine</code>: the <code>SkyChannels</code> rows are
+composed as a <code>Model::Value::Enum::Array</code> wrapped in <code>AsConst</code>, the count
+as a <code>Model::Value::Enum::Number</code>, and both are patched at their OXC spans
+(mechanism: one <code>Machine::Entry::Run::Fn</code> call). <code>SkyChannelName</code> derives
+from the rendered rows (<code>(typeof SkyChannels)[number]["Name"]</code>) instead of
+a second generated union.</li>
+<li><code>MUST</code> fail on an unreadable file (mechanism: <code>Read::Fn</code>).</li>
+<li><code>MUST NOT</code> write; the caller owns the dry-run and write decision
+(mechanism: returns an <code>Output::Struct</code> holding the <code>Artefact</code>).</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Does not prove a call site runs in the selected entry; a syntactic use is
+the evidence it records.</li>
+<li><code>RequestEmits::Fn</code> resolves the <code>SendUserInterfaceRequest</code> channel
+argument only when it is a literal, a <code>SkyEvent::Enum::&lt;Variant&gt;.AsStr()</code>
+path or a local <code>let</code> binding to one of those; a parameter passed through
+another wrapper is invisible.</li>
+<li>A tuple-returning helper is resolved only when it is defined in the same
+module and its tuple is the block’s last expression; a helper imported
+from another module or returning a named struct is invisible.</li>
+<li>A dynamically formatted channel is narrowed to the suffix literals named
+in the module (doc comments included) when any match a <code>SkyEvent</code> wire; a
+module with no matching suffix literal falls back to every <code>SkyEvent</code> wire
+sharing the literal prefix. A suffix supplied only by a caller is not
+recovered, so the prefix can over- or under-approximate the concrete
+channel.</li>
+<li>A helper reference resolves only when at least two module path segments
+suffix-match a scanned emitting file’s path (after
+<code>Configuration/Source/</code>, without <code>.rs</code>, with <code>::</code> separators), longest
+suffix first; a reference through an alias, a shorter path, a module
+outside the scanned tree or a module whose only emits are legacy is
+invisible, while a function-pointer table entry or a path that never
+executes still counts as a caller.</li>
+<li>Does not validate the TypeScript beyond
+<code>Codegen::Engine::Table::Validate</code>.</li>
+</ul>
+<p>Because: both sides of a channel are derived from their own syntax, so the
+build can render the mirror without a human running a generator.</p>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn LibraryMaintain::Codegen::Sync::Registry::SkyChannel::Fn::Fn">Fn</a></dt><dd>Render the Sky channel mirror and return the channel rows.</dd></dl></section></div></main></body></html>
