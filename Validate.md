@@ -11,7 +11,7 @@ shard left; `Script/Validate/` is removed.
 ```powershell
 cargo run -q -p Maintain -- Validate                       # hard errors fail; tracked debt is a warning
 cargo run -q -p Maintain -- Validate --Strict              # warnings fail too
-cargo run -q -p Maintain -- Validate --Only profiles,defines --JSON
+cargo run -q -p Maintain -- Validate --Only derivations,defines --JSON
 cargo run -q -p Maintain -- Validate --Only shared-framework --JSON
 cargo run -q -p Maintain -- Validate --Only shared-framework --UpdateBaseline
 cargo run -q -p Maintain -- Validate --Only bundle-dce --Dir Element/Sky/Target/Static --MaxTotalBytes 5242880 --Require --Production
@@ -386,16 +386,18 @@ validation shards:
   are registered in `Validate::Registry::All()` and are no longer
   standalone-only.
 - Existing semantic gates stay the owners where they already are:
-  `Gate::Check::Surface::Profile_Matrix_Check` and
-  `Template::Profiles::Validate` own buildability/profile-feature invariants;
-  `Template::Profiles::Validate::Validate_Source_Tables` also owns the 23
+  `Template::Profiles::Validate` owns the profile-source and buildability
+  invariants shared with `Gate::Check::Surface::Profile_Matrix_Check`;
+  `Template::Profiles::Validate::Validate_Source_Tables` owns the 23
   route-preset, stable icon-key and authored icon-art checks folded out of
   the removed `profiles` validator, and
   `Template::Profiles::Validate::Validate_Cargo_Profile` owns the root Cargo
-  `[profile.*]` declaration and `NODE_ENV` agreement it checked (the
-  `TemplateCheck` and
-  `ProfileMatrixCheck` gates run the same predicates, and `TemplateCheck`
-  covers generated pairings/aliases/descriptor freshness);
+  `[profile.*]` declaration and `NODE_ENV` agreement it checked.
+  `Template::Profiles::Validate::Fn` runs both predicates from
+  `Template::Profiles::Project::Fn`, so `TemplateCheck`, `Maintain Template`
+  and `Maintain Template --Check` enforce them; `ProfileMatrixCheck` shares
+  the pure `Profile_Descriptor::Invariants` predicates, and `TemplateCheck`
+  covers generated pairings/aliases/descriptor freshness;
   `Gate::Check::State::DTO_Parity` owns DTO field parity and regeneration
   (`dto-contracts` checks typed manifest structure, wire-name/alias uniqueness
   and the DTO certificate contract);
