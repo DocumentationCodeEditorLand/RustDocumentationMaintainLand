@@ -21,7 +21,7 @@ Exit codes: `0` pass; `1` hard error (or any warning with `--Strict`); `2` bad
 flags (clap). `--JSON` prints `{ name, ok, strict, counts, results }`. Flags are
 PascalCase on the `Validate` verb (`--Only`, `--Strict`, `--JSON`, `--Quiet`,
 `--UpdateBaseline`, `--Dir`, `--MaxTotalBytes`, `--MaxFileBytes`, `--Require`,
-`--Production`, `--Changed`, `--Affected`, `--Owner`, `--Generator`, `--Plan`).
+`--Production`, `--Changed`, `--Affected`, `--Owner`, `--Generator`, `--Shard`, `--Plan`).
 
 ## Change-impact selection
 
@@ -54,6 +54,16 @@ registry:
 - a validator expands to every matrix row that declares it; a ledger `Gate` that
   names a registered validator selects that validator and a named gate selects
   the gate;
+- `--Shard <names>` selects the checks mapped to `Store::Shard` knowledge
+  shards (the closed `Foundation`, `Contract`, `Interface`, `Inventory`,
+  `Lifecycle`, `Projection`, `Workflow`, `Runtime`, `Flow`, `Build`,
+  `Knowledge`, `Upstream` and `Derived` shards); `Validate::Shard` reuses the
+  single `Store::Shard` taxonomy and the existing declared inputs and paths, so
+  a changed file under `Substrate/Store/Source/<Domain>/...`, a
+  `Target/Knowledge.redb#<Section>` selector or a ledger entry touching a shard
+  expands to every validator, gate and matrix row whose declared inputs map to
+  that shard. `Plan.Shards` lists the selected shards in `Store::Shard::All`
+  order, the full plan lists every shard and an unchanged plan lists none;
 - any changed file with no matrix row, generator, ledger, scenario or declared
   input mapping selects the complete matrix and is listed under `unmapped`; the
   fallback is explicit and never guesses that an unmapped file is unaffected.
@@ -138,7 +148,7 @@ registry row owns its `Name` (the `--Only` spelling), its `Description` and its
 `Validate::Registry`. Read `Registry::Validators()` for the current registry
 instead of maintaining a second hand-written list here.
 
-The snapshot below is the current execution order (44 rows). If it ever
+The snapshot below is the current execution order (45 rows). If it ever
 disagrees with `Registry::Validators()`, the registry wins; update this table
 when a validator row is added or removed.
 
@@ -188,9 +198,29 @@ when a validator row is added or removed.
 | `session-scope`         | Module-level mutable maps in bridge/relay paths are registered session state or ratcheted legacy rows                                                                                                                                                                                                                                 |
 | `execution-spawn`       | Raw spawn, runtime, pool and process construction live in `Hosted::Execution`, not per-Element sites                                                                                                                                                                                                                                  |
 | `reload-lifecycle`      | Reload and restart flows use the ordered lifecycle owner phases                                                                                                                                                                                                                                                                       |
+| `bbtree-adoption`       | First-party stateful/derived collections use bbtree BBTreeMap/BBTreeSet; std BTreeMap/BTreeSet/HashMap/HashSet are rejected with documented exceptions only, and generated-code templates must emit bbtree maps                                                                                                                                                                              |
 
 The `golden` validator and `Validate --Update` were removed; `provenance` owns
 output digests and headers and `ownership` owns unowned generated artifacts.
+
+## bbtree adoption guard
+
+`bbtree-adoption` (`Validate/Check/BBTree_Adoption.rs`) rejects new std
+`BTreeMap`/`BTreeSet`/`HashMap`/`HashSet` code and imports under `Substrate`,
+`Element` and `Container`; first-party stateful/derived collections use
+`bbtree::unsync::{BBTreeMap, BBTreeSet}`. The scanner masks comments and
+string/char/raw-string literals, so external/upstream type-name mappings,
+`#[schemars(with = "...")]` schema annotations, validator token tables and doc
+prose stay allowed. String/raw-string literals in non-test first-party source
+are scanned for generated-code templates that inject std map types (for
+example `std::collections::BTreeMap` or `BTreeMap<`/`BTreeMap::`); a justified
+`Template_Exception` covers non-template literals such as the `schemars`
+schema annotation in `Policy/Registry.rs`. There is no legacy ratchet:
+task-471 migrated the remaining Elements and the baseline is zero; a
+deliberate non-fit std collection needs a justified `Exception` row in the
+validator source. Verification is deferred
+under the current build hold (`Maintain Validate --Only bbtree-adoption`, the
+`bbtree_adoption` unit tests in `Maintain Test --Validate`, `Maintain Gate`).
 
 ## Shared-framework rules
 
