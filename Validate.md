@@ -164,7 +164,7 @@ when a validator row is added or removed.
 | `shared-framework`      | Shared-framework hard rules and ratchet baselines (see below)                                                                                                                                                                                                                                                                         |
 | `bundle-dce`            | Bundle DCE decisions agree with their owners                                                                                                                                                                                                                                                                                          |
 | `derivations`           | Derivation catalog metadata, generation ledger, certificates and profile/feature matrix                                                                                                                                                                                                                                               |
-| `provenance`            | Generated-artifact provenance manifest digests are fresh; declared generated outputs carry no stale source paths or template markers (findings include the owning ledger row's exact regeneration command)                                                                                                                                                                                                                                                                              |
+| `provenance`            | Generated-artifact provenance manifest digests are fresh; declared generated outputs (including directory outputs, JSON certificates and TOML metadata) carry no stale source/module paths or template markers (findings include the owning ledger row's exact regeneration command)                                                                                                                                                                                                                                                                              |
 | `tauri-surface`         | Tauri command/ACL/CSP/MIME surface and per-profile capabilities                                                                                                                                                                                                                                                                       |
 | `tauri-scripts`         | Embedded Tauri runtime scripts parse and carry no unresolved placeholders                                                                                                                                                                                                                                                             |
 | `tauri-global-api`      | Tauri global API stays lazy                                                                                                                                                                                                                                                                                                           |
@@ -227,13 +227,18 @@ under the current build hold (`Maintain Validate --Only bbtree-adoption`, the
 
 ### Generated artifact marker and path guidance
 
-The `provenance` validator also scans declared generated code/Markdown outputs
-from the generator ledger for stale first-party source paths
-(`generated-stale-path`) and stale std map markers in comments/strings
-(`generated-stale-marker`; code tokens stay with `bbtree-adoption`). Each
-finding names the owning producer and its exact regeneration command from the
-ledger row; generated artifacts are never hand-edited. Build-output `Target`
-paths, placeholders, globs and non-file ledger selectors are skipped.
+The `provenance` validator also scans declared generated outputs from the
+generator ledger: code, Markdown, JSON certificates, TOML metadata and declared
+output directories walked recursively. It reports stale first-party
+source/module paths (`generated-stale-path`) and stale std map markers in
+comments/strings (`generated-stale-marker`; code tokens stay with
+`bbtree-adoption`). Path scanning covers file, module and directory references,
+including brace selectors on an existing base path, and treats an extensionless
+module reference as current when the path or its `.rs`/`.ts`/`.tsx` sibling
+exists. Each finding names the owning producer and its exact regeneration
+command from the ledger row; generated artifacts are never hand-edited.
+Build-output `Target` paths, placeholders, globs and non-file ledger selectors
+are skipped.
 
 ## Shared-framework rules
 
