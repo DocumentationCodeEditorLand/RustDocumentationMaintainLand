@@ -181,7 +181,7 @@ when a validator row is added or removed.
 | `ownership` | Generated artifact ownership map, declared consumers and internal-JSON drift |
 | `build-order` | Build-order producer/stage dependency graph: acyclic and no new unowned generated inputs |
 | `workspace-topology` | Workspace topology projection: package exports/dependencies, tsconfig paths, source aliases, Cargo members/workspace dependencies and ownership inputs |
-| `environment-registry` | Environment registry rows are unique and raw `std::env::var`/`process.env` reads stay ratcheted outside `Hosted::Environment::Read`; accessor freshness is owned by `CodegenCheck` and the raw-read scan/baselines by `Build_Env_Read_Check` |
+| `environment-registry` | Environment registry rows are unique and raw `std::env::var`/`process.env` reads stay ratcheted outside `Hosted::Environment::Read` (Rust) and the generated `EnvironmentRegistry/Reader.ts` read/write helpers (TypeScript); accessor freshness is owned by `CodegenCheck` and the raw-read scan/baselines by `Build_Env_Read_Check` |
 | `verification-matrix` | Typed verification matrix: every invariant has a check, every probe has a negative control, and every registered validator and packaged conformance scenario is mapped |
 | `object-ownership` | Per-object ownership family contract, runtime registries, generated projections and command-ID uniqueness |
 | `readiness-literals` | Readiness timeout/retry values come from the authored policy and raw polling timers are ratcheted |
@@ -246,7 +246,7 @@ allowance. The 17 rules are:
 | `raw_regex_compile` | Rust | direct `Regex::new(` | `Hosted::Regex::{Compile::Fn,Cache::Fn}`; allowlist `Substrate/Hosted/Source/Regex/` |
 | `ambient_clock` | Rust | `Instant::now()` / `SystemTime::now()` | `Hosted::Time::{Now_Millis,Now_Seconds,Now_Micros,Now_Nanos,Unix_Millis,Unix_Nanos,Clock}`; allowlist `Substrate/Hosted/Source/Time/`, `Substrate/Hosted/Source/Process/`, `Substrate/Hosted/Source/Platform/Process.rs`, `Substrate/Hosted/Source/Platform/Process/` |
 | `epoch_conversion` | Rust | `duration_since(UNIX_EPOCH)` (optional `std::time::`/`SystemTime::`) | `Hosted::Time::{Unix_Millis::Fn,Unix_Nanos::Fn}`; allowlist `Substrate/Hosted/Source/Time/`, `Substrate/Hosted/Source/File/` |
-| `default_hasher` | Rust | `DefaultHasher::new()` / `DefaultHasher::default()` | `Hosted::Digest::{Fnv64,Stream,SHA256}`; allowlist `Substrate/Hosted/Source/Digest/` plus the seven persisted/external-ID sites (`Grove/.../MachineID.rs`; Mountain `GetWorkSpaceIdentifier.rs`, `WorkspaceWire.rs`, `EnvironmentProvider.rs`, `GetEncodedLanguageIDImpl.rs`, `ContentHash.rs`, `WorkSpacesRouter.rs`) |
+| `default_hasher` | Rust | `DefaultHasher::new()` / `DefaultHasher::default()` | `Hosted::Digest::{Fnv64,Stream,Bytes}`; allowlist is only the seven persisted/external-ID sites (`Grove/.../MachineID.rs`; Mountain `GetWorkSpaceIdentifier.rs`, `WorkspaceWire.rs`, `EnvironmentProvider.rs`, `GetEncodedLanguageIDImpl.rs`, `ContentHash.rs`, `WorkSpacesRouter.rs`); the digest owner itself is not allowlisted |
 | `local_atomic_write` | Rust | local `fn Write_Atomic` / `fn Write_Atomic_Bytes` definition | `Hosted::File::{WriteAtomic,WriteAtomicBytes,WriteChanged,WriteChangedBytes}`; allowlist `Substrate/Hosted/Source/File/` |
 | `raw_ts_clock` | TypeScript | `Date.now()`, `performance.now()`, zero-argument `new Date()` | `Common Clock` `SystemClock.WallMillis`/`Uptime`; allowlist `Element/Common/TypeScript/Function/Clock.ts` |
 | `raw_ts_timer` | TypeScript | `setTimeout(...)` / `setInterval(...)` (optional `window.` prefix) | `Common Clock` `ScheduleTimeout`/`ScheduleInterval`/`Sleep`; allowlist `Element/Common/TypeScript/Function/Clock.ts`, `Element/Wind/Source/Shim/AsyncProxy.ts` |
@@ -471,11 +471,17 @@ validation shards:
   row and the unwired `ServiceGraph::Gate` wrapper were removed. `Gate::Fn` no
   longer carries a duplicate `FactKeysCheck` outcome.
 - `environment-registry` maps `Build_Env_Read_Check::Raw_Read_Scan` into its
-  `Validate::Report` rows (one raw-read scanner, `OWNER_FILES`, token lists,
-  ignore directories and both the per-area `BASELINE` and per-`(Path, Key)`
-  `ALLOW` ratchets live in `Gate::Check::Surface::Build_Env_Read_Check`).
+  `Validate::Report` rows (one raw-read scanner, `OWNER_FILES`, the marker-table
+  `NON_READ_FILES`, token lists, ignore directories and both the per-area
+  `BASELINE` and per-`(Path, Key)` `ALLOW` ratchets live in
+  `Gate::Check::Surface::Build_Env_Read_Check`; `ALLOW` is empty because every
+  build/profile-key runtime read now goes through `Hosted::Environment::Read`).
   Generated accessor freshness is owned by the `Maintain.Codegen.EnvironmentRegistry`
-  generator and `CodegenCheck`; the validator no longer repeats it.
+  generator and `CodegenCheck`; the validator no longer repeats it. The
+  generated TypeScript `EnvironmentRegistry/Reader.ts` is the only raw
+  `process.env` owner and exposes both the read helpers and the
+  `WriteEnvironmentText`/`ReplaceEnvironment` write helpers re-exported by the
+  main `EnvironmentRegistry.ts` projection.
 - Verification is deferred under the current build hold. When the lead
   reauthorizes verification, run
   `Maintain Validate --Only shared-framework --JSON`, the shared-framework
