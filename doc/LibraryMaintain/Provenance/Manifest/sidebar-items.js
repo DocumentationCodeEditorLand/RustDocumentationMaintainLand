@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Build","Build_From","From_Rows","JSON","Publish","Read","Rows","Write"]};
+window.SIDEBAR_ITEMS = {"fn":["Build","Build_From","From_Rows","JSON","Publish","Read","Read_With","Rows","Write"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["BagKey","Derived","FactRef","Manifest","Member","Row"]};

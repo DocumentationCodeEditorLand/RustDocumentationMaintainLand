@@ -38,7 +38,7 @@
 <a href=#38 id=38 data-nosnippet>38</a>			(<span class="prelude-val">Some</span>(Element), <span class="prelude-val">Some</span>(Kind)) =&gt; (Element, Kind),
 <a href=#39 id=39 data-nosnippet>39</a>
 <a href=#40 id=40 data-nosnippet>40</a>			<span class="kw">_ </span>=&gt; {
-<a href=#41 id=41 data-nosnippet>41</a>				<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="kw">crate</span>::Runtime::Error::Enum::Refused(
+<a href=#41 id=41 data-nosnippet>41</a>				<span class="kw">return </span><span class="prelude-val">Err</span>(::Generator::Runtime::Error::Enum::Refused(
 <a href=#42 id=42 data-nosnippet>42</a>					<span class="string">"--Digest names one artefact: pass --Element \
 <a href=#43 id=43 data-nosnippet>43</a>						 and --Kind"
 <a href=#44 id=44 data-nosnippet>44</a>						</span>.to_string(),
@@ -53,7 +53,7 @@
 <a href=#53 id=53 data-nosnippet>53</a>				Element,
 <a href=#54 id=54 data-nosnippet>54</a>				Kind,
 <a href=#55 id=55 data-nosnippet>55</a>			)
-<a href=#56 id=56 data-nosnippet>56</a>			.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Knowledge)<span class="question-mark">?
+<a href=#56 id=56 data-nosnippet>56</a>			.map_err(::Generator::Runtime::Error::Enum::Knowledge)<span class="question-mark">?
 <a href=#57 id=57 data-nosnippet>57</a>			</span>.Digest
 <a href=#58 id=58 data-nosnippet>58</a>		);
 <a href=#59 id=59 data-nosnippet>59</a>
@@ -64,7 +64,7 @@
 <a href=#64 id=64 data-nosnippet>64</a>		std::path::Path::new(<span class="kw-2">&amp;</span>Store),
 <a href=#65 id=65 data-nosnippet>65</a>		Element.as_deref(),
 <a href=#66 id=66 data-nosnippet>66</a>	)
-<a href=#67 id=67 data-nosnippet>67</a>	.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Knowledge)<span class="question-mark">?</span>;
+<a href=#67 id=67 data-nosnippet>67</a>	.map_err(::Generator::Runtime::Error::Enum::Knowledge)<span class="question-mark">?</span>;
 <a href=#68 id=68 data-nosnippet>68</a>
 <a href=#69 id=69 data-nosnippet>69</a>	<span class="kw">let </span>Artefacts:Vec&lt;<span class="kw">_</span>&gt; = Artefacts
 <a href=#70 id=70 data-nosnippet>70</a>		.into_iter()
@@ -89,5 +89,6 @@
 <a href=#89 id=89 data-nosnippet>89</a>	<span class="prelude-val">Ok</span>(())
 <a href=#90 id=90 data-nosnippet>90</a>}
 <a href=#91 id=91 data-nosnippet>91</a>
-<a href=#92 id=92 data-nosnippet>92</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{Error::Result::Type, Root};
+<a href=#92 id=92 data-nosnippet>92</a><span class="kw">use </span>::Generator::Runtime::Error::Result::Type;
+<a href=#93 id=93 data-nosnippet>93</a><span class="kw">use </span>::Runtime::Root;
 </code></pre></div></section></main></body></html>

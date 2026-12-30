@@ -2,7 +2,7 @@
 <a href=#2 id=2 data-nosnippet>2</a>
 <a href=#3 id=3 data-nosnippet>3</a>/// Validate the manifest schema, files, hashes and entry, returning its digest.
 <a href=#4 id=4 data-nosnippet>4</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>Fn(
-<a href=#5 id=5 data-nosnippet>5</a>	Out_Dir:<span class="kw-2">&amp;</span>Path,
+<a href=#5 id=5 data-nosnippet>5</a>	Out_Directory:<span class="kw-2">&amp;</span>Path,
 <a href=#6 id=6 data-nosnippet>6</a>
 <a href=#7 id=7 data-nosnippet>7</a>	Manifest_Path:<span class="kw-2">&amp;</span>Path,
 <a href=#8 id=8 data-nosnippet>8</a>
@@ -80,7 +80,7 @@
 <a href=#80 id=80 data-nosnippet>80</a>				</span>))
 <a href=#81 id=81 data-nosnippet>81</a>			})<span class="question-mark">?</span>;
 <a href=#82 id=82 data-nosnippet>82</a>
-<a href=#83 id=83 data-nosnippet>83</a>		<span class="kw">let </span>At = Out_Dir.join(Relative);
+<a href=#83 id=83 data-nosnippet>83</a>		<span class="kw">let </span>At = Out_Directory.join(Relative);
 <a href=#84 id=84 data-nosnippet>84</a>
 <a href=#85 id=85 data-nosnippet>85</a>		<span class="kw">if </span>!At.is_file() {
 <a href=#86 id=86 data-nosnippet>86</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(Enum::Refused(<span class="macro">format!</span>(
@@ -121,7 +121,7 @@
 <a href=#121 id=121 data-nosnippet>121</a>		</span>)));
 <a href=#122 id=122 data-nosnippet>122</a>	}
 <a href=#123 id=123 data-nosnippet>123</a>
-<a href=#124 id=124 data-nosnippet>124</a>	<span class="kw">let </span>Entry_Path = Out_Dir.join(Entry);
+<a href=#124 id=124 data-nosnippet>124</a>	<span class="kw">let </span>Entry_Path = Out_Directory.join(Entry);
 <a href=#125 id=125 data-nosnippet>125</a>
 <a href=#126 id=126 data-nosnippet>126</a>	<span class="kw">if </span>!Entry_Path.is_file() {
 <a href=#127 id=127 data-nosnippet>127</a>		<span class="kw">return </span><span class="prelude-val">Err</span>(Enum::Refused(<span class="macro">format!</span>(
@@ -200,27 +200,25 @@
 <a href=#200 id=200 data-nosnippet>200</a>};
 <a href=#201 id=201 data-nosnippet>201</a>
 <a href=#202 id=202 data-nosnippet>202</a><span class="kw">use </span>serde::{Deserialize, Serialize};
-<a href=#203 id=203 data-nosnippet>203</a>
-<a href=#204 id=204 data-nosnippet>204</a><span class="kw">use crate</span>::{
-<a href=#205 id=205 data-nosnippet>205</a>	Build::{
-<a href=#206 id=206 data-nosnippet>206</a>		Contract::Decision,
-<a href=#207 id=207 data-nosnippet>207</a>		Transaction::Bundle::{
-<a href=#208 id=208 data-nosnippet>208</a>			Contract::{
-<a href=#209 id=209 data-nosnippet>209</a>				Handoff::Struct <span class="kw">as </span>Handoff,
-<a href=#210 id=210 data-nosnippet>210</a>				ManifestSchema::Const <span class="kw">as </span>MANIFEST_SCHEMA,
-<a href=#211 id=211 data-nosnippet>211</a>				Request::Struct <span class="kw">as </span>Request,
-<a href=#212 id=212 data-nosnippet>212</a>				RequestSchema::Const <span class="kw">as </span>REQUEST_SCHEMA,
-<a href=#213 id=213 data-nosnippet>213</a>			},
-<a href=#214 id=214 data-nosnippet>214</a>			Handoff::{
-<a href=#215 id=215 data-nosnippet>215</a>				Cache_Key::Fn <span class="kw">as </span>Cache_Key,
-<a href=#216 id=216 data-nosnippet>216</a>				Ensure::Fn <span class="kw">as </span>Ensure,
-<a href=#217 id=217 data-nosnippet>217</a>				Safe_Relative::Fn <span class="kw">as </span>Safe_Relative,
-<a href=#218 id=218 data-nosnippet>218</a>				Safe_URL_Path::Fn <span class="kw">as </span>Safe_URL_Path,
-<a href=#219 id=219 data-nosnippet>219</a>				Source_Digest::Fn <span class="kw">as </span>Source_Digest,
-<a href=#220 id=220 data-nosnippet>220</a>			},
-<a href=#221 id=221 data-nosnippet>221</a>		},
-<a href=#222 id=222 data-nosnippet>222</a>	},
-<a href=#223 id=223 data-nosnippet>223</a>	Runtime::Error::{Enum, Result::Type},
-<a href=#224 id=224 data-nosnippet>224</a>};
-<a href=#225 id=225 data-nosnippet>225</a><span class="kw">use </span><span class="self">self</span>::Fn <span class="kw">as </span>Validate_Manifest;
+<a href=#203 id=203 data-nosnippet>203</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#204 id=204 data-nosnippet>204</a>
+<a href=#205 id=205 data-nosnippet>205</a><span class="kw">use </span><span class="kw">crate</span>::Build::{
+<a href=#206 id=206 data-nosnippet>206</a>	Contract::Decision,
+<a href=#207 id=207 data-nosnippet>207</a>	Transaction::Bundle::{
+<a href=#208 id=208 data-nosnippet>208</a>		Contract::{
+<a href=#209 id=209 data-nosnippet>209</a>			Handoff::Struct <span class="kw">as </span>Handoff,
+<a href=#210 id=210 data-nosnippet>210</a>			ManifestSchema::Const <span class="kw">as </span>MANIFEST_SCHEMA,
+<a href=#211 id=211 data-nosnippet>211</a>			Request::Struct <span class="kw">as </span>Request,
+<a href=#212 id=212 data-nosnippet>212</a>			RequestSchema::Const <span class="kw">as </span>REQUEST_SCHEMA,
+<a href=#213 id=213 data-nosnippet>213</a>		},
+<a href=#214 id=214 data-nosnippet>214</a>		Handoff::{
+<a href=#215 id=215 data-nosnippet>215</a>			Cache_Key::Fn <span class="kw">as </span>Cache_Key,
+<a href=#216 id=216 data-nosnippet>216</a>			Ensure::Fn <span class="kw">as </span>Ensure,
+<a href=#217 id=217 data-nosnippet>217</a>			Safe_Relative::Fn <span class="kw">as </span>Safe_Relative,
+<a href=#218 id=218 data-nosnippet>218</a>			Safe_URL_Path::Fn <span class="kw">as </span>Safe_URL_Path,
+<a href=#219 id=219 data-nosnippet>219</a>			Source_Digest::Fn <span class="kw">as </span>Source_Digest,
+<a href=#220 id=220 data-nosnippet>220</a>		},
+<a href=#221 id=221 data-nosnippet>221</a>	},
+<a href=#222 id=222 data-nosnippet>222</a>};
+<a href=#223 id=223 data-nosnippet>223</a><span class="kw">use </span><span class="self">self</span>::Fn <span class="kw">as </span>Validate_Manifest;
 </code></pre></div></section></main></body></html>

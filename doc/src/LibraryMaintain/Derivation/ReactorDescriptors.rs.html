@@ -172,7 +172,7 @@
 <a href=#172 id=172 data-nosnippet>172</a>	</span><span class="kw">pub </span>Tables:Vec&lt;Table&gt;,
 <a href=#173 id=173 data-nosnippet>173</a>
 <a href=#174 id=174 data-nosnippet>174</a>	<span class="doccomment">/// One check row per table invariant; `Level` is `pass` or `error`.
-<a href=#175 id=175 data-nosnippet>175</a>	</span><span class="kw">pub </span>Checks:Vec&lt;<span class="kw">crate</span>::Tools::Derive::CheckRow&gt;,
+<a href=#175 id=175 data-nosnippet>175</a>	</span><span class="kw">pub </span>Checks:Vec&lt;::Generator::Validate::CheckRow&gt;,
 <a href=#176 id=176 data-nosnippet>176</a>
 <a href=#177 id=177 data-nosnippet>177</a>	<span class="doccomment">/// Every error row's message, in check order.
 <a href=#178 id=178 data-nosnippet>178</a>	</span><span class="kw">pub </span>Problems:Vec&lt;String&gt;,
@@ -433,7 +433,7 @@
 <a href=#433 id=433 data-nosnippet>433</a>		<span class="kw-2">&amp;</span>Facts,
 <a href=#434 id=434 data-nosnippet>434</a>	)<span class="question-mark">?</span>;
 <a href=#435 id=435 data-nosnippet>435</a>
-<a href=#436 id=436 data-nosnippet>436</a>	<span class="kw">let </span>Checks:Vec&lt;<span class="kw">crate</span>::Tools::Derive::CheckRow&gt; =
+<a href=#436 id=436 data-nosnippet>436</a>	<span class="kw">let </span>Checks:Vec&lt;::Generator::Validate::CheckRow&gt; =
 <a href=#437 id=437 data-nosnippet>437</a>		File_Checks.into_iter().chain(Domain_Checks).collect();
 <a href=#438 id=438 data-nosnippet>438</a>
 <a href=#439 id=439 data-nosnippet>439</a>	<span class="kw">let </span>Problems:Vec&lt;String&gt; = Checks
@@ -835,10 +835,10 @@
 <a href=#835 id=835 data-nosnippet>835</a>	Sources:<span class="kw-2">&amp;</span>[Source_Row],
 <a href=#836 id=836 data-nosnippet>836</a>
 <a href=#837 id=837 data-nosnippet>837</a>	Facts:<span class="kw-2">&amp;</span>Table_Facts&lt;<span class="lifetime">'_</span>&gt;,
-<a href=#838 id=838 data-nosnippet>838</a>) -&gt; <span class="prelude-ty">Result</span>&lt;(Table, Vec&lt;<span class="kw">crate</span>::Tools::Derive::CheckRow&gt;), String&gt; {
+<a href=#838 id=838 data-nosnippet>838</a>) -&gt; <span class="prelude-ty">Result</span>&lt;(Table, Vec&lt;::Generator::Validate::CheckRow&gt;), String&gt; {
 <a href=#839 id=839 data-nosnippet>839</a>	<span class="kw">let </span><span class="kw-2">mut </span>Rows:Vec&lt;Row&gt; = Vec::new();
 <a href=#840 id=840 data-nosnippet>840</a>
-<a href=#841 id=841 data-nosnippet>841</a>	<span class="kw">let </span><span class="kw-2">mut </span>Checks:Vec&lt;<span class="kw">crate</span>::Tools::Derive::CheckRow&gt; = Vec::new();
+<a href=#841 id=841 data-nosnippet>841</a>	<span class="kw">let </span><span class="kw-2">mut </span>Checks:Vec&lt;::Generator::Validate::CheckRow&gt; = Vec::new();
 <a href=#842 id=842 data-nosnippet>842</a>
 <a href=#843 id=843 data-nosnippet>843</a>	<span class="kw">let </span>Feature_Gate = <span class="kw">match </span>Kind {
 <a href=#844 id=844 data-nosnippet>844</a>		Table_Kind::File =&gt; <span class="string">"ReactorCommands"</span>,
@@ -1080,7 +1080,7 @@
 <a href=#1080 id=1080 data-nosnippet>1080</a>
 <a href=#1081 id=1081 data-nosnippet>1081</a><span class="doccomment">/// Record one pass/error check row for a table invariant.
 <a href=#1082 id=1082 data-nosnippet>1082</a></span><span class="kw">fn </span>Push_Check(
-<a href=#1083 id=1083 data-nosnippet>1083</a>	Checks:<span class="kw-2">&amp;mut </span>Vec&lt;<span class="kw">crate</span>::Tools::Derive::CheckRow&gt;,
+<a href=#1083 id=1083 data-nosnippet>1083</a>	Checks:<span class="kw-2">&amp;mut </span>Vec&lt;::Generator::Validate::CheckRow&gt;,
 <a href=#1084 id=1084 data-nosnippet>1084</a>
 <a href=#1085 id=1085 data-nosnippet>1085</a>	Table:<span class="kw-2">&amp;</span>str,
 <a href=#1086 id=1086 data-nosnippet>1086</a>
@@ -1093,7 +1093,7 @@
 <a href=#1093 id=1093 data-nosnippet>1093</a>	<span class="kw">let </span>Check = <span class="macro">format!</span>(<span class="string">"{Table}.{Invariant}"</span>);
 <a href=#1094 id=1094 data-nosnippet>1094</a>
 <a href=#1095 id=1095 data-nosnippet>1095</a>	<span class="kw">if </span>Violations.is_empty() {
-<a href=#1096 id=1096 data-nosnippet>1096</a>		Checks.push(<span class="kw">crate</span>::Tools::Derive::CheckRow {
+<a href=#1096 id=1096 data-nosnippet>1096</a>		Checks.push(::Generator::Validate::CheckRow {
 <a href=#1097 id=1097 data-nosnippet>1097</a>			Check,
 <a href=#1098 id=1098 data-nosnippet>1098</a>			Detail:Pass_Detail,
 <a href=#1099 id=1099 data-nosnippet>1099</a>			Level:String::from(<span class="string">"pass"</span>),
@@ -1102,7 +1102,7 @@
 <a href=#1102 id=1102 data-nosnippet>1102</a>		<span class="kw">return</span>;
 <a href=#1103 id=1103 data-nosnippet>1103</a>	}
 <a href=#1104 id=1104 data-nosnippet>1104</a>
-<a href=#1105 id=1105 data-nosnippet>1105</a>	Checks.push(<span class="kw">crate</span>::Tools::Derive::CheckRow {
+<a href=#1105 id=1105 data-nosnippet>1105</a>	Checks.push(::Generator::Validate::CheckRow {
 <a href=#1106 id=1106 data-nosnippet>1106</a>		Check,
 <a href=#1107 id=1107 data-nosnippet>1107</a>		Detail:Violations.join(<span class="string">"; "</span>),
 <a href=#1108 id=1108 data-nosnippet>1108</a>		Level:String::from(<span class="string">"error"</span>),

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Named_Files","Scan_Text","Scan_Tokens"]};
+window.SIDEBAR_ITEMS = {"mod":["Boundary_Rule_File","Facades_Of","Named_Files","Scan_Text","Scan_Tokens"]};

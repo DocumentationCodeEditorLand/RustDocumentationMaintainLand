@@ -93,83 +93,86 @@
 <a href=#93 id=93 data-nosnippet>93</a>	<span class="kw">for </span>Row <span class="kw">in </span>Rows(Output, <span class="string">"OperationClass"</span>) {
 <a href=#94 id=94 data-nosnippet>94</a>		<span class="kw">let </span>(Timeout, Retry) = Parse_Operation_Class(<span class="kw-2">&amp;</span>Row.Value);
 <a href=#95 id=95 data-nosnippet>95</a>
-<a href=#96 id=96 data-nosnippet>96</a>		Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#97 id=97 data-nosnippet>97</a>			<span class="string">"\t{}: {{ TimeoutMilliseconds: {}, RetryMilliseconds: {}, Reason: {} }},\n"</span>,
-<a href=#98 id=98 data-nosnippet>98</a>			Quote(<span class="kw-2">&amp;</span>Row.Key),
-<a href=#99 id=99 data-nosnippet>99</a>			Timeout,
-<a href=#100 id=100 data-nosnippet>100</a>			Retry,
-<a href=#101 id=101 data-nosnippet>101</a>			Quote(<span class="kw-2">&amp;</span>Row.Reason)
-<a href=#102 id=102 data-nosnippet>102</a>		));
-<a href=#103 id=103 data-nosnippet>103</a>	}
-<a href=#104 id=104 data-nosnippet>104</a>
-<a href=#105 id=105 data-nosnippet>105</a>	Out.push_str(<span class="string">"};\n\n"</span>);
-<a href=#106 id=106 data-nosnippet>106</a>
-<a href=#107 id=107 data-nosnippet>107</a>	Out.push_str(<span class="string">"export const LookupOperationClass = (Class: string): OperationClassDecision | undefined =&gt; OperationClasses[Class];\n"</span>);
-<a href=#108 id=108 data-nosnippet>108</a>
-<a href=#109 id=109 data-nosnippet>109</a>	Out.push_str(<span class="string">"\nexport const ResolveOperationClass = (Class: string): OperationClassDecision =&gt; {\n\tconst Row = OperationClasses[Class];\n\n\tif (Row === undefined) {\n\t\tthrow new Error(`Unknown operation class: ${Class}`);\n\t}\n\n\treturn Row;\n};\n"</span>);
-<a href=#110 id=110 data-nosnippet>110</a>
-<a href=#111 id=111 data-nosnippet>111</a>	Out
-<a href=#112 id=112 data-nosnippet>112</a>}
-<a href=#113 id=113 data-nosnippet>113</a>
-<a href=#114 id=114 data-nosnippet>114</a><span class="doccomment">/// Render the Rust projection consumed by Mountain.
-<a href=#115 id=115 data-nosnippet>115</a></span><span class="kw">pub fn </span>Rust(Output:<span class="kw-2">&amp;</span>Output) -&gt; String {
-<a href=#116 id=116 data-nosnippet>116</a>	<span class="kw">let </span><span class="kw-2">mut </span>Out = String::new();
-<a href=#117 id=117 data-nosnippet>117</a>
-<a href=#118 id=118 data-nosnippet>118</a>	Out.push_str(<span class="kw-2">&amp;</span>Header(Output));
-<a href=#119 id=119 data-nosnippet>119</a>
-<a href=#120 id=120 data-nosnippet>120</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#121 id=121 data-nosnippet>121</a>		<span class="string">"pub const SCHEMA:&amp;str = {};\n\n"</span>,
-<a href=#122 id=122 data-nosnippet>122</a>		Quote(<span class="kw">super</span>::Model::Schema)
-<a href=#123 id=123 data-nosnippet>123</a>	));
-<a href=#124 id=124 data-nosnippet>124</a>
-<a href=#125 id=125 data-nosnippet>125</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#126 id=126 data-nosnippet>126</a>		<span class="string">"pub const DIGEST:&amp;str = {};\n\n"</span>,
-<a href=#127 id=127 data-nosnippet>127</a>		Quote(<span class="kw-2">&amp;</span>Output.Digest)
-<a href=#128 id=128 data-nosnippet>128</a>	));
+<a href=#96 id=96 data-nosnippet>96</a>		<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#97 id=97 data-nosnippet>97</a>			Out,
+<a href=#98 id=98 data-nosnippet>98</a>			<span class="string">"\t{}: {{ TimeoutMilliseconds: {}, RetryMilliseconds: {}, Reason: {} }},\n"</span>,
+<a href=#99 id=99 data-nosnippet>99</a>			Quote(<span class="kw-2">&amp;</span>Row.Key),
+<a href=#100 id=100 data-nosnippet>100</a>			Timeout,
+<a href=#101 id=101 data-nosnippet>101</a>			Retry,
+<a href=#102 id=102 data-nosnippet>102</a>			Quote(<span class="kw-2">&amp;</span>Row.Reason)
+<a href=#103 id=103 data-nosnippet>103</a>		);
+<a href=#104 id=104 data-nosnippet>104</a>	}
+<a href=#105 id=105 data-nosnippet>105</a>
+<a href=#106 id=106 data-nosnippet>106</a>	Out.push_str(<span class="string">"};\n\n"</span>);
+<a href=#107 id=107 data-nosnippet>107</a>
+<a href=#108 id=108 data-nosnippet>108</a>	Out.push_str(<span class="string">"export const LookupOperationClass = (Class: string): OperationClassDecision | undefined =&gt; OperationClasses[Class];\n"</span>);
+<a href=#109 id=109 data-nosnippet>109</a>
+<a href=#110 id=110 data-nosnippet>110</a>	Out.push_str(<span class="string">"\nexport const ResolveOperationClass = (Class: string): OperationClassDecision =&gt; {\n\tconst Row = OperationClasses[Class];\n\n\tif (Row === undefined) {\n\t\tthrow new Error(`Unknown operation class: ${Class}`);\n\t}\n\n\treturn Row;\n};\n"</span>);
+<a href=#111 id=111 data-nosnippet>111</a>
+<a href=#112 id=112 data-nosnippet>112</a>	Out
+<a href=#113 id=113 data-nosnippet>113</a>}
+<a href=#114 id=114 data-nosnippet>114</a>
+<a href=#115 id=115 data-nosnippet>115</a><span class="doccomment">/// Render the Rust projection consumed by Mountain.
+<a href=#116 id=116 data-nosnippet>116</a></span><span class="kw">pub fn </span>Rust(Output:<span class="kw-2">&amp;</span>Output) -&gt; String {
+<a href=#117 id=117 data-nosnippet>117</a>	<span class="kw">let </span><span class="kw-2">mut </span>Out = String::new();
+<a href=#118 id=118 data-nosnippet>118</a>
+<a href=#119 id=119 data-nosnippet>119</a>	Out.push_str(<span class="kw-2">&amp;</span>Header(Output));
+<a href=#120 id=120 data-nosnippet>120</a>
+<a href=#121 id=121 data-nosnippet>121</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#122 id=122 data-nosnippet>122</a>		Out,
+<a href=#123 id=123 data-nosnippet>123</a>		<span class="string">"pub const SCHEMA:&amp;str = {};\n\n"</span>,
+<a href=#124 id=124 data-nosnippet>124</a>		Quote(<span class="kw">super</span>::Model::Schema)
+<a href=#125 id=125 data-nosnippet>125</a>	);
+<a href=#126 id=126 data-nosnippet>126</a>
+<a href=#127 id=127 data-nosnippet>127</a>	<span class="kw">let _ </span>=
+<a href=#128 id=128 data-nosnippet>128</a>		<span class="macro">write!</span>(Out, <span class="string">"pub const DIGEST:&amp;str = {};\n\n"</span>, Quote(<span class="kw-2">&amp;</span>Output.Digest));
 <a href=#129 id=129 data-nosnippet>129</a>
 <a href=#130 id=130 data-nosnippet>130</a>	Out.push_str(<span class="string">"/// (Class, TimeoutMilliseconds, RetryMilliseconds, Reason)\npub const OPERATION_CLASSES:&amp;[(&amp;str, u64, u64, &amp;str)] = &amp;[\n"</span>);
 <a href=#131 id=131 data-nosnippet>131</a>
 <a href=#132 id=132 data-nosnippet>132</a>	<span class="kw">for </span>Row <span class="kw">in </span>Rows(Output, <span class="string">"OperationClass"</span>) {
 <a href=#133 id=133 data-nosnippet>133</a>		<span class="kw">let </span>(Timeout, Retry) = Parse_Operation_Class(<span class="kw-2">&amp;</span>Row.Value);
 <a href=#134 id=134 data-nosnippet>134</a>
-<a href=#135 id=135 data-nosnippet>135</a>		Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#136 id=136 data-nosnippet>136</a>			<span class="string">"\t({}, {}, {}, {}),\n"</span>,
-<a href=#137 id=137 data-nosnippet>137</a>			Quote(<span class="kw-2">&amp;</span>Row.Key),
-<a href=#138 id=138 data-nosnippet>138</a>			Timeout,
-<a href=#139 id=139 data-nosnippet>139</a>			Retry,
-<a href=#140 id=140 data-nosnippet>140</a>			Quote(<span class="kw-2">&amp;</span>Row.Reason)
-<a href=#141 id=141 data-nosnippet>141</a>		));
-<a href=#142 id=142 data-nosnippet>142</a>	}
-<a href=#143 id=143 data-nosnippet>143</a>
-<a href=#144 id=144 data-nosnippet>144</a>	Out.push_str(<span class="string">"];\n\n"</span>);
-<a href=#145 id=145 data-nosnippet>145</a>
-<a href=#146 id=146 data-nosnippet>146</a>	Out.push_str(<span class="string">"pub fn Operation_Timeout_Milliseconds(Class:&amp;str) -&gt; Option&lt;u64&gt; {\n\tOPERATION_CLASSES.iter().find(|Row| Row.0 == Class).map(|Row| Row.1)\n}\n\n"</span>);
-<a href=#147 id=147 data-nosnippet>147</a>
-<a href=#148 id=148 data-nosnippet>148</a>	Out.push_str(<span class="string">"pub fn Operation_Retry_Milliseconds(Class:&amp;str) -&gt; Option&lt;u64&gt; {\n\tOPERATION_CLASSES.iter().find(|Row| Row.0 == Class).map(|Row| Row.2)\n}\n"</span>);
-<a href=#149 id=149 data-nosnippet>149</a>
-<a href=#150 id=150 data-nosnippet>150</a>	Out
-<a href=#151 id=151 data-nosnippet>151</a>}
-<a href=#152 id=152 data-nosnippet>152</a>
-<a href=#153 id=153 data-nosnippet>153</a><span class="doccomment">/// Build the two typed projection artifacts under `Input.Root`.
-<a href=#154 id=154 data-nosnippet>154</a></span><span class="kw">pub fn </span>Artifacts(
-<a href=#155 id=155 data-nosnippet>155</a>	Input:<span class="kw-2">&amp;</span>Input,
-<a href=#156 id=156 data-nosnippet>156</a>
-<a href=#157 id=157 data-nosnippet>157</a>	Output:<span class="kw-2">&amp;</span>Output,
-<a href=#158 id=158 data-nosnippet>158</a>) -&gt; Vec&lt;Hosted::Derivation::Artifact&gt; {
-<a href=#159 id=159 data-nosnippet>159</a>	<span class="macro">vec!</span>[
-<a href=#160 id=160 data-nosnippet>160</a>		Hosted::Derivation::Artifact::New(
-<a href=#161 id=161 data-nosnippet>161</a>			Input.Root.join(<span class="kw">super</span>::Model::TypeScript_Artifact),
-<a href=#162 id=162 data-nosnippet>162</a>			TypeScript(Output),
-<a href=#163 id=163 data-nosnippet>163</a>		),
-<a href=#164 id=164 data-nosnippet>164</a>		Hosted::Derivation::Artifact::New(
-<a href=#165 id=165 data-nosnippet>165</a>			Input.Root.join(<span class="kw">super</span>::Model::Rust_Artifact),
-<a href=#166 id=166 data-nosnippet>166</a>			Rust(Output),
-<a href=#167 id=167 data-nosnippet>167</a>		),
-<a href=#168 id=168 data-nosnippet>168</a>	]
-<a href=#169 id=169 data-nosnippet>169</a>}
-<a href=#170 id=170 data-nosnippet>170</a>
-<a href=#171 id=171 data-nosnippet>171</a><span class="kw">use super</span>::{
-<a href=#172 id=172 data-nosnippet>172</a>	Derive::Input,
-<a href=#173 id=173 data-nosnippet>173</a>	Model::{Decision, Output},
-<a href=#174 id=174 data-nosnippet>174</a>};
+<a href=#135 id=135 data-nosnippet>135</a>		<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#136 id=136 data-nosnippet>136</a>			Out,
+<a href=#137 id=137 data-nosnippet>137</a>			<span class="string">"\t({}, {}, {}, {}),\n"</span>,
+<a href=#138 id=138 data-nosnippet>138</a>			Quote(<span class="kw-2">&amp;</span>Row.Key),
+<a href=#139 id=139 data-nosnippet>139</a>			Timeout,
+<a href=#140 id=140 data-nosnippet>140</a>			Retry,
+<a href=#141 id=141 data-nosnippet>141</a>			Quote(<span class="kw-2">&amp;</span>Row.Reason)
+<a href=#142 id=142 data-nosnippet>142</a>		);
+<a href=#143 id=143 data-nosnippet>143</a>	}
+<a href=#144 id=144 data-nosnippet>144</a>
+<a href=#145 id=145 data-nosnippet>145</a>	Out.push_str(<span class="string">"];\n\n"</span>);
+<a href=#146 id=146 data-nosnippet>146</a>
+<a href=#147 id=147 data-nosnippet>147</a>	Out.push_str(<span class="string">"pub fn Operation_Timeout_Milliseconds(Class:&amp;str) -&gt; Option&lt;u64&gt; {\n\tOPERATION_CLASSES.iter().find(|Row| Row.0 == Class).map(|Row| Row.1)\n}\n\n"</span>);
+<a href=#148 id=148 data-nosnippet>148</a>
+<a href=#149 id=149 data-nosnippet>149</a>	Out.push_str(<span class="string">"pub fn Operation_Retry_Milliseconds(Class:&amp;str) -&gt; Option&lt;u64&gt; {\n\tOPERATION_CLASSES.iter().find(|Row| Row.0 == Class).map(|Row| Row.2)\n}\n"</span>);
+<a href=#150 id=150 data-nosnippet>150</a>
+<a href=#151 id=151 data-nosnippet>151</a>	Out
+<a href=#152 id=152 data-nosnippet>152</a>}
+<a href=#153 id=153 data-nosnippet>153</a>
+<a href=#154 id=154 data-nosnippet>154</a><span class="doccomment">/// Build the two typed projection artifacts under `Input.Root`.
+<a href=#155 id=155 data-nosnippet>155</a></span><span class="kw">pub fn </span>Artifacts(
+<a href=#156 id=156 data-nosnippet>156</a>	Input:<span class="kw-2">&amp;</span>Input,
+<a href=#157 id=157 data-nosnippet>157</a>
+<a href=#158 id=158 data-nosnippet>158</a>	Output:<span class="kw-2">&amp;</span>Output,
+<a href=#159 id=159 data-nosnippet>159</a>) -&gt; Vec&lt;Hosted::Derivation::Artifact&gt; {
+<a href=#160 id=160 data-nosnippet>160</a>	<span class="macro">vec!</span>[
+<a href=#161 id=161 data-nosnippet>161</a>		Hosted::Derivation::Artifact::New(
+<a href=#162 id=162 data-nosnippet>162</a>			Input.Root.join(<span class="kw">super</span>::Model::TypeScript_Artifact),
+<a href=#163 id=163 data-nosnippet>163</a>			TypeScript(Output),
+<a href=#164 id=164 data-nosnippet>164</a>		),
+<a href=#165 id=165 data-nosnippet>165</a>		Hosted::Derivation::Artifact::New(
+<a href=#166 id=166 data-nosnippet>166</a>			Input.Root.join(<span class="kw">super</span>::Model::Rust_Artifact),
+<a href=#167 id=167 data-nosnippet>167</a>			Rust(Output),
+<a href=#168 id=168 data-nosnippet>168</a>		),
+<a href=#169 id=169 data-nosnippet>169</a>	]
+<a href=#170 id=170 data-nosnippet>170</a>}
+<a href=#171 id=171 data-nosnippet>171</a>
+<a href=#172 id=172 data-nosnippet>172</a><span class="kw">use </span>std::fmt::Write <span class="kw">as _</span>;
+<a href=#173 id=173 data-nosnippet>173</a>
+<a href=#174 id=174 data-nosnippet>174</a><span class="kw">use super</span>::{
+<a href=#175 id=175 data-nosnippet>175</a>	Derive::Input,
+<a href=#176 id=176 data-nosnippet>176</a>	Model::{Decision, Output},
+<a href=#177 id=177 data-nosnippet>177</a>};
 </code></pre></div></section></main></body></html>

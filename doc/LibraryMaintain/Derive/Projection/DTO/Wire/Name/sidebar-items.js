@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Lower_First","Pascal_Field","Snake_Variant","Wire_Field","Wire_Variant"]};

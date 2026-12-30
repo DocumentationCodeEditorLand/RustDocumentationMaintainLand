@@ -41,7 +41,7 @@
 <a href=#41 id=41 data-nosnippet>41</a>	// are built on the pool and printed here in discovery order. A manifest
 <a href=#42 id=42 data-nosnippet>42</a>	// that cannot be read still fails the pass with the first error in that
 <a href=#43 id=43 data-nosnippet>43</a>	// order, which is the file a sequential pass would have named.
-<a href=#44 id=44 data-nosnippet>44</a>	</span><span class="kw">let </span>Rows = <span class="kw">crate</span>::Runtime::Pool::Ordered::Fn::Fn(
+<a href=#44 id=44 data-nosnippet>44</a>	</span><span class="kw">let </span>Rows = ::Runtime::Pool::Ordered::Fn::Fn(
 <a href=#45 id=45 data-nosnippet>45</a>		<span class="kw-2">&amp;</span>Found,
 <a href=#46 id=46 data-nosnippet>46</a>		|Each:<span class="kw-2">&amp;</span><span class="kw">crate</span>::Manifest::Struct| {
 <a href=#47 id=47 data-nosnippet>47</a>			<span class="kw">crate</span>::Inventory::Manifest::Support::Row::Identity::Fn(
@@ -72,8 +72,7 @@
 <a href=#72 id=72 data-nosnippet>72</a>
 <a href=#73 id=73 data-nosnippet>73</a><span class="kw">use </span>std::{fs, path::Path};
 <a href=#74 id=74 data-nosnippet>74</a>
-<a href=#75 id=75 data-nosnippet>75</a><span class="kw">use crate</span>::{
-<a href=#76 id=76 data-nosnippet>76</a>	Manifest::Kind,
-<a href=#77 id=77 data-nosnippet>77</a>	Runtime::Error::{Enum, Result::Type},
-<a href=#78 id=78 data-nosnippet>78</a>};
+<a href=#75 id=75 data-nosnippet>75</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#76 id=76 data-nosnippet>76</a>
+<a href=#77 id=77 data-nosnippet>77</a><span class="kw">use </span><span class="kw">crate</span>::Manifest::Kind;
 </code></pre></div></section></main></body></html>

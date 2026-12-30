@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Find","Is_Usable","Validate"],"static":["Allowances"],"struct":["Allowance"]};

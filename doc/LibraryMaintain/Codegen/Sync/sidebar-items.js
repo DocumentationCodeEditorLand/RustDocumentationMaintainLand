@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Artefact","Mirror","Read","Registry","Relative","Run","Vocabulary","Walk"]};

@@ -58,7 +58,7 @@
 <a href=#58 id=58 data-nosnippet>58</a>	<span class="kw">match </span>Split {
 <a href=#59 id=59 data-nosnippet>59</a>		<span class="prelude-val">Some</span>(Units) =&gt; {
 <a href=#60 id=60 data-nosnippet>60</a>			<span class="kw">let </span>Text = <span class="kw">crate</span>::Mine::Split::Fn(Path, Units, <span class="kw-2">&amp;</span>Dir)
-<a href=#61 id=61 data-nosnippet>61</a>				.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Knowledge)<span class="question-mark">?</span>;
+<a href=#61 id=61 data-nosnippet>61</a>				.map_err(::Generator::Runtime::Error::Enum::Knowledge)<span class="question-mark">?</span>;
 <a href=#62 id=62 data-nosnippet>62</a>
 <a href=#63 id=63 data-nosnippet>63</a>			<span class="macro">println!</span>(<span class="string">"{Text}"</span>);
 <a href=#64 id=64 data-nosnippet>64</a>
@@ -79,8 +79,8 @@
 <a href=#79 id=79 data-nosnippet>79</a>
 <a href=#80 id=80 data-nosnippet>80</a>		<span class="kw">let </span>At = Dir.join(<span class="macro">format!</span>(<span class="string">"{ID}.jsonl"</span>));
 <a href=#81 id=81 data-nosnippet>81</a>
-<a href=#82 id=82 data-nosnippet>82</a>		<span class="kw">match </span>std::fs::write(<span class="kw-2">&amp;</span>At, Text) {
-<a href=#83 id=83 data-nosnippet>83</a>			<span class="prelude-val">Ok</span>(()) =&gt; {
+<a href=#82 id=82 data-nosnippet>82</a>		<span class="kw">match </span>Hosted::File::WriteChanged::Fn(<span class="kw-2">&amp;</span>At, <span class="kw-2">&amp;</span>Text) {
+<a href=#83 id=83 data-nosnippet>83</a>			<span class="prelude-val">Ok</span>(<span class="kw">_</span>) =&gt; {
 <a href=#84 id=84 data-nosnippet>84</a>				Written += <span class="number">1</span>;
 <a href=#85 id=85 data-nosnippet>85</a>
 <a href=#86 id=86 data-nosnippet>86</a>				<span class="macro">println!</span>(<span class="string">"corpus {} -&gt; {}"</span>, ID, At.display());
@@ -97,5 +97,6 @@
 <a href=#97 id=97 data-nosnippet>97</a>	<span class="prelude-val">Ok</span>(())
 <a href=#98 id=98 data-nosnippet>98</a>}
 <a href=#99 id=99 data-nosnippet>99</a>
-<a href=#100 id=100 data-nosnippet>100</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{Error::Result::Type, Root};
+<a href=#100 id=100 data-nosnippet>100</a><span class="kw">use </span>::Generator::Runtime::Error::Result::Type;
+<a href=#101 id=101 data-nosnippet>101</a><span class="kw">use </span>::Runtime::Root;
 </code></pre></div></section></main></body></html>

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Rust_Fields","Rust_Variants","Wire_Fields","Wire_Variants"]};

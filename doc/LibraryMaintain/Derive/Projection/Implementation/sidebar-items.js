@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Derive","Parse","Path","Read","Record","Surface","Table"]};

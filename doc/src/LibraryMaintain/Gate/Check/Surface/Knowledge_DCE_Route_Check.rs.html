@@ -39,7 +39,7 @@
 <a href=#39 id=39 data-nosnippet>39</a>/// ingest error when the authored facts cannot be read.
 <a href=#40 id=40 data-nosnippet>40</a></span><span class="kw">pub fn </span>Fn() -&gt; <span class="prelude-ty">Result</span>&lt;(), String&gt; {
 <a href=#41 id=41 data-nosnippet>41</a>	<span class="kw">let </span>LandRoot =
-<a href=#42 id=42 data-nosnippet>42</a>		<span class="kw">crate</span>::Runtime::Root::Fn::Fn().map_err(|Each| Each.to_string())<span class="question-mark">?</span>;
+<a href=#42 id=42 data-nosnippet>42</a>		::Runtime::Root::Fn::Fn().map_err(|Each| Each.to_string())<span class="question-mark">?</span>;
 <a href=#43 id=43 data-nosnippet>43</a>
 <a href=#44 id=44 data-nosnippet>44</a>	<span class="kw">let </span>Ingested = <span class="kw">crate</span>::KnowledgeDCE::Ingest::Fn(<span class="kw-2">&amp;</span>LandRoot)<span class="question-mark">?</span>;
 <a href=#45 id=45 data-nosnippet>45</a>
@@ -106,8 +106,8 @@
 <a href=#106 id=106 data-nosnippet>106</a>			.get(<span class="string">"__LAND_ROUTE_DISPATCH__"</span>)
 <a href=#107 id=107 data-nosnippet>107</a>			.and_then(|Each| Each.as_deref())
 <a href=#108 id=108 data-nosnippet>108</a>			!= <span class="prelude-val">Some</span>(
-<a href=#109 id=109 data-nosnippet>109</a>				<span class="kw">crate</span>::KnowledgeDCE::JSON::Compact(
-<a href=#110 id=110 data-nosnippet>110</a>					<span class="kw-2">&amp;</span><span class="kw">crate</span>::KnowledgeDCE::JSON::StrMap(Dispatch),
+<a href=#109 id=109 data-nosnippet>109</a>				::Generator::KnowledgeDCE::JSON::Compact(
+<a href=#110 id=110 data-nosnippet>110</a>					<span class="kw-2">&amp;</span>::Generator::KnowledgeDCE::JSON::StrMap(Dispatch),
 <a href=#111 id=111 data-nosnippet>111</a>				)
 <a href=#112 id=112 data-nosnippet>112</a>				.as_str(),
 <a href=#113 id=113 data-nosnippet>113</a>			) {
@@ -167,7 +167,7 @@
 <a href=#167 id=167 data-nosnippet>167</a>			<span class="kw">let </span>Eliminated:Vec&lt;String&gt; = Dispatch
 <a href=#168 id=168 data-nosnippet>168</a>				.iter()
 <a href=#169 id=169 data-nosnippet>169</a>				.filter(|(<span class="kw">_</span>, Each)| {
-<a href=#170 id=170 data-nosnippet>170</a>					<span class="kw">crate</span>::KnowledgeDCE::Contract::HostTiers
+<a href=#170 id=170 data-nosnippet>170</a>					::Generator::KnowledgeDCE::Contract::HostTiers
 <a href=#171 id=171 data-nosnippet>171</a>						.contains(<span class="kw-2">&amp;</span>Each.as_str())
 <a href=#172 id=172 data-nosnippet>172</a>				})
 <a href=#173 id=173 data-nosnippet>173</a>				.map(|(Prefix, <span class="kw">_</span>)| Prefix.clone())
@@ -224,36 +224,37 @@
 <a href=#224 id=224 data-nosnippet>224</a>	);
 <a href=#225 id=225 data-nosnippet>225</a>
 <a href=#226 id=226 data-nosnippet>226</a>	<span class="kw">match </span>std::fs::read_to_string(
-<a href=#227 id=227 data-nosnippet>227</a>		<span class="kw-2">&amp;</span>LandRoot.join(<span class="kw">crate</span>::KnowledgeDCE::Contract::RouteDispatchGenerated),
-<a href=#228 id=228 data-nosnippet>228</a>	) {
-<a href=#229 id=229 data-nosnippet>229</a>		<span class="prelude-val">Ok</span>(Text) <span class="kw">if </span>Text == Expected =&gt; {},
-<a href=#230 id=230 data-nosnippet>230</a>
-<a href=#231 id=231 data-nosnippet>231</a>		<span class="prelude-val">Ok</span>(<span class="kw">_</span>) =&gt; {
-<a href=#232 id=232 data-nosnippet>232</a>			Findings.push(<span class="macro">format!</span>(
-<a href=#233 id=233 data-nosnippet>233</a>				<span class="string">"{} differs from KnowledgeDCE::Render::RouteDispatch; run \
-<a href=#234 id=234 data-nosnippet>234</a>				 `Maintain KnowledgeDCE` to regenerate the Wind helper Sky \
-<a href=#235 id=235 data-nosnippet>235</a>				 and _ResolveTierForRoute.ts consume"</span>,
-<a href=#236 id=236 data-nosnippet>236</a>				<span class="kw">crate</span>::KnowledgeDCE::Contract::RouteDispatchGenerated
-<a href=#237 id=237 data-nosnippet>237</a>			));
-<a href=#238 id=238 data-nosnippet>238</a>		},
-<a href=#239 id=239 data-nosnippet>239</a>
-<a href=#240 id=240 data-nosnippet>240</a>		<span class="prelude-val">Err</span>(Cause) =&gt; {
-<a href=#241 id=241 data-nosnippet>241</a>			Findings.push(<span class="macro">format!</span>(
-<a href=#242 id=242 data-nosnippet>242</a>				<span class="string">"{} cannot be read ({Cause}); run `Maintain KnowledgeDCE` to \
-<a href=#243 id=243 data-nosnippet>243</a>				 regenerate the Wind helper"</span>,
-<a href=#244 id=244 data-nosnippet>244</a>				<span class="kw">crate</span>::KnowledgeDCE::Contract::RouteDispatchGenerated
-<a href=#245 id=245 data-nosnippet>245</a>			));
-<a href=#246 id=246 data-nosnippet>246</a>		},
-<a href=#247 id=247 data-nosnippet>247</a>	}
-<a href=#248 id=248 data-nosnippet>248</a>
-<a href=#249 id=249 data-nosnippet>249</a>	<span class="kw">if </span>Findings.is_empty() {
-<a href=#250 id=250 data-nosnippet>250</a>		<span class="prelude-val">Ok</span>(())
-<a href=#251 id=251 data-nosnippet>251</a>	} <span class="kw">else </span>{
-<a href=#252 id=252 data-nosnippet>252</a>		<span class="prelude-val">Err</span>(<span class="macro">format!</span>(
-<a href=#253 id=253 data-nosnippet>253</a>			<span class="string">"{} route-dispatch disagreement(s): {}"</span>,
-<a href=#254 id=254 data-nosnippet>254</a>			Findings.len(),
-<a href=#255 id=255 data-nosnippet>255</a>			Findings.join(<span class="string">"; "</span>)
-<a href=#256 id=256 data-nosnippet>256</a>		))
-<a href=#257 id=257 data-nosnippet>257</a>	}
-<a href=#258 id=258 data-nosnippet>258</a>}
+<a href=#227 id=227 data-nosnippet>227</a>		<span class="kw-2">&amp;</span>LandRoot
+<a href=#228 id=228 data-nosnippet>228</a>			.join(::Generator::KnowledgeDCE::Contract::RouteDispatchGenerated),
+<a href=#229 id=229 data-nosnippet>229</a>	) {
+<a href=#230 id=230 data-nosnippet>230</a>		<span class="prelude-val">Ok</span>(Text) <span class="kw">if </span>Text == Expected =&gt; {},
+<a href=#231 id=231 data-nosnippet>231</a>
+<a href=#232 id=232 data-nosnippet>232</a>		<span class="prelude-val">Ok</span>(<span class="kw">_</span>) =&gt; {
+<a href=#233 id=233 data-nosnippet>233</a>			Findings.push(<span class="macro">format!</span>(
+<a href=#234 id=234 data-nosnippet>234</a>				<span class="string">"{} differs from KnowledgeDCE::Render::RouteDispatch; run \
+<a href=#235 id=235 data-nosnippet>235</a>				 `Maintain KnowledgeDCE` to regenerate the Wind helper Sky \
+<a href=#236 id=236 data-nosnippet>236</a>				 and _ResolveTierForRoute.ts consume"</span>,
+<a href=#237 id=237 data-nosnippet>237</a>				::Generator::KnowledgeDCE::Contract::RouteDispatchGenerated
+<a href=#238 id=238 data-nosnippet>238</a>			));
+<a href=#239 id=239 data-nosnippet>239</a>		},
+<a href=#240 id=240 data-nosnippet>240</a>
+<a href=#241 id=241 data-nosnippet>241</a>		<span class="prelude-val">Err</span>(Cause) =&gt; {
+<a href=#242 id=242 data-nosnippet>242</a>			Findings.push(<span class="macro">format!</span>(
+<a href=#243 id=243 data-nosnippet>243</a>				<span class="string">"{} cannot be read ({Cause}); run `Maintain KnowledgeDCE` to \
+<a href=#244 id=244 data-nosnippet>244</a>				 regenerate the Wind helper"</span>,
+<a href=#245 id=245 data-nosnippet>245</a>				::Generator::KnowledgeDCE::Contract::RouteDispatchGenerated
+<a href=#246 id=246 data-nosnippet>246</a>			));
+<a href=#247 id=247 data-nosnippet>247</a>		},
+<a href=#248 id=248 data-nosnippet>248</a>	}
+<a href=#249 id=249 data-nosnippet>249</a>
+<a href=#250 id=250 data-nosnippet>250</a>	<span class="kw">if </span>Findings.is_empty() {
+<a href=#251 id=251 data-nosnippet>251</a>		<span class="prelude-val">Ok</span>(())
+<a href=#252 id=252 data-nosnippet>252</a>	} <span class="kw">else </span>{
+<a href=#253 id=253 data-nosnippet>253</a>		<span class="prelude-val">Err</span>(<span class="macro">format!</span>(
+<a href=#254 id=254 data-nosnippet>254</a>			<span class="string">"{} route-dispatch disagreement(s): {}"</span>,
+<a href=#255 id=255 data-nosnippet>255</a>			Findings.len(),
+<a href=#256 id=256 data-nosnippet>256</a>			Findings.join(<span class="string">"; "</span>)
+<a href=#257 id=257 data-nosnippet>257</a>		))
+<a href=#258 id=258 data-nosnippet>258</a>	}
+<a href=#259 id=259 data-nosnippet>259</a>}
 </code></pre></div></section></main></body></html>

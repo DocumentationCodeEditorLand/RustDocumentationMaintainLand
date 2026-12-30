@@ -2,21 +2,22 @@
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! ## Contract
 <a href=#4 id=4 data-nosnippet>4</a>//!
-<a href=#5 id=5 data-nosnippet>5</a>//! - `Fn(&amp;Struct) -&gt; bool`: whether every Maintain boundary condition holds.
-<a href=#6 id=6 data-nosnippet>6</a>//!
-<a href=#7 id=7 data-nosnippet>7</a>//! ## Limits
-<a href=#8 id=8 data-nosnippet>8</a>//!
-<a href=#9 id=9 data-nosnippet>9</a>//! - Reads the report only; does not rescan.
-<a href=#10 id=10 data-nosnippet>10</a>
-<a href=#11 id=11 data-nosnippet>11</a></span><span class="kw">impl </span>Struct {
-<a href=#12 id=12 data-nosnippet>12</a>	<span class="doccomment">/// Whether every Maintain boundary condition holds.
-<a href=#13 id=13 data-nosnippet>13</a>	</span><span class="kw">pub fn </span>Passed(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool {
-<a href=#14 id=14 data-nosnippet>14</a>		<span class="self">self</span>.Forbidden_Refs.is_empty()
-<a href=#15 id=15 data-nosnippet>15</a>			&amp;&amp; <span class="self">self</span>.Research_Files.is_empty()
-<a href=#16 id=16 data-nosnippet>16</a>			&amp;&amp; <span class="self">self</span>.Forbidden_Deps.is_empty()
-<a href=#17 id=17 data-nosnippet>17</a>			&amp;&amp; <span class="self">self</span>.Facades.is_empty()
-<a href=#18 id=18 data-nosnippet>18</a>	}
-<a href=#19 id=19 data-nosnippet>19</a>}
-<a href=#20 id=20 data-nosnippet>20</a>
-<a href=#21 id=21 data-nosnippet>21</a><span class="kw">use </span><span class="kw">super</span>::Struct;
+<a href=#5 id=5 data-nosnippet>5</a>//! - `Fn(&amp;Struct) -&gt; bool`: whether every Maintain boundary condition holds (no
+<a href=#6 id=6 data-nosnippet>6</a>//!   forbidden references, files, dependencies or cross-plane facades).
+<a href=#7 id=7 data-nosnippet>7</a>//!
+<a href=#8 id=8 data-nosnippet>8</a>//! ## Limits
+<a href=#9 id=9 data-nosnippet>9</a>//!
+<a href=#10 id=10 data-nosnippet>10</a>//! - Reads the report only; does not rescan.
+<a href=#11 id=11 data-nosnippet>11</a>
+<a href=#12 id=12 data-nosnippet>12</a></span><span class="kw">impl </span>Struct {
+<a href=#13 id=13 data-nosnippet>13</a>	<span class="doccomment">/// Whether every Maintain boundary condition holds.
+<a href=#14 id=14 data-nosnippet>14</a>	</span><span class="kw">pub fn </span>Passed(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool {
+<a href=#15 id=15 data-nosnippet>15</a>		<span class="self">self</span>.Forbidden_Refs.is_empty()
+<a href=#16 id=16 data-nosnippet>16</a>			&amp;&amp; <span class="self">self</span>.Research_Files.is_empty()
+<a href=#17 id=17 data-nosnippet>17</a>			&amp;&amp; <span class="self">self</span>.Forbidden_Deps.is_empty()
+<a href=#18 id=18 data-nosnippet>18</a>			&amp;&amp; <span class="self">self</span>.Facades.is_empty()
+<a href=#19 id=19 data-nosnippet>19</a>	}
+<a href=#20 id=20 data-nosnippet>20</a>}
+<a href=#21 id=21 data-nosnippet>21</a>
+<a href=#22 id=22 data-nosnippet>22</a><span class="kw">use </span><span class="kw">super</span>::Struct;
 </code></pre></div></section></main></body></html>

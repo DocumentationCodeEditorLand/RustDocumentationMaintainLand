@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Argument_","Call_","Compare","Integer","Intrinsic_","Logic_","Method_"]};

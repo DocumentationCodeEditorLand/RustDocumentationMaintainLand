@@ -2,8 +2,8 @@
 <ul>
 <li>Declares the <code>Surface</code> categories <code>Checks</code> (the public effect-claims,
 track-model and services-parity checks), <code>Internal</code> (the restricted
-generated-source, gate-file, water, codegen, fixture and factory checks);
-each category router declares its children from <code>Surface/&lt;Child&gt;.rs</code>.</li>
+generated-source, gate-file, codegen, fixture and factory checks); each
+category router declares its children from <code>Surface/&lt;Child&gt;.rs</code>.</li>
 <li>Public re-export contract: <code>pub use Checks::*;</code> preserves every old path
 <code>Surface::&lt;Child&gt;</code>.</li>
 <li>Restricted re-export contract: <code>pub(in crate::Gate) use Internal::*;</code>

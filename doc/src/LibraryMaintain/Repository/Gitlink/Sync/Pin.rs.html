@@ -88,7 +88,7 @@
 <a href=#88 id=88 data-nosnippet>88</a>			<span class="prelude-val">Ok</span>(Found) =&gt; <span class="prelude-val">Ok</span>(Found),
 <a href=#89 id=89 data-nosnippet>89</a>
 <a href=#90 id=90 data-nosnippet>90</a>			<span class="prelude-val">Err</span>(Cause) <span class="kw">if </span>Cause.class() == git2::ErrorClass::Ssh =&gt; {
-<a href=#91 id=91 data-nosnippet>91</a>				<span class="kw">let </span>Done = <span class="kw">crate</span>::Runtime::Command::Run::Fn(
+<a href=#91 id=91 data-nosnippet>91</a>				<span class="kw">let </span>Done = ::Runtime::Command::Run::Fn(
 <a href=#92 id=92 data-nosnippet>92</a>					<span class="string">"git"</span>,
 <a href=#93 id=93 data-nosnippet>93</a>					<span class="kw-2">&amp;</span>[<span class="string">"ls-remote"</span>, URL],
 <a href=#94 id=94 data-nosnippet>94</a>					Handle.workdir().unwrap_or_else(|| Handle.path()),
@@ -327,7 +327,7 @@
 <a href=#327 id=327 data-nosnippet>327</a>		Word::Done,
 <a href=#328 id=328 data-nosnippet>328</a>		<span class="kw-2">&amp;</span>[
 <a href=#329 id=329 data-nosnippet>329</a>			<span class="kw-2">&amp;</span>Pinned.to_string(),
-<a href=#330 id=330 data-nosnippet>330</a>			<span class="kw">crate</span>::Runtime::Report::Phase::Fn(DryRun, <span class="string">"to pin"</span>, <span class="string">"pinned"</span>),
+<a href=#330 id=330 data-nosnippet>330</a>			::Runtime::Report::Phase::Fn(DryRun, <span class="string">"to pin"</span>, <span class="string">"pinned"</span>),
 <a href=#331 id=331 data-nosnippet>331</a>			<span class="kw-2">&amp;</span>Already.to_string(),
 <a href=#332 id=332 data-nosnippet>332</a>			<span class="string">"already"</span>,
 <a href=#333 id=333 data-nosnippet>333</a>			<span class="kw-2">&amp;</span>Unpushed.to_string(),
@@ -345,12 +345,8 @@
 <a href=#345 id=345 data-nosnippet>345</a><span class="kw">use </span>std::path::Path;
 <a href=#346 id=346 data-nosnippet>346</a>
 <a href=#347 id=347 data-nosnippet>347</a><span class="kw">use </span>Evidential::Record::Word::Enum::Enum <span class="kw">as </span>Word;
-<a href=#348 id=348 data-nosnippet>348</a>
-<a href=#349 id=349 data-nosnippet>349</a><span class="kw">use crate</span>::{
-<a href=#350 id=350 data-nosnippet>350</a>	Repository::Read::Walk::Depth,
-<a href=#351 id=351 data-nosnippet>351</a>	Runtime::{
-<a href=#352 id=352 data-nosnippet>352</a>		Error::{Enum, Result::Type},
-<a href=#353 id=353 data-nosnippet>353</a>		Report,
-<a href=#354 id=354 data-nosnippet>354</a>	},
-<a href=#355 id=355 data-nosnippet>355</a>};
+<a href=#348 id=348 data-nosnippet>348</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#349 id=349 data-nosnippet>349</a><span class="kw">use </span>::Runtime::Report;
+<a href=#350 id=350 data-nosnippet>350</a>
+<a href=#351 id=351 data-nosnippet>351</a><span class="kw">use </span><span class="kw">crate</span>::Repository::Read::Walk::Depth;
 </code></pre></div></section></main></body></html>

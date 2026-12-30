@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Gate::Derivation: gate rows for the shared derivation registry and its consumers"><title>LibraryMaintain::Gate::Derivation - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Derivation</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Derivation</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#gatederivation-gate-rows-for-the-shared-derivation-registry-and-its-consumers" title="Gate::Derivation: gate rows for the shared derivation registry and its consumers">Gate::Derivation: gate rows for the shared derivation registry and its consumers</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Gate</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">LibraryMaintain</a>::<wbr><a href="../index.html">Gate</a></div><h1>Module <span>Derivation</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/LibraryMaintain/Gate/Derivation.rs.html#1-367">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="gatederivation-gate-rows-for-the-shared-derivation-registry-and-its-consumers"><a class="doc-anchor" href="#gatederivation-gate-rows-for-the-shared-derivation-registry-and-its-consumers">§</a>Gate::Derivation: gate rows for the shared derivation registry and its consumers</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Gate::Derivation: gate rows for the shared derivation registry and its consumers"><title>LibraryMaintain::Gate::Derivation - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Derivation</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Derivation</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#gatederivation-gate-rows-for-the-shared-derivation-registry-and-its-consumers" title="Gate::Derivation: gate rows for the shared derivation registry and its consumers">Gate::Derivation: gate rows for the shared derivation registry and its consumers</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Gate</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">LibraryMaintain</a>::<wbr><a href="../index.html">Gate</a></div><h1>Module <span>Derivation</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/LibraryMaintain/Gate/Derivation.rs.html#1-276">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="gatederivation-gate-rows-for-the-shared-derivation-registry-and-its-consumers"><a class="doc-anchor" href="#gatederivation-gate-rows-for-the-shared-derivation-registry-and-its-consumers">§</a>Gate::Derivation: gate rows for the shared derivation registry and its consumers</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
 <ul>
 <li><code>Fn() -&gt; Vec&lt;Outcome::Struct&gt;</code>: runs every <code>Registry::Derivation_Gates()</code>
 row in registry order and returns one named outcome per check. Rows that
@@ -6,24 +6,10 @@ declare <code>Needs_Root</code> resolve the Land root once through
 <code>Runtime::Root::Fn::Fn</code>; a root failure pushes <code>DerivationRoot</code> and stops.
 The registry rows are:
 <ul>
-<li><code>DerivationCatalogCheck</code>: <code>Derivation::Catalog::Validate()</code> — registry
-structural and cross-table checks (domain ids/versions, ledger columns,
-policies vs outputs, codegen verb links/order, gate resolution, behavior
-domain id/version agreement).</li>
-<li><code>DerivationLedgerCheck</code>: <code>Derivation::Catalog::Ledger_Findings(Root)</code> —
-every published <code>DerivedGenerationRegistry</code> row equals the typed
-<code>Registry</code> tables, no row is missing, duplicated or unexpected, and
-every non-row section matches.</li>
 <li><code>FeatureMatrixCheck</code>: <code>FeatureMatrix::Derive::Fn</code> succeeds and every
 structural invariant holds (<code>Matrix::Ok</code>).</li>
 <li><code>FeatureCoreCheck</code>: <code>FeatureCore::Validate::Check</code> reports no non-Ok
 invariant.</li>
-<li><code>KnowledgeDCEGate</code>: <code>KnowledgeDCE::Run::Fn</code> with <code>Write:false</code> reports
-<code>Ok</code>, every structural invariant holds and <code>KnowledgeDCE::Check::Fn</code>
-confirms the committed Plan/Certificate/State/RouteDispatch texts are
-fresh.</li>
-<li><code>ServiceGraphGate</code>: <code>ServiceGraph::Validate::Fn</code> reports no <code>error</code>
-finding.</li>
 <li><code>ConformanceGate</code>: the recorded Reactor conformance rows and their
 checked-in canonical certificate match a fresh derivation.</li>
 <li><code>FeatureConformanceGate</code>: <code>FeatureConformance::Gate::Check</code> derives the
@@ -40,11 +26,32 @@ reports no <code>Problems</code> row.</li>
 <li><code>BuildIntegralityCheck</code>: <code>Build::Driver::Integrality::Fn</code> proves the
 normal build graph reaches every registered producer, domain, gate and
 validator.</li>
+<li><code>OwnershipMapCheck</code>: <code>Ownership::Check::Fn</code> — every generated artifact
+has an owner/producer and declared consumers, no internal JSON remains,
+and generated Rust/TS tables, manifests, bundles, packages, databases
+and shared cache outputs stay within relative size ratchets or explicit
+allowances (missing baseline, unexplained regression or invalid/expired
+allowance fails).</li>
+<li><code>BuildOrderCheck</code>: <code>Build::Order::Fn</code> — producer/stage dependencies are
+acyclic and no new unowned generated input remains.</li>
+<li><code>WorkspaceTopologyCheck</code>: <code>WorkspaceTopology::Check::Fn</code> — package
+exports/dependencies, tsconfig paths, source aliases, Cargo
+members/workspace dependencies and ownership inputs match the topology
+projection.</li>
 <li><code>ValidationHarnessCheck</code>: the whole <code>Validate::Registry::All</code> registry
 runs through <code>Validate::Run_Gated</code> with default options and fails only
 on <code>Error</code> rows.</li>
+<li><code>PerformanceBudgetCheck</code>: <code>Performance::Gate::Check</code> validates the
+portable relative benchmark catalog and fails only on meaningful
+regressions recorded under <code>Target/performance</code>.</li>
 </ul>
 </li>
+<li><code>Derivation::Catalog::Validate()</code> and
+<code>Derivation::Catalog::Ledger_Findings(Root)</code> are owned by the
+<code>derivations</code> validator (the single catalog/ledger/certificate/matrix
+owner), which <code>ValidationHarnessCheck</code> runs; <code>ServiceGraph::Validate::Fn</code>
+is owned by the <code>service-graph</code> validator and <code>KnowledgeDCEServicesCheck</code>,
+so no derivation gate repeats them.</li>
 <li><code>MUST</code> return one named outcome per registry row and never stop at the
 first failure (mechanism: every row is pushed before <code>Fn</code> returns).</li>
 <li><code>MUST NOT</code> write: every row is a read-only derivation or validation run.</li>

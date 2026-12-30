@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Derive","Gate","Model","Policy","Render"]};
+window.SIDEBAR_ITEMS = {"mod":["Derive","Gate","Model","Policy","Render","Rows"]};

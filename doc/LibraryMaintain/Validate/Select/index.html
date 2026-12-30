@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validate::Select: deterministic change-impact verification selection"><title>LibraryMaintain::Validate::Select - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Select</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Select</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#validateselect-deterministic-change-impact-verification-selection" title="Validate::Select: deterministic change-impact verification selection">Validate::Select: deterministic change-impact verification selection</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Validate</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">LibraryMaintain</a>::<wbr><a href="../index.html">Validate</a></div><h1>Module <span>Select</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/LibraryMaintain/Validate/Select.rs.html#1-2082">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="validateselect-deterministic-change-impact-verification-selection"><a class="doc-anchor" href="#validateselect-deterministic-change-impact-verification-selection">§</a>Validate::Select: deterministic change-impact verification selection</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Request</code>: the selection inputs: <code>Changed</code> (git working-tree changes
+across the Land root and every nested submodule), <code>Affected</code> (explicit
+Land-root-relative paths), <code>Owners</code> (<code>Registry::Owners</code> names) and
+<code>Generators</code> (<code>Registry::Generators</code>, <code>Registry::Derivations</code> or
+<code>Registry::Other_Artifacts</code> ids).</li>
+<li><code>Build(Root, Request) -&gt; Result&lt;Plan, String&gt;</code>: maps every changed file
+through the existing owners only:
+<ul>
+<li><code>VerificationMatrix::Registry::Rows()</code>: row <code>Source</code> (including the
+module directory of a <code>*.rs</code> source), unit/vitest anchors, evidence
+paths and embedded scenario definitions select the row’s structural
+gates, unit/vitest tests, packaged probes and negative controls;</li>
+<li><code>Registry::Generators()</code>, <code>Registry::Derivations()</code> and
+<code>Registry::Other_Artifacts()</code>: generator/ledger <code>Source</code>, <code>Inputs</code>
+(paths, directories and globs) and <code>Outputs</code> select the row, its <code>Gate</code>
+and the ledger consumers of its outputs;</li>
+<li><code>Test::Scenario::Builtin</code>: definition files map to scenario ids and
+<code>Builtin.rs</code> owns every embedded definition.</li>
+</ul>
+</li>
+<li>A selected validator expands to every matrix row that declares it; a
+selected gate expands to every matrix row that declares it; a ledger
+<code>Gate</code> that names a registered validator selects that validator and a
+named gate selects the gate.</li>
+<li>Explicit validator/gate input declarations (<code>Registry::Validators</code>,
+<code>Registry::Derivation_Gates</code>, <code>VerificationMatrix::Registry::Gate_Inputs</code>)
+are <code>File</code> (path/directory/glob), <code>Owner</code> (<code>Registry::Owners</code> name) and
+<code>Digest</code> (ledger input/output selector) declarations. A changed file or
+explicit <code>--Owner</code> that matches a declared input selects that validator or
+gate directly; a selected generator/ledger entry matches declarations by
+its <code>Source</code>, <code>Inputs</code>, <code>Outputs</code>, owner and selectors. Broad generator
+changes therefore narrow to the validators and gates that declare their
+inputs instead of falling back to the full matrix.</li>
+<li><code>Full_Fallback</code>: any changed file with no matrix row, generator, ledger or
+scenario mapping selects the complete matrix (every validator, gate,
+unit/vitest anchor, scenario and packaged probe) and lists the file in
+<code>Unmapped</code>; coverage is never narrowed on unknown impact.</li>
+<li><code>Plan::To_JSON</code> and <code>Plan::Print</code>: every selected check carries its
+reasons; lists are emitted in registry/matrix/builtin order, independent
+of input order, so the plan is deterministic.</li>
+<li><code>MUST NOT</code> execute a validator, gate, test, scenario or build; the
+selector is metadata reading plus read-only <code>git status</code> for <code>--Changed</code>.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Impact is declared by the existing metadata and the explicit
+validator/gate input declarations. A file that no matrix row, generator
+row, ledger row, scenario definition or declared input names is reported
+as unmapped and falls back to the full matrix; the selector does not guess
+by scanning validator source text.</li>
+<li><code>--Changed</code> reads <code>git status --porcelain --untracked-files=all</code> in the
+root repository and every nested <code>.gitmodules</code> path; a missing git or a
+failing status is an error, not an empty selection.</li>
+<li>A generator/ledger <code>Gate</code> that is a named gate (not a validator) is
+reported in <code>Gates</code>; the selector does not pretend that an unrelated
+validator covers it.</li>
+</ul>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Owner_Hit.html" title="struct LibraryMaintain::Validate::Select::Owner_Hit">Owner_<wbr>Hit</a></dt><dd>One owner that contains a changed file.</dd><dt><a class="struct" href="struct.Plan.html" title="struct LibraryMaintain::Validate::Select::Plan">Plan</a></dt><dd>One deterministic change-impact verification plan.</dd><dt><a class="struct" href="struct.Request.html" title="struct LibraryMaintain::Validate::Select::Request">Request</a></dt><dd>The selection inputs of one plan.</dd><dt><a class="struct" href="struct.Selected.html" title="struct LibraryMaintain::Validate::Select::Selected">Selected</a></dt><dd>One selected check with the reasons it is included.</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.Mode.html" title="enum LibraryMaintain::Validate::Select::Mode">Mode</a></dt><dd>How the plan was produced.</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt><a class="constant" href="constant.Builtin_Source.html" title="constant LibraryMaintain::Validate::Select::Builtin_Source">Builtin_<wbr>Source</a></dt><dd>Land-root-relative source of the embedded scenario definitions.</dd><dt><a class="constant" href="constant.Definition_Prefix.html" title="constant LibraryMaintain::Validate::Select::Definition_Prefix">Definition_<wbr>Prefix</a></dt><dd>Directory of the embedded scenario TOML definitions.</dd><dt><a class="constant" href="constant.Schema.html" title="constant LibraryMaintain::Validate::Select::Schema">Schema</a></dt><dd>Schema tag of the serialized impact plan.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Build.html" title="fn LibraryMaintain::Validate::Select::Build">Build</a></dt><dd>Build the deterministic impact plan for <code>Request</code> against <code>Root</code>.</dd><dt><a class="fn" href="fn.Changed_Files.html" title="fn LibraryMaintain::Validate::Select::Changed_Files">Changed_<wbr>Files</a></dt><dd>Uncommitted working-tree changes in the Land root and every nested
+submodule, Land-root-relative and sorted.</dd><dt><a class="fn" href="fn.Normalize.html" title="fn LibraryMaintain::Validate::Select::Normalize">Normalize</a></dt><dd>Normalize a path to forward slashes without a leading <code>./</code> or trailing <code>/</code>.</dd><dt><a class="fn" href="fn.Parse_Porcelain.html" title="fn LibraryMaintain::Validate::Select::Parse_Porcelain">Parse_<wbr>Porcelain</a></dt><dd>Parse one <code>git status --porcelain</code> line into changed paths (both sides of a
+rename or copy).</dd><dt><a class="fn" href="fn.Relative_Input.html" title="fn LibraryMaintain::Validate::Select::Relative_Input">Relative_<wbr>Input</a></dt><dd>Resolve one <code>--Affected</code> path to a Land-root-relative normalized path.</dd></dl></section></div></main></body></html>

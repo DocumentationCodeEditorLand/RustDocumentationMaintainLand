@@ -1123,185 +1123,250 @@
 <a href=#1123 id=1123 data-nosnippet>1123</a>		</span>Check:bool,
 <a href=#1124 id=1124 data-nosnippet>1124</a>	},
 <a href=#1125 id=1125 data-nosnippet>1125</a>
-<a href=#1126 id=1126 data-nosnippet>1126</a>	<span class="doccomment">/// Derive or check the generated artifact ownership map.
+<a href=#1126 id=1126 data-nosnippet>1126</a>	<span class="doccomment">/// Derive or check the generated artifact ownership map and size budgets.
 <a href=#1127 id=1127 data-nosnippet>1127</a>	</span><span class="attr">#[command(name = <span class="string">"Ownership"</span>)]
 <a href=#1128 id=1128 data-nosnippet>1128</a>	</span>Ownership {
-<a href=#1129 id=1129 data-nosnippet>1129</a>		<span class="doccomment">/// Fail when the committed ownership map or its projections differ;
-<a href=#1130 id=1130 data-nosnippet>1130</a>		/// write nothing.
+<a href=#1129 id=1129 data-nosnippet>1129</a>		<span class="doccomment">/// Fail when the committed ownership map or its projections differ or
+<a href=#1130 id=1130 data-nosnippet>1130</a>		/// when the size budget gate fails; write nothing.
 <a href=#1131 id=1131 data-nosnippet>1131</a>		</span><span class="attr">#[arg(long = <span class="string">"Check"</span>, alias = <span class="string">"check"</span>)]
 <a href=#1132 id=1132 data-nosnippet>1132</a>		</span>Check:bool,
-<a href=#1133 id=1133 data-nosnippet>1133</a>	},
-<a href=#1134 id=1134 data-nosnippet>1134</a>
-<a href=#1135 id=1135 data-nosnippet>1135</a>	<span class="doccomment">/// Derive or check the typed workspace topology projections and owned
-<a href=#1136 id=1136 data-nosnippet>1136</a>	/// manifest sections.
-<a href=#1137 id=1137 data-nosnippet>1137</a>	</span><span class="attr">#[command(name = <span class="string">"WorkspaceTopology"</span>)]
-<a href=#1138 id=1138 data-nosnippet>1138</a>	</span>WorkspaceTopology {
-<a href=#1139 id=1139 data-nosnippet>1139</a>		<span class="doccomment">/// Fail when the committed workspace topology projections or owned
-<a href=#1140 id=1140 data-nosnippet>1140</a>		/// manifest sections differ; write nothing.
-<a href=#1141 id=1141 data-nosnippet>1141</a>		</span><span class="attr">#[arg(long = <span class="string">"Check"</span>, alias = <span class="string">"check"</span>)]
-<a href=#1142 id=1142 data-nosnippet>1142</a>		</span>Check:bool,
-<a href=#1143 id=1143 data-nosnippet>1143</a>	},
-<a href=#1144 id=1144 data-nosnippet>1144</a>
-<a href=#1145 id=1145 data-nosnippet>1145</a>	<span class="doccomment">/// Derive or check the generated decision policy (features, capabilities,
-<a href=#1146 id=1146 data-nosnippet>1146</a>	/// profile capabilities and operation classes).
-<a href=#1147 id=1147 data-nosnippet>1147</a>	</span><span class="attr">#[command(name = <span class="string">"DecisionPolicy"</span>)]
-<a href=#1148 id=1148 data-nosnippet>1148</a>	</span>DecisionPolicy {
-<a href=#1149 id=1149 data-nosnippet>1149</a>		<span class="doccomment">/// Fail when the committed decision-policy artifacts differ or a
-<a href=#1150 id=1150 data-nosnippet>1150</a>		/// decision is unclassified; write nothing.
-<a href=#1151 id=1151 data-nosnippet>1151</a>		</span><span class="attr">#[arg(long = <span class="string">"Check"</span>, alias = <span class="string">"check"</span>)]
-<a href=#1152 id=1152 data-nosnippet>1152</a>		</span>Check:bool,
-<a href=#1153 id=1153 data-nosnippet>1153</a>	},
-<a href=#1154 id=1154 data-nosnippet>1154</a>
-<a href=#1155 id=1155 data-nosnippet>1155</a>	<span class="doccomment">/// Derive or check the generated single-authority state matrix.
-<a href=#1156 id=1156 data-nosnippet>1156</a>	</span><span class="attr">#[command(name = <span class="string">"StateAuthority"</span>)]
-<a href=#1157 id=1157 data-nosnippet>1157</a>	</span>StateAuthority {
-<a href=#1158 id=1158 data-nosnippet>1158</a>		<span class="doccomment">/// Fail when the committed state-authority projection differs; write
-<a href=#1159 id=1159 data-nosnippet>1159</a>		/// nothing.
-<a href=#1160 id=1160 data-nosnippet>1160</a>		</span><span class="attr">#[arg(long = <span class="string">"Check"</span>, alias = <span class="string">"check"</span>)]
-<a href=#1161 id=1161 data-nosnippet>1161</a>		</span>Check:bool,
-<a href=#1162 id=1162 data-nosnippet>1162</a>	},
-<a href=#1163 id=1163 data-nosnippet>1163</a>
-<a href=#1164 id=1164 data-nosnippet>1164</a>	<span class="doccomment">/// Regenerate or check the generated Rest fact tables before derivations.
-<a href=#1165 id=1165 data-nosnippet>1165</a>	</span><span class="attr">#[command(name = <span class="string">"Facts"</span>)]
-<a href=#1166 id=1166 data-nosnippet>1166</a>	</span>Facts {
-<a href=#1167 id=1167 data-nosnippet>1167</a>		<span class="doccomment">/// Fail when the committed fact tree is stale; write nothing.
-<a href=#1168 id=1168 data-nosnippet>1168</a>		</span><span class="attr">#[arg(long = <span class="string">"Check"</span>, alias = <span class="string">"check"</span>)]
-<a href=#1169 id=1169 data-nosnippet>1169</a>		</span>Check:bool,
-<a href=#1170 id=1170 data-nosnippet>1170</a>	},
-<a href=#1171 id=1171 data-nosnippet>1171</a>
-<a href=#1172 id=1172 data-nosnippet>1172</a>	<span class="doccomment">/// Print the static service graph, or validate it.
-<a href=#1173 id=1173 data-nosnippet>1173</a>	</span><span class="attr">#[command(name = <span class="string">"ServiceGraph"</span>)]
-<a href=#1174 id=1174 data-nosnippet>1174</a>	</span>ServiceGraph {
-<a href=#1175 id=1175 data-nosnippet>1175</a>		<span class="doccomment">/// Print the machine-readable report instead of text.
-<a href=#1176 id=1176 data-nosnippet>1176</a>		</span><span class="attr">#[arg(long = <span class="string">"JSON"</span>, alias = <span class="string">"json"</span>)]
-<a href=#1177 id=1177 data-nosnippet>1177</a>		</span>JSON:bool,
-<a href=#1178 id=1178 data-nosnippet>1178</a>
-<a href=#1179 id=1179 data-nosnippet>1179</a>		<span class="doccomment">/// Also write the JSON report to this file.
-<a href=#1180 id=1180 data-nosnippet>1180</a>		</span><span class="attr">#[arg(long = <span class="string">"Out"</span>, alias = <span class="string">"out"</span>)]
-<a href=#1181 id=1181 data-nosnippet>1181</a>		</span>Out:<span class="prelude-ty">Option</span>&lt;std::path::PathBuf&gt;,
-<a href=#1182 id=1182 data-nosnippet>1182</a>
-<a href=#1183 id=1183 data-nosnippet>1183</a>		<span class="doccomment">/// Comma-separated disabled modules; print the impact of disabling
-<a href=#1184 id=1184 data-nosnippet>1184</a>		/// them.
-<a href=#1185 id=1185 data-nosnippet>1185</a>		</span><span class="attr">#[arg(long = <span class="string">"Disabled"</span>, alias = <span class="string">"disabled"</span>, value_delimiter = <span class="string">','</span>)]
-<a href=#1186 id=1186 data-nosnippet>1186</a>		</span>Disabled:Vec&lt;String&gt;,
+<a href=#1133 id=1133 data-nosnippet>1133</a>
+<a href=#1134 id=1134 data-nosnippet>1134</a>		<span class="doccomment">/// Accept the current measured artifact/bundle/package/database/cache
+<a href=#1135 id=1135 data-nosnippet>1135</a>		/// sizes as the new relative size-budget baseline.
+<a href=#1136 id=1136 data-nosnippet>1136</a>		</span><span class="attr">#[arg(long = <span class="string">"AcceptSizeBaseline"</span>, alias = <span class="string">"accept-size-baseline"</span>)]
+<a href=#1137 id=1137 data-nosnippet>1137</a>		</span>AcceptSizeBaseline:bool,
+<a href=#1138 id=1138 data-nosnippet>1138</a>	},
+<a href=#1139 id=1139 data-nosnippet>1139</a>
+<a href=#1140 id=1140 data-nosnippet>1140</a>	<span class="doccomment">/// Derive or check the typed workspace topology projections and owned
+<a href=#1141 id=1141 data-nosnippet>1141</a>	/// manifest sections.
+<a href=#1142 id=1142 data-nosnippet>1142</a>	</span><span class="attr">#[command(name = <span class="string">"WorkspaceTopology"</span>)]
+<a href=#1143 id=1143 data-nosnippet>1143</a>	</span>WorkspaceTopology {
+<a href=#1144 id=1144 data-nosnippet>1144</a>		<span class="doccomment">/// Fail when the committed workspace topology projections or owned
+<a href=#1145 id=1145 data-nosnippet>1145</a>		/// manifest sections differ; write nothing.
+<a href=#1146 id=1146 data-nosnippet>1146</a>		</span><span class="attr">#[arg(long = <span class="string">"Check"</span>, alias = <span class="string">"check"</span>)]
+<a href=#1147 id=1147 data-nosnippet>1147</a>		</span>Check:bool,
+<a href=#1148 id=1148 data-nosnippet>1148</a>	},
+<a href=#1149 id=1149 data-nosnippet>1149</a>
+<a href=#1150 id=1150 data-nosnippet>1150</a>	<span class="doccomment">/// Derive or check the generated decision policy (features, capabilities,
+<a href=#1151 id=1151 data-nosnippet>1151</a>	/// profile capabilities and operation classes).
+<a href=#1152 id=1152 data-nosnippet>1152</a>	</span><span class="attr">#[command(name = <span class="string">"DecisionPolicy"</span>)]
+<a href=#1153 id=1153 data-nosnippet>1153</a>	</span>DecisionPolicy {
+<a href=#1154 id=1154 data-nosnippet>1154</a>		<span class="doccomment">/// Fail when the committed decision-policy artifacts differ or a
+<a href=#1155 id=1155 data-nosnippet>1155</a>		/// decision is unclassified; write nothing.
+<a href=#1156 id=1156 data-nosnippet>1156</a>		</span><span class="attr">#[arg(long = <span class="string">"Check"</span>, alias = <span class="string">"check"</span>)]
+<a href=#1157 id=1157 data-nosnippet>1157</a>		</span>Check:bool,
+<a href=#1158 id=1158 data-nosnippet>1158</a>	},
+<a href=#1159 id=1159 data-nosnippet>1159</a>
+<a href=#1160 id=1160 data-nosnippet>1160</a>	<span class="doccomment">/// Derive or check the generated single-authority state matrix.
+<a href=#1161 id=1161 data-nosnippet>1161</a>	</span><span class="attr">#[command(name = <span class="string">"StateAuthority"</span>)]
+<a href=#1162 id=1162 data-nosnippet>1162</a>	</span>StateAuthority {
+<a href=#1163 id=1163 data-nosnippet>1163</a>		<span class="doccomment">/// Fail when the committed state-authority projection differs; write
+<a href=#1164 id=1164 data-nosnippet>1164</a>		/// nothing.
+<a href=#1165 id=1165 data-nosnippet>1165</a>		</span><span class="attr">#[arg(long = <span class="string">"Check"</span>, alias = <span class="string">"check"</span>)]
+<a href=#1166 id=1166 data-nosnippet>1166</a>		</span>Check:bool,
+<a href=#1167 id=1167 data-nosnippet>1167</a>	},
+<a href=#1168 id=1168 data-nosnippet>1168</a>
+<a href=#1169 id=1169 data-nosnippet>1169</a>	<span class="doccomment">/// Regenerate or check the generated Rest fact tables before derivations.
+<a href=#1170 id=1170 data-nosnippet>1170</a>	</span><span class="attr">#[command(name = <span class="string">"Facts"</span>)]
+<a href=#1171 id=1171 data-nosnippet>1171</a>	</span>Facts {
+<a href=#1172 id=1172 data-nosnippet>1172</a>		<span class="doccomment">/// Fail when the committed fact tree is stale; write nothing.
+<a href=#1173 id=1173 data-nosnippet>1173</a>		</span><span class="attr">#[arg(long = <span class="string">"Check"</span>, alias = <span class="string">"check"</span>)]
+<a href=#1174 id=1174 data-nosnippet>1174</a>		</span>Check:bool,
+<a href=#1175 id=1175 data-nosnippet>1175</a>	},
+<a href=#1176 id=1176 data-nosnippet>1176</a>
+<a href=#1177 id=1177 data-nosnippet>1177</a>	<span class="doccomment">/// Print the static service graph, or validate it.
+<a href=#1178 id=1178 data-nosnippet>1178</a>	</span><span class="attr">#[command(name = <span class="string">"ServiceGraph"</span>)]
+<a href=#1179 id=1179 data-nosnippet>1179</a>	</span>ServiceGraph {
+<a href=#1180 id=1180 data-nosnippet>1180</a>		<span class="doccomment">/// Print the machine-readable report instead of text.
+<a href=#1181 id=1181 data-nosnippet>1181</a>		</span><span class="attr">#[arg(long = <span class="string">"JSON"</span>, alias = <span class="string">"json"</span>)]
+<a href=#1182 id=1182 data-nosnippet>1182</a>		</span>JSON:bool,
+<a href=#1183 id=1183 data-nosnippet>1183</a>
+<a href=#1184 id=1184 data-nosnippet>1184</a>		<span class="doccomment">/// Also write the JSON report to this file.
+<a href=#1185 id=1185 data-nosnippet>1185</a>		</span><span class="attr">#[arg(long = <span class="string">"Out"</span>, alias = <span class="string">"out"</span>)]
+<a href=#1186 id=1186 data-nosnippet>1186</a>		</span>Out:<span class="prelude-ty">Option</span>&lt;std::path::PathBuf&gt;,
 <a href=#1187 id=1187 data-nosnippet>1187</a>
-<a href=#1188 id=1188 data-nosnippet>1188</a>		<span class="doccomment">/// Comma-separated reachable sides (browser, node, both); include the
-<a href=#1189 id=1189 data-nosnippet>1189</a>		/// per-profile prune candidates view.
-<a href=#1190 id=1190 data-nosnippet>1190</a>		</span><span class="attr">#[arg(long = <span class="string">"Sides"</span>, alias = <span class="string">"sides"</span>, value_delimiter = <span class="string">','</span>)]
-<a href=#1191 id=1191 data-nosnippet>1191</a>		</span>Sides:Vec&lt;String&gt;,
+<a href=#1188 id=1188 data-nosnippet>1188</a>		<span class="doccomment">/// Comma-separated disabled modules; print the impact of disabling
+<a href=#1189 id=1189 data-nosnippet>1189</a>		/// them.
+<a href=#1190 id=1190 data-nosnippet>1190</a>		</span><span class="attr">#[arg(long = <span class="string">"Disabled"</span>, alias = <span class="string">"disabled"</span>, value_delimiter = <span class="string">','</span>)]
+<a href=#1191 id=1191 data-nosnippet>1191</a>		</span>Disabled:Vec&lt;String&gt;,
 <a href=#1192 id=1192 data-nosnippet>1192</a>
-<a href=#1193 id=1193 data-nosnippet>1193</a>		<span class="doccomment">/// Skip the `Disable::Witness` impact warnings.
-<a href=#1194 id=1194 data-nosnippet>1194</a>		</span><span class="attr">#[arg(long = <span class="string">"NoWitness"</span>, aliases = [<span class="string">"nowitness"</span>, <span class="string">"no-witness"</span>]</span>)]
-<a href=#1195 id=1195 data-nosnippet>1195</a>		NoWitness:bool,
-<a href=#1196 id=1196 data-nosnippet>1196</a>
-<a href=#1197 id=1197 data-nosnippet>1197</a>		<span class="doccomment">/// The Land root to inspect; defaults to the repository root.
-<a href=#1198 id=1198 data-nosnippet>1198</a>		</span><span class="attr">#[arg(long = <span class="string">"Root"</span>, alias = <span class="string">"root"</span>)]
-<a href=#1199 id=1199 data-nosnippet>1199</a>		</span>Root:<span class="prelude-ty">Option</span>&lt;std::path::PathBuf&gt;,
-<a href=#1200 id=1200 data-nosnippet>1200</a>	},
+<a href=#1193 id=1193 data-nosnippet>1193</a>		<span class="doccomment">/// Comma-separated reachable sides (browser, node, both); include the
+<a href=#1194 id=1194 data-nosnippet>1194</a>		/// per-profile prune candidates view.
+<a href=#1195 id=1195 data-nosnippet>1195</a>		</span><span class="attr">#[arg(long = <span class="string">"Sides"</span>, alias = <span class="string">"sides"</span>, value_delimiter = <span class="string">','</span>)]
+<a href=#1196 id=1196 data-nosnippet>1196</a>		</span>Sides:Vec&lt;String&gt;,
+<a href=#1197 id=1197 data-nosnippet>1197</a>
+<a href=#1198 id=1198 data-nosnippet>1198</a>		<span class="doccomment">/// Skip the `Disable::Witness` impact warnings.
+<a href=#1199 id=1199 data-nosnippet>1199</a>		</span><span class="attr">#[arg(long = <span class="string">"NoWitness"</span>, aliases = [<span class="string">"nowitness"</span>, <span class="string">"no-witness"</span>]</span>)]
+<a href=#1200 id=1200 data-nosnippet>1200</a>		NoWitness:bool,
 <a href=#1201 id=1201 data-nosnippet>1201</a>
-<a href=#1202 id=1202 data-nosnippet>1202</a>	<span class="doccomment">/// Run the migrated Tauri/build/NLS tooling utilities.
-<a href=#1203 id=1203 data-nosnippet>1203</a>	</span><span class="attr">#[command(name = <span class="string">"Tools"</span>)]
-<a href=#1204 id=1204 data-nosnippet>1204</a>	</span>Tools {
-<a href=#1205 id=1205 data-nosnippet>1205</a>		<span class="doccomment">/// The tool operation to run.
-<a href=#1206 id=1206 data-nosnippet>1206</a>		</span><span class="attr">#[command(subcommand)]
-<a href=#1207 id=1207 data-nosnippet>1207</a>		</span>Operation:<span class="kw">crate</span>::Tools::Verb,
-<a href=#1208 id=1208 data-nosnippet>1208</a>	},
-<a href=#1209 id=1209 data-nosnippet>1209</a>
-<a href=#1210 id=1210 data-nosnippet>1210</a>	<span class="doccomment">/// Reclaim stale Cargo incremental sessions, target temp entries or
-<a href=#1211 id=1211 data-nosnippet>1211</a>	/// rebuildable caches (dry run by default).
-<a href=#1212 id=1212 data-nosnippet>1212</a>	</span><span class="attr">#[command(name = <span class="string">"Clean"</span>)]
-<a href=#1213 id=1213 data-nosnippet>1213</a>	</span>Clean {
-<a href=#1214 id=1214 data-nosnippet>1214</a>		<span class="doccomment">/// The cleanup scope to run; defaults to `Incremental`.
-<a href=#1215 id=1215 data-nosnippet>1215</a>		</span><span class="attr">#[arg(value_enum, default_value = <span class="string">"Incremental"</span>)]
-<a href=#1216 id=1216 data-nosnippet>1216</a>		</span>Operation:<span class="kw">crate</span>::Tools::PruneIncremental::Scope,
-<a href=#1217 id=1217 data-nosnippet>1217</a>
-<a href=#1218 id=1218 data-nosnippet>1218</a>		<span class="doccomment">/// Delete the selected entries instead of only reporting them.
-<a href=#1219 id=1219 data-nosnippet>1219</a>		</span><span class="attr">#[arg(long = <span class="string">"Apply"</span>, alias = <span class="string">"apply"</span>)]
-<a href=#1220 id=1220 data-nosnippet>1220</a>		</span>Apply:bool,
-<a href=#1221 id=1221 data-nosnippet>1221</a>
-<a href=#1222 id=1222 data-nosnippet>1222</a>		<span class="doccomment">/// Clean even while cargo/rustc/Maintain/Rest processes are running.
-<a href=#1223 id=1223 data-nosnippet>1223</a>		</span><span class="attr">#[arg(long = <span class="string">"Force"</span>, alias = <span class="string">"force"</span>)]
-<a href=#1224 id=1224 data-nosnippet>1224</a>		</span>Force:bool,
-<a href=#1225 id=1225 data-nosnippet>1225</a>
-<a href=#1226 id=1226 data-nosnippet>1226</a>		<span class="doccomment">/// Newest incremental sessions to keep per crate (at least 1).
-<a href=#1227 id=1227 data-nosnippet>1227</a>		</span><span class="attr">#[arg(long = <span class="string">"Keep"</span>, alias = <span class="string">"keep"</span>, default_value_t = <span class="number">1</span>)]
-<a href=#1228 id=1228 data-nosnippet>1228</a>		</span>Keep:usize,
-<a href=#1229 id=1229 data-nosnippet>1229</a>
-<a href=#1230 id=1230 data-nosnippet>1230</a>		<span class="doccomment">/// The target directory; defaults to `Target` under the Land root.
-<a href=#1231 id=1231 data-nosnippet>1231</a>		</span><span class="attr">#[arg(long = <span class="string">"TargetDir"</span>, alias = <span class="string">"target-dir"</span>)]
-<a href=#1232 id=1232 data-nosnippet>1232</a>		</span>TargetDir:<span class="prelude-ty">Option</span>&lt;std::path::PathBuf&gt;,
-<a href=#1233 id=1233 data-nosnippet>1233</a>
-<a href=#1234 id=1234 data-nosnippet>1234</a>		<span class="doccomment">/// Restrict incremental cleanup to one target profile (for example
-<a href=#1235 id=1235 data-nosnippet>1235</a>		/// `debug`); refused for Temp, Cache and All.
-<a href=#1236 id=1236 data-nosnippet>1236</a>		</span><span class="attr">#[arg(long = <span class="string">"Profile"</span>, alias = <span class="string">"profile"</span>)]
-<a href=#1237 id=1237 data-nosnippet>1237</a>		</span>Profile:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#1202 id=1202 data-nosnippet>1202</a>		<span class="doccomment">/// The Land root to inspect; defaults to the repository root.
+<a href=#1203 id=1203 data-nosnippet>1203</a>		</span><span class="attr">#[arg(long = <span class="string">"Root"</span>, alias = <span class="string">"root"</span>)]
+<a href=#1204 id=1204 data-nosnippet>1204</a>		</span>Root:<span class="prelude-ty">Option</span>&lt;std::path::PathBuf&gt;,
+<a href=#1205 id=1205 data-nosnippet>1205</a>	},
+<a href=#1206 id=1206 data-nosnippet>1206</a>
+<a href=#1207 id=1207 data-nosnippet>1207</a>	<span class="doccomment">/// Run the migrated Tauri/build/NLS tooling utilities.
+<a href=#1208 id=1208 data-nosnippet>1208</a>	</span><span class="attr">#[command(name = <span class="string">"Tools"</span>)]
+<a href=#1209 id=1209 data-nosnippet>1209</a>	</span>Tools {
+<a href=#1210 id=1210 data-nosnippet>1210</a>		<span class="doccomment">/// The tool operation to run.
+<a href=#1211 id=1211 data-nosnippet>1211</a>		</span><span class="attr">#[command(subcommand)]
+<a href=#1212 id=1212 data-nosnippet>1212</a>		</span>Operation:<span class="kw">crate</span>::Tools::Verb,
+<a href=#1213 id=1213 data-nosnippet>1213</a>	},
+<a href=#1214 id=1214 data-nosnippet>1214</a>
+<a href=#1215 id=1215 data-nosnippet>1215</a>	<span class="doccomment">/// Reclaim stale Cargo incremental sessions, target temp entries or
+<a href=#1216 id=1216 data-nosnippet>1216</a>	/// rebuildable caches (dry run by default).
+<a href=#1217 id=1217 data-nosnippet>1217</a>	</span><span class="attr">#[command(name = <span class="string">"Clean"</span>)]
+<a href=#1218 id=1218 data-nosnippet>1218</a>	</span>Clean {
+<a href=#1219 id=1219 data-nosnippet>1219</a>		<span class="doccomment">/// The cleanup scope to run; defaults to `Incremental`.
+<a href=#1220 id=1220 data-nosnippet>1220</a>		</span><span class="attr">#[arg(value_enum, default_value = <span class="string">"Incremental"</span>)]
+<a href=#1221 id=1221 data-nosnippet>1221</a>		</span>Operation:<span class="kw">crate</span>::Tools::PruneIncremental::Scope,
+<a href=#1222 id=1222 data-nosnippet>1222</a>
+<a href=#1223 id=1223 data-nosnippet>1223</a>		<span class="doccomment">/// Delete the selected entries instead of only reporting them.
+<a href=#1224 id=1224 data-nosnippet>1224</a>		</span><span class="attr">#[arg(long = <span class="string">"Apply"</span>, alias = <span class="string">"apply"</span>)]
+<a href=#1225 id=1225 data-nosnippet>1225</a>		</span>Apply:bool,
+<a href=#1226 id=1226 data-nosnippet>1226</a>
+<a href=#1227 id=1227 data-nosnippet>1227</a>		<span class="doccomment">/// Clean even while cargo/rustc/Maintain/Rest processes are running.
+<a href=#1228 id=1228 data-nosnippet>1228</a>		</span><span class="attr">#[arg(long = <span class="string">"Force"</span>, alias = <span class="string">"force"</span>)]
+<a href=#1229 id=1229 data-nosnippet>1229</a>		</span>Force:bool,
+<a href=#1230 id=1230 data-nosnippet>1230</a>
+<a href=#1231 id=1231 data-nosnippet>1231</a>		<span class="doccomment">/// Newest incremental sessions to keep per crate (at least 1).
+<a href=#1232 id=1232 data-nosnippet>1232</a>		</span><span class="attr">#[arg(long = <span class="string">"Keep"</span>, alias = <span class="string">"keep"</span>, default_value_t = <span class="number">1</span>)]
+<a href=#1233 id=1233 data-nosnippet>1233</a>		</span>Keep:usize,
+<a href=#1234 id=1234 data-nosnippet>1234</a>
+<a href=#1235 id=1235 data-nosnippet>1235</a>		<span class="doccomment">/// The target directory; defaults to `Target` under the Land root.
+<a href=#1236 id=1236 data-nosnippet>1236</a>		</span><span class="attr">#[arg(long = <span class="string">"TargetDir"</span>, alias = <span class="string">"target-dir"</span>)]
+<a href=#1237 id=1237 data-nosnippet>1237</a>		</span>TargetDir:<span class="prelude-ty">Option</span>&lt;std::path::PathBuf&gt;,
 <a href=#1238 id=1238 data-nosnippet>1238</a>
-<a href=#1239 id=1239 data-nosnippet>1239</a>		<span class="doccomment">/// Whole-target footprint ceiling after cleanup: bytes or a suffix
-<a href=#1240 id=1240 data-nosnippet>1240</a>		/// such as `120GiB`, `500MiB`, `64KiB`.
-<a href=#1241 id=1241 data-nosnippet>1241</a>		</span><span class="attr">#[arg(long = <span class="string">"Budget"</span>, alias = <span class="string">"budget"</span>)]
-<a href=#1242 id=1242 data-nosnippet>1242</a>		</span>Budget:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#1239 id=1239 data-nosnippet>1239</a>		<span class="doccomment">/// Restrict incremental cleanup to one target profile (for example
+<a href=#1240 id=1240 data-nosnippet>1240</a>		/// `debug`); refused for Temp, Cache and All.
+<a href=#1241 id=1241 data-nosnippet>1241</a>		</span><span class="attr">#[arg(long = <span class="string">"Profile"</span>, alias = <span class="string">"profile"</span>)]
+<a href=#1242 id=1242 data-nosnippet>1242</a>		</span>Profile:<span class="prelude-ty">Option</span>&lt;String&gt;,
 <a href=#1243 id=1243 data-nosnippet>1243</a>
-<a href=#1244 id=1244 data-nosnippet>1244</a>		<span class="doccomment">/// Print one machine-readable JSON report (`land.maintain-clean/v1`).
-<a href=#1245 id=1245 data-nosnippet>1245</a>		</span><span class="attr">#[arg(long = <span class="string">"JSON"</span>, aliases = [<span class="string">"json"</span>]</span>)]
-<a href=#1246 id=1246 data-nosnippet>1246</a>		JSON:bool,
-<a href=#1247 id=1247 data-nosnippet>1247</a>	},
+<a href=#1244 id=1244 data-nosnippet>1244</a>		<span class="doccomment">/// Whole-target footprint ceiling after cleanup: bytes or a suffix
+<a href=#1245 id=1245 data-nosnippet>1245</a>		/// such as `120GiB`, `500MiB`, `64KiB`.
+<a href=#1246 id=1246 data-nosnippet>1246</a>		</span><span class="attr">#[arg(long = <span class="string">"Budget"</span>, alias = <span class="string">"budget"</span>)]
+<a href=#1247 id=1247 data-nosnippet>1247</a>		</span>Budget:<span class="prelude-ty">Option</span>&lt;String&gt;,
 <a href=#1248 id=1248 data-nosnippet>1248</a>
-<a href=#1249 id=1249 data-nosnippet>1249</a>	<span class="doccomment">/// Run the static validation suite over the tree.
-<a href=#1250 id=1250 data-nosnippet>1250</a>	</span><span class="attr">#[command(name = <span class="string">"Validate"</span>)]
-<a href=#1251 id=1251 data-nosnippet>1251</a>	</span>Validate {
-<a href=#1252 id=1252 data-nosnippet>1252</a>		<span class="doccomment">/// Restrict the run to these validators; every validator when omitted.
-<a href=#1253 id=1253 data-nosnippet>1253</a>		</span><span class="attr">#[arg(long = <span class="string">"Only"</span>, value_delimiter = <span class="string">','</span>, alias = <span class="string">"only"</span>)]
-<a href=#1254 id=1254 data-nosnippet>1254</a>		</span>Only:<span class="prelude-ty">Option</span>&lt;Vec&lt;String&gt;&gt;,
-<a href=#1255 id=1255 data-nosnippet>1255</a>
-<a href=#1256 id=1256 data-nosnippet>1256</a>		<span class="doccomment">/// Treat warnings as failures.
-<a href=#1257 id=1257 data-nosnippet>1257</a>		</span><span class="attr">#[arg(long = <span class="string">"Strict"</span>, alias = <span class="string">"strict"</span>)]
-<a href=#1258 id=1258 data-nosnippet>1258</a>		</span>Strict:bool,
-<a href=#1259 id=1259 data-nosnippet>1259</a>
-<a href=#1260 id=1260 data-nosnippet>1260</a>		<span class="doccomment">/// Print the machine-readable report.
-<a href=#1261 id=1261 data-nosnippet>1261</a>		</span><span class="attr">#[arg(long = <span class="string">"JSON"</span>, alias = <span class="string">"json"</span>)]
-<a href=#1262 id=1262 data-nosnippet>1262</a>		</span>JSON:bool,
-<a href=#1263 id=1263 data-nosnippet>1263</a>
-<a href=#1264 id=1264 data-nosnippet>1264</a>		<span class="doccomment">/// Print only the final summary.
-<a href=#1265 id=1265 data-nosnippet>1265</a>		</span><span class="attr">#[arg(long = <span class="string">"Quiet"</span>, alias = <span class="string">"quiet"</span>)]
-<a href=#1266 id=1266 data-nosnippet>1266</a>		</span>Quiet:bool,
-<a href=#1267 id=1267 data-nosnippet>1267</a>
-<a href=#1268 id=1268 data-nosnippet>1268</a>		<span class="doccomment">/// Update golden outputs instead of comparing.
-<a href=#1269 id=1269 data-nosnippet>1269</a>		</span><span class="attr">#[arg(long = <span class="string">"Update"</span>, alias = <span class="string">"update"</span>)]
-<a href=#1270 id=1270 data-nosnippet>1270</a>		</span>Update:bool,
-<a href=#1271 id=1271 data-nosnippet>1271</a>
-<a href=#1272 id=1272 data-nosnippet>1272</a>		<span class="doccomment">/// Update the baseline instead of comparing.
-<a href=#1273 id=1273 data-nosnippet>1273</a>		</span><span class="attr">#[arg(long = <span class="string">"UpdateBaseline"</span>, aliases = [<span class="string">"updatebaseline"</span>, <span class="string">"update-baseline"</span>]</span>)]
-<a href=#1274 id=1274 data-nosnippet>1274</a>		UpdateBaseline:bool,
-<a href=#1275 id=1275 data-nosnippet>1275</a>
-<a href=#1276 id=1276 data-nosnippet>1276</a>		<span class="doccomment">/// The directory the suite reads.
-<a href=#1277 id=1277 data-nosnippet>1277</a>		</span><span class="attr">#[arg(long = <span class="string">"Dir"</span>, alias = <span class="string">"dir"</span>)]
-<a href=#1278 id=1278 data-nosnippet>1278</a>		</span>Dir:<span class="prelude-ty">Option</span>&lt;String&gt;,
-<a href=#1279 id=1279 data-nosnippet>1279</a>
-<a href=#1280 id=1280 data-nosnippet>1280</a>		<span class="doccomment">/// Maximum total bytes read by the suite.
-<a href=#1281 id=1281 data-nosnippet>1281</a>		</span><span class="attr">#[arg(long = <span class="string">"MaxTotalBytes"</span>, alias = <span class="string">"maxtotalbytes"</span>)]
-<a href=#1282 id=1282 data-nosnippet>1282</a>		</span>MaxTotalBytes:<span class="prelude-ty">Option</span>&lt;String&gt;,
-<a href=#1283 id=1283 data-nosnippet>1283</a>
-<a href=#1284 id=1284 data-nosnippet>1284</a>		<span class="doccomment">/// Maximum bytes read per file.
-<a href=#1285 id=1285 data-nosnippet>1285</a>		</span><span class="attr">#[arg(long = <span class="string">"MaxFileBytes"</span>, alias = <span class="string">"maxfilebytes"</span>)]
-<a href=#1286 id=1286 data-nosnippet>1286</a>		</span>MaxFileBytes:<span class="prelude-ty">Option</span>&lt;String&gt;,
-<a href=#1287 id=1287 data-nosnippet>1287</a>
-<a href=#1288 id=1288 data-nosnippet>1288</a>		<span class="doccomment">/// Require every validator to be present.
-<a href=#1289 id=1289 data-nosnippet>1289</a>		</span><span class="attr">#[arg(long = <span class="string">"Require"</span>, alias = <span class="string">"require"</span>)]
-<a href=#1290 id=1290 data-nosnippet>1290</a>		</span>Require:bool,
-<a href=#1291 id=1291 data-nosnippet>1291</a>
-<a href=#1292 id=1292 data-nosnippet>1292</a>		<span class="doccomment">/// Run in production mode.
-<a href=#1293 id=1293 data-nosnippet>1293</a>		</span><span class="attr">#[arg(long = <span class="string">"Production"</span>, alias = <span class="string">"production"</span>)]
-<a href=#1294 id=1294 data-nosnippet>1294</a>		</span>Production:bool,
-<a href=#1295 id=1295 data-nosnippet>1295</a>	},
+<a href=#1249 id=1249 data-nosnippet>1249</a>		<span class="doccomment">/// Print one machine-readable JSON report (`land.maintain-clean/v1`).
+<a href=#1250 id=1250 data-nosnippet>1250</a>		</span><span class="attr">#[arg(long = <span class="string">"JSON"</span>, aliases = [<span class="string">"json"</span>]</span>)]
+<a href=#1251 id=1251 data-nosnippet>1251</a>		JSON:bool,
+<a href=#1252 id=1252 data-nosnippet>1252</a>	},
+<a href=#1253 id=1253 data-nosnippet>1253</a>
+<a href=#1254 id=1254 data-nosnippet>1254</a>	<span class="doccomment">/// Run the static validation suite over the tree.
+<a href=#1255 id=1255 data-nosnippet>1255</a>	</span><span class="attr">#[command(name = <span class="string">"Validate"</span>)]
+<a href=#1256 id=1256 data-nosnippet>1256</a>	</span>Validate {
+<a href=#1257 id=1257 data-nosnippet>1257</a>		<span class="doccomment">/// Restrict the run to these validators; every validator when omitted.
+<a href=#1258 id=1258 data-nosnippet>1258</a>		</span><span class="attr">#[arg(long = <span class="string">"Only"</span>, value_delimiter = <span class="string">','</span>, alias = <span class="string">"only"</span>)]
+<a href=#1259 id=1259 data-nosnippet>1259</a>		</span>Only:<span class="prelude-ty">Option</span>&lt;Vec&lt;String&gt;&gt;,
+<a href=#1260 id=1260 data-nosnippet>1260</a>
+<a href=#1261 id=1261 data-nosnippet>1261</a>		<span class="doccomment">/// Treat warnings as failures.
+<a href=#1262 id=1262 data-nosnippet>1262</a>		</span><span class="attr">#[arg(long = <span class="string">"Strict"</span>, alias = <span class="string">"strict"</span>)]
+<a href=#1263 id=1263 data-nosnippet>1263</a>		</span>Strict:bool,
+<a href=#1264 id=1264 data-nosnippet>1264</a>
+<a href=#1265 id=1265 data-nosnippet>1265</a>		<span class="doccomment">/// Print the machine-readable report.
+<a href=#1266 id=1266 data-nosnippet>1266</a>		</span><span class="attr">#[arg(long = <span class="string">"JSON"</span>, alias = <span class="string">"json"</span>)]
+<a href=#1267 id=1267 data-nosnippet>1267</a>		</span>JSON:bool,
+<a href=#1268 id=1268 data-nosnippet>1268</a>
+<a href=#1269 id=1269 data-nosnippet>1269</a>		<span class="doccomment">/// Print only the final summary.
+<a href=#1270 id=1270 data-nosnippet>1270</a>		</span><span class="attr">#[arg(long = <span class="string">"Quiet"</span>, alias = <span class="string">"quiet"</span>)]
+<a href=#1271 id=1271 data-nosnippet>1271</a>		</span>Quiet:bool,
+<a href=#1272 id=1272 data-nosnippet>1272</a>
+<a href=#1273 id=1273 data-nosnippet>1273</a>		<span class="doccomment">/// Update the baseline instead of comparing.
+<a href=#1274 id=1274 data-nosnippet>1274</a>		</span><span class="attr">#[arg(long = <span class="string">"UpdateBaseline"</span>, aliases = [<span class="string">"updatebaseline"</span>, <span class="string">"update-baseline"</span>]</span>)]
+<a href=#1275 id=1275 data-nosnippet>1275</a>		UpdateBaseline:bool,
+<a href=#1276 id=1276 data-nosnippet>1276</a>
+<a href=#1277 id=1277 data-nosnippet>1277</a>		<span class="doccomment">/// The directory the suite reads.
+<a href=#1278 id=1278 data-nosnippet>1278</a>		</span><span class="attr">#[arg(long = <span class="string">"Dir"</span>, alias = <span class="string">"dir"</span>)]
+<a href=#1279 id=1279 data-nosnippet>1279</a>		</span>Directory:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#1280 id=1280 data-nosnippet>1280</a>
+<a href=#1281 id=1281 data-nosnippet>1281</a>		<span class="doccomment">/// Maximum total bytes read by the suite.
+<a href=#1282 id=1282 data-nosnippet>1282</a>		</span><span class="attr">#[arg(long = <span class="string">"MaxTotalBytes"</span>, alias = <span class="string">"maxtotalbytes"</span>)]
+<a href=#1283 id=1283 data-nosnippet>1283</a>		</span>MaxTotalBytes:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#1284 id=1284 data-nosnippet>1284</a>
+<a href=#1285 id=1285 data-nosnippet>1285</a>		<span class="doccomment">/// Maximum bytes read per file.
+<a href=#1286 id=1286 data-nosnippet>1286</a>		</span><span class="attr">#[arg(long = <span class="string">"MaxFileBytes"</span>, alias = <span class="string">"maxfilebytes"</span>)]
+<a href=#1287 id=1287 data-nosnippet>1287</a>		</span>MaxFileBytes:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#1288 id=1288 data-nosnippet>1288</a>
+<a href=#1289 id=1289 data-nosnippet>1289</a>		<span class="doccomment">/// Require every validator to be present.
+<a href=#1290 id=1290 data-nosnippet>1290</a>		</span><span class="attr">#[arg(long = <span class="string">"Require"</span>, alias = <span class="string">"require"</span>)]
+<a href=#1291 id=1291 data-nosnippet>1291</a>		</span>Require:bool,
+<a href=#1292 id=1292 data-nosnippet>1292</a>
+<a href=#1293 id=1293 data-nosnippet>1293</a>		<span class="doccomment">/// Run in production mode.
+<a href=#1294 id=1294 data-nosnippet>1294</a>		</span><span class="attr">#[arg(long = <span class="string">"Production"</span>, alias = <span class="string">"production"</span>)]
+<a href=#1295 id=1295 data-nosnippet>1295</a>		</span>Production:bool,
 <a href=#1296 id=1296 data-nosnippet>1296</a>
-<a href=#1297 id=1297 data-nosnippet>1297</a>	<span class="doccomment">/// Run the environment-driven legacy build path.
-<a href=#1298 id=1298 data-nosnippet>1298</a>	</span><span class="attr">#[command(name = <span class="string">"Legacy"</span>)]
-<a href=#1299 id=1299 data-nosnippet>1299</a>	</span>Legacy {
-<a href=#1300 id=1300 data-nosnippet>1300</a>		<span class="doccomment">/// The external command to pass through; every word after `--`.
-<a href=#1301 id=1301 data-nosnippet>1301</a>		</span><span class="attr">#[arg(last = <span class="bool-val">true</span>)]
-<a href=#1302 id=1302 data-nosnippet>1302</a>		</span>Command:Vec&lt;String&gt;,
-<a href=#1303 id=1303 data-nosnippet>1303</a>	},
-<a href=#1304 id=1304 data-nosnippet>1304</a>}
-<a href=#1305 id=1305 data-nosnippet>1305</a>
-<a href=#1306 id=1306 data-nosnippet>1306</a><span class="kw">use </span>clap::Subcommand;
+<a href=#1297 id=1297 data-nosnippet>1297</a>		<span class="doccomment">/// Select validators impacted by uncommitted changes in the Land tree
+<a href=#1298 id=1298 data-nosnippet>1298</a>		/// and its nested submodules.
+<a href=#1299 id=1299 data-nosnippet>1299</a>		</span><span class="attr">#[arg(long = <span class="string">"Changed"</span>, alias = <span class="string">"changed"</span>)]
+<a href=#1300 id=1300 data-nosnippet>1300</a>		</span>Changed:bool,
+<a href=#1301 id=1301 data-nosnippet>1301</a>
+<a href=#1302 id=1302 data-nosnippet>1302</a>		<span class="doccomment">/// Select checks impacted by these changed files; repeatable and
+<a href=#1303 id=1303 data-nosnippet>1303</a>		/// comma-separated, Land-root relative or absolute under the root.
+<a href=#1304 id=1304 data-nosnippet>1304</a>		</span><span class="attr">#[arg(long = <span class="string">"Affected"</span>, value_delimiter = <span class="string">','</span>, alias = <span class="string">"affected"</span>)]
+<a href=#1305 id=1305 data-nosnippet>1305</a>		</span>Affected:Vec&lt;String&gt;,
+<a href=#1306 id=1306 data-nosnippet>1306</a>
+<a href=#1307 id=1307 data-nosnippet>1307</a>		<span class="doccomment">/// Select checks owned by these `Registry::Owners` names; repeatable
+<a href=#1308 id=1308 data-nosnippet>1308</a>		/// and comma-separated.
+<a href=#1309 id=1309 data-nosnippet>1309</a>		</span><span class="attr">#[arg(long = <span class="string">"Owner"</span>, value_delimiter = <span class="string">','</span>, alias = <span class="string">"owner"</span>)]
+<a href=#1310 id=1310 data-nosnippet>1310</a>		</span>Owner:Vec&lt;String&gt;,
+<a href=#1311 id=1311 data-nosnippet>1311</a>
+<a href=#1312 id=1312 data-nosnippet>1312</a>		<span class="doccomment">/// Select checks for these generation-ledger generator or derivation
+<a href=#1313 id=1313 data-nosnippet>1313</a>		/// ids; repeatable and comma-separated.
+<a href=#1314 id=1314 data-nosnippet>1314</a>		</span><span class="attr">#[arg(long = <span class="string">"Generator"</span>, value_delimiter = <span class="string">','</span>, alias = <span class="string">"generator"</span>)]
+<a href=#1315 id=1315 data-nosnippet>1315</a>		</span>Generator:Vec&lt;String&gt;,
+<a href=#1316 id=1316 data-nosnippet>1316</a>
+<a href=#1317 id=1317 data-nosnippet>1317</a>		<span class="doccomment">/// Print the impact selection plan and run no validator.
+<a href=#1318 id=1318 data-nosnippet>1318</a>		</span><span class="attr">#[arg(long = <span class="string">"Plan"</span>, alias = <span class="string">"plan"</span>)]
+<a href=#1319 id=1319 data-nosnippet>1319</a>		</span>Plan:bool,
+<a href=#1320 id=1320 data-nosnippet>1320</a>	},
+<a href=#1321 id=1321 data-nosnippet>1321</a>
+<a href=#1322 id=1322 data-nosnippet>1322</a>	<span class="doccomment">/// Record portable relative performance samples from existing traces and
+<a href=#1323 id=1323 data-nosnippet>1323</a>	/// check budgets.
+<a href=#1324 id=1324 data-nosnippet>1324</a>	</span><span class="attr">#[command(name = <span class="string">"Performance"</span>)]
+<a href=#1325 id=1325 data-nosnippet>1325</a>	</span>Performance {
+<a href=#1326 id=1326 data-nosnippet>1326</a>		<span class="doccomment">/// Record one sample source as `Benchmark=Path`; repeatable. `size.*`
+<a href=#1327 id=1327 data-nosnippet>1327</a>		/// rows read the size owner directly and need no path.
+<a href=#1328 id=1328 data-nosnippet>1328</a>		</span><span class="attr">#[arg(long = <span class="string">"Sample"</span>, alias = <span class="string">"sample"</span>)]
+<a href=#1329 id=1329 data-nosnippet>1329</a>		</span>Sample:Vec&lt;String&gt;,
+<a href=#1330 id=1330 data-nosnippet>1330</a>
+<a href=#1331 id=1331 data-nosnippet>1331</a>		<span class="doccomment">/// Read a human-readable baseline report export instead of the stored
+<a href=#1332 id=1332 data-nosnippet>1332</a>		/// `performance/baseline` entry.
+<a href=#1333 id=1333 data-nosnippet>1333</a>		</span><span class="attr">#[arg(long = <span class="string">"Baseline"</span>, alias = <span class="string">"baseline"</span>)]
+<a href=#1334 id=1334 data-nosnippet>1334</a>		</span>Baseline:<span class="prelude-ty">Option</span>&lt;std::path::PathBuf&gt;,
+<a href=#1335 id=1335 data-nosnippet>1335</a>
+<a href=#1336 id=1336 data-nosnippet>1336</a>		<span class="doccomment">/// Also write a human-readable report export to this path; the gate
+<a href=#1337 id=1337 data-nosnippet>1337</a>		/// reads the stored report.
+<a href=#1338 id=1338 data-nosnippet>1338</a>		</span><span class="attr">#[arg(long = <span class="string">"Output"</span>, alias = <span class="string">"output"</span>)]
+<a href=#1339 id=1339 data-nosnippet>1339</a>		</span>Output:<span class="prelude-ty">Option</span>&lt;std::path::PathBuf&gt;,
+<a href=#1340 id=1340 data-nosnippet>1340</a>
+<a href=#1341 id=1341 data-nosnippet>1341</a>		<span class="doccomment">/// Accept the measured samples as the new baseline.
+<a href=#1342 id=1342 data-nosnippet>1342</a>		</span><span class="attr">#[arg(long = <span class="string">"AcceptBaseline"</span>, alias = <span class="string">"accept-baseline"</span>)]
+<a href=#1343 id=1343 data-nosnippet>1343</a>		</span>AcceptBaseline:bool,
+<a href=#1344 id=1344 data-nosnippet>1344</a>
+<a href=#1345 id=1345 data-nosnippet>1345</a>		<span class="doccomment">/// Fail on meaningful relative regressions.
+<a href=#1346 id=1346 data-nosnippet>1346</a>		</span><span class="attr">#[arg(long = <span class="string">"Check"</span>, alias = <span class="string">"check"</span>)]
+<a href=#1347 id=1347 data-nosnippet>1347</a>		</span>Check:bool,
+<a href=#1348 id=1348 data-nosnippet>1348</a>
+<a href=#1349 id=1349 data-nosnippet>1349</a>		<span class="doccomment">/// Print the machine-readable catalog or report.
+<a href=#1350 id=1350 data-nosnippet>1350</a>		</span><span class="attr">#[arg(long = <span class="string">"JSON"</span>, alias = <span class="string">"json"</span>)]
+<a href=#1351 id=1351 data-nosnippet>1351</a>		</span>JSON:bool,
+<a href=#1352 id=1352 data-nosnippet>1352</a>
+<a href=#1353 id=1353 data-nosnippet>1353</a>		<span class="doccomment">/// Print the benchmark catalog and relative budgets; write nothing.
+<a href=#1354 id=1354 data-nosnippet>1354</a>		</span><span class="attr">#[arg(long = <span class="string">"Plan"</span>, alias = <span class="string">"plan"</span>)]
+<a href=#1355 id=1355 data-nosnippet>1355</a>		</span>Plan:bool,
+<a href=#1356 id=1356 data-nosnippet>1356</a>
+<a href=#1357 id=1357 data-nosnippet>1357</a>		<span class="doccomment">/// Print the catalog or report without writing reports or exports.
+<a href=#1358 id=1358 data-nosnippet>1358</a>		</span><span class="attr">#[arg(long = <span class="string">"DryRun"</span>, aliases = [<span class="string">"dryrun"</span>, <span class="string">"dry-run"</span>]</span>)]
+<a href=#1359 id=1359 data-nosnippet>1359</a>		DryRun:bool,
+<a href=#1360 id=1360 data-nosnippet>1360</a>	},
+<a href=#1361 id=1361 data-nosnippet>1361</a>
+<a href=#1362 id=1362 data-nosnippet>1362</a>	<span class="doccomment">/// Run the environment-driven legacy build path.
+<a href=#1363 id=1363 data-nosnippet>1363</a>	</span><span class="attr">#[command(name = <span class="string">"Legacy"</span>)]
+<a href=#1364 id=1364 data-nosnippet>1364</a>	</span>Legacy {
+<a href=#1365 id=1365 data-nosnippet>1365</a>		<span class="doccomment">/// The external command to pass through; every word after `--`.
+<a href=#1366 id=1366 data-nosnippet>1366</a>		</span><span class="attr">#[arg(last = <span class="bool-val">true</span>)]
+<a href=#1367 id=1367 data-nosnippet>1367</a>		</span>Command:Vec&lt;String&gt;,
+<a href=#1368 id=1368 data-nosnippet>1368</a>	},
+<a href=#1369 id=1369 data-nosnippet>1369</a>}
+<a href=#1370 id=1370 data-nosnippet>1370</a>
+<a href=#1371 id=1371 data-nosnippet>1371</a><span class="kw">use </span>clap::Subcommand;
 </code></pre></div></section></main></body></html>

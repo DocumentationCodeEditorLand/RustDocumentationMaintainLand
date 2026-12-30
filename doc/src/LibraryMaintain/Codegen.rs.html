@@ -2,26 +2,20 @@
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! ## Contract
 <a href=#4 id=4 data-nosnippet>4</a>//!
-<a href=#5 id=5 data-nosnippet>5</a>//! - `Schema index`: declares the codegen categories `Engine`, `Generator` and
-<a href=#6 id=6 data-nosnippet>6</a>//!   `Output`, and the top-level product and IPC mirror children `Product` and
-<a href=#7 id=7 data-nosnippet>7</a>//!   `Sync`; owns no definition.
-<a href=#8 id=8 data-nosnippet>8</a>//!
-<a href=#9 id=9 data-nosnippet>9</a>//! ## Limits
+<a href=#5 id=5 data-nosnippet>5</a>//! - `Schema index`: declares the codegen dispatch category `Engine`; owns no
+<a href=#6 id=6 data-nosnippet>6</a>//!   definition.
+<a href=#7 id=7 data-nosnippet>7</a>//! - The generator contexts (`Generator`, `Output`, `Product`, `Sync` and
+<a href=#8 id=8 data-nosnippet>8</a>//!   `Engine::Contract`) live in the lower `Codegen` crate and are reached
+<a href=#9 id=9 data-nosnippet>9</a>//!   through `::Codegen::&lt;Path&gt;`.
 <a href=#10 id=10 data-nosnippet>10</a>//!
-<a href=#11 id=11 data-nosnippet>11</a>//! - Nothing at this level: declaration file; each child owns its own contract.
+<a href=#11 id=11 data-nosnippet>11</a>//! ## Limits
 <a href=#12 id=12 data-nosnippet>12</a>//!
-<a href=#13 id=13 data-nosnippet>13</a>//! Because: `--DryRun` is honoured once in `Run`, and the compiler forces a
-<a href=#14 id=14 data-nosnippet>14</a>//! new generator to add an arm there instead of a second entry point.
-<a href=#15 id=15 data-nosnippet>15</a>//!
-<a href=#16 id=16 data-nosnippet>16</a>//! Schema index: `Codegen` declares the codegen context of the crate.
-<a href=#17 id=17 data-nosnippet>17</a>
-<a href=#18 id=18 data-nosnippet>18</a></span><span class="kw">pub mod </span>Engine;
+<a href=#13 id=13 data-nosnippet>13</a>//! - Nothing at this level: declaration file; each child owns its own contract.
+<a href=#14 id=14 data-nosnippet>14</a>//!
+<a href=#15 id=15 data-nosnippet>15</a>//! Because: `--DryRun` is honoured once in `Run`, and the compiler forces a
+<a href=#16 id=16 data-nosnippet>16</a>//! new generator to add an arm there instead of a second entry point.
+<a href=#17 id=17 data-nosnippet>17</a>//!
+<a href=#18 id=18 data-nosnippet>18</a>//! Schema index: `Codegen` declares the codegen context of the crate.
 <a href=#19 id=19 data-nosnippet>19</a>
-<a href=#20 id=20 data-nosnippet>20</a><span class="kw">pub mod </span>Generator;
-<a href=#21 id=21 data-nosnippet>21</a>
-<a href=#22 id=22 data-nosnippet>22</a><span class="kw">pub mod </span>Output;
-<a href=#23 id=23 data-nosnippet>23</a>
-<a href=#24 id=24 data-nosnippet>24</a><span class="kw">pub mod </span>Product;
-<a href=#25 id=25 data-nosnippet>25</a>
-<a href=#26 id=26 data-nosnippet>26</a><span class="kw">pub mod </span>Sync;
+<a href=#20 id=20 data-nosnippet>20</a></span><span class="kw">pub mod </span>Engine;
 </code></pre></div></section></main></body></html>

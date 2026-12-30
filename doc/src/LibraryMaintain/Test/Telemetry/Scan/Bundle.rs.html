@@ -20,7 +20,7 @@
 <a href=#20 id=20 data-nosnippet>20</a>		<span class="kw">return </span><span class="prelude-val">Ok</span>((<span class="number">0</span>, <span class="number">0</span>));
 <a href=#21 id=21 data-nosnippet>21</a>	}
 <a href=#22 id=22 data-nosnippet>22</a>
-<a href=#23 id=23 data-nosnippet>23</a>	<span class="kw">let </span>Found = <span class="kw">crate</span>::Runtime::Walk::Fn::Fn(
+<a href=#23 id=23 data-nosnippet>23</a>	<span class="kw">let </span>Found = ::Runtime::Walk::Fn::Fn(
 <a href=#24 id=24 data-nosnippet>24</a>		Directory,
 <a href=#25 id=25 data-nosnippet>25</a>		<span class="comment">// The two trees are pruned at the directory rather than filtered by
 <a href=#26 id=26 data-nosnippet>26</a>		// path after every entry has already been paid for.
@@ -36,7 +36,7 @@
 <a href=#36 id=36 data-nosnippet>36</a>
 <a href=#37 id=37 data-nosnippet>37</a>	<span class="comment">// Every bundle file is one read and one pattern scan, so the checks run
 <a href=#38 id=38 data-nosnippet>38</a>	// on the pool and the offenders are collected in walk order.
-<a href=#39 id=39 data-nosnippet>39</a>	</span><span class="kw">let </span>Clean = <span class="kw">crate</span>::Runtime::Pool::Ordered::Fn::Fn(
+<a href=#39 id=39 data-nosnippet>39</a>	</span><span class="kw">let </span>Clean = ::Runtime::Pool::Ordered::Fn::Fn(
 <a href=#40 id=40 data-nosnippet>40</a>		<span class="kw-2">&amp;</span>Found.Paths,
 <a href=#41 id=41 data-nosnippet>41</a>		|At:<span class="kw-2">&amp;</span>PathBuf| -&gt; Type&lt;bool&gt; {
 <a href=#42 id=42 data-nosnippet>42</a>			<span class="kw">let </span>Bytes = fs::read(At).map_err(Enum::IO)<span class="question-mark">?</span>;
@@ -88,8 +88,6 @@
 <a href=#88 id=88 data-nosnippet>88</a>	path::{Path, PathBuf},
 <a href=#89 id=89 data-nosnippet>89</a>};
 <a href=#90 id=90 data-nosnippet>90</a>
-<a href=#91 id=91 data-nosnippet>91</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{
-<a href=#92 id=92 data-nosnippet>92</a>	Error::{Enum, Result::Type},
-<a href=#93 id=93 data-nosnippet>93</a>	Walk::Entry::Struct <span class="kw">as </span>Entry,
-<a href=#94 id=94 data-nosnippet>94</a>};
+<a href=#91 id=91 data-nosnippet>91</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#92 id=92 data-nosnippet>92</a><span class="kw">use </span>::Runtime::Walk::Entry::Struct <span class="kw">as </span>Entry;
 </code></pre></div></section></main></body></html>

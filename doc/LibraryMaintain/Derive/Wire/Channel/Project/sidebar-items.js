@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Schema"],"mod":["Alias","Call","Event","Predicate","Relay","Route","Swallow","Tier"]};

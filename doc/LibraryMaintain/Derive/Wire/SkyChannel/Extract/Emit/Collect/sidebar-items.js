@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Collect_Consts","Collect_Tuples"]};

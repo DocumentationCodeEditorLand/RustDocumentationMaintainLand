@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Bare","Closure","Named","Value_","Walk"]};

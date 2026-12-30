@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Claim","Classified","DispatchGraph","Model","Name"]};

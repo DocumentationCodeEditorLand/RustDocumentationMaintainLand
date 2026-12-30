@@ -29,7 +29,7 @@
 <a href=#29 id=29 data-nosnippet>29</a>/// Returns `Err` when the Land root cannot be resolved, the projector fails
 <a href=#30 id=30 data-nosnippet>30</a>/// or a `Change` row cannot be written.
 <a href=#31 id=31 data-nosnippet>31</a></span><span class="kw">pub fn </span>Fn(Store:<span class="kw-2">&amp;</span>Path, Element:<span class="kw-2">&amp;</span>str, Predicate:<span class="kw-2">&amp;</span>str) -&gt; <span class="prelude-ty">Result</span>&lt;(), String&gt; {
-<a href=#32 id=32 data-nosnippet>32</a>	<span class="kw">let </span>Root = <span class="macro">M!</span>(<span class="kw">crate</span>::Runtime::Root::Fn::Fn() |&gt; Text)<span class="question-mark">?</span>;
+<a href=#32 id=32 data-nosnippet>32</a>	<span class="kw">let </span>Root = <span class="macro">M!</span>(::Runtime::Root::Fn::Fn() |&gt; Text)<span class="question-mark">?</span>;
 <a href=#33 id=33 data-nosnippet>33</a>
 <a href=#34 id=34 data-nosnippet>34</a>	<span class="kw">let </span>Dir = <span class="kw">match </span>Element {
 <a href=#35 id=35 data-nosnippet>35</a>		<span class="string">"Store" </span>=&gt; Root.join(<span class="string">"Substrate"</span>).join(<span class="string">"Store"</span>),

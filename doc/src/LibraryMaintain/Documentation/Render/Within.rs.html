@@ -2,17 +2,20 @@
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! ## Contract
 <a href=#4 id=4 data-nosnippet>4</a>//!
-<a href=#5 id=5 data-nosnippet>5</a>//! - `Const`: How many trees one render builds at once.
-<a href=#6 id=6 data-nosnippet>6</a>//!
-<a href=#7 id=7 data-nosnippet>7</a>//! ## Limits
-<a href=#8 id=8 data-nosnippet>8</a>//!
-<a href=#9 id=9 data-nosnippet>9</a>//! - One leaf of `Documentation::Render`; the parent module owns the shared
-<a href=#10 id=10 data-nosnippet>10</a>//!   contract.
-<a href=#11 id=11 data-nosnippet>11</a>
-<a href=#12 id=12 data-nosnippet>12</a>/// How many trees one render builds at once.
-<a href=#13 id=13 data-nosnippet>13</a>///
-<a href=#14 id=14 data-nosnippet>14</a>/// Each `cargo doc` is a full dependency build in its own target directory and
-<a href=#15 id=15 data-nosnippet>15</a>/// starts several compiler processes of its own, so the bound is the machine's
-<a href=#16 id=16 data-nosnippet>16</a>/// cores divided by that fan-out rather than the core count itself.
-<a href=#17 id=17 data-nosnippet>17</a></span><span class="kw">pub const </span>Const:usize = <span class="number">4</span>;
+<a href=#5 id=5 data-nosnippet>5</a>//! - `Const`: one tree at a time: every tree render is a full `cargo doc`
+<a href=#6 id=6 data-nosnippet>6</a>//!   dependency build, so concurrent trees would compete for the shared Cargo
+<a href=#7 id=7 data-nosnippet>7</a>//!   target directory and memory. Documentation rendering is a single Cargo
+<a href=#8 id=8 data-nosnippet>8</a>//!   tree sequence, never competing Cargo trees.
+<a href=#9 id=9 data-nosnippet>9</a>//!
+<a href=#10 id=10 data-nosnippet>10</a>//! ## Limits
+<a href=#11 id=11 data-nosnippet>11</a>//!
+<a href=#12 id=12 data-nosnippet>12</a>//! - One leaf of `Documentation::Render`; the parent module owns the shared
+<a href=#13 id=13 data-nosnippet>13</a>//!   contract.
+<a href=#14 id=14 data-nosnippet>14</a>
+<a href=#15 id=15 data-nosnippet>15</a>/// How many trees one render builds at once.
+<a href=#16 id=16 data-nosnippet>16</a>///
+<a href=#17 id=17 data-nosnippet>17</a>/// One: each `cargo doc` is a full dependency build in its own target
+<a href=#18 id=18 data-nosnippet>18</a>/// directory, so parallel trees would compete for memory and the build
+<a href=#19 id=19 data-nosnippet>19</a>/// machine; the render stays a sequential Cargo sequence.
+<a href=#20 id=20 data-nosnippet>20</a></span><span class="kw">pub const </span>Const:usize = <span class="number">1</span>;
 </code></pre></div></section></main></body></html>

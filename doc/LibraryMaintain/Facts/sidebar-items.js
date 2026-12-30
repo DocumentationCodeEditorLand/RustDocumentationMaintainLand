@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["Deep_Tables","Directory","Source_Root","Source_Tables","Upstream_Root"],"fn":["Regen_Instruction"],"mod":["Check","Ensure","Prelude","Read_Only","Rest"]};
+window.SIDEBAR_ITEMS = {"constant":["Deep_Tables","Directory","Source_Root","Source_Tables"],"mod":["Check","Ensure","Prelude","Read_Only","Rest"]};

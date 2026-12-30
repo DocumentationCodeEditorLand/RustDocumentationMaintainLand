@@ -29,7 +29,7 @@
 <a href=#29 id=29 data-nosnippet>29</a>		<span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="string">"would run git gc --prune=now"</span>.to_string());
 <a href=#30 id=30 data-nosnippet>30</a>	}
 <a href=#31 id=31 data-nosnippet>31</a>
-<a href=#32 id=32 data-nosnippet>32</a>	<span class="kw">let </span>Done = <span class="kw">crate</span>::Runtime::Command::Run::Fn(
+<a href=#32 id=32 data-nosnippet>32</a>	<span class="kw">let </span>Done = ::Runtime::Command::Run::Fn(
 <a href=#33 id=33 data-nosnippet>33</a>		<span class="string">"git"</span>,
 <a href=#34 id=34 data-nosnippet>34</a>		<span class="kw-2">&amp;</span>[<span class="string">"gc"</span>, <span class="string">"--prune=now"</span>],
 <a href=#35 id=35 data-nosnippet>35</a>		<span class="kw-2">&amp;</span>Target.Path,
@@ -38,5 +38,5 @@
 <a href=#38 id=38 data-nosnippet>38</a>	<span class="prelude-val">Ok</span>(<span class="kw">crate</span>::Repository::Read::Command::Outcome::Fn(<span class="string">"gc --prune=now"</span>, <span class="kw-2">&amp;</span>Done))
 <a href=#39 id=39 data-nosnippet>39</a>}
 <a href=#40 id=40 data-nosnippet>40</a>
-<a href=#41 id=41 data-nosnippet>41</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::Error::Result::Type;
+<a href=#41 id=41 data-nosnippet>41</a><span class="kw">use </span>::Generator::Runtime::Error::Result::Type;
 </code></pre></div></section></main></body></html>

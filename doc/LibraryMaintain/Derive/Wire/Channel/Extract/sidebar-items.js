@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["AliasPairs","Aliases","Call","Closure","Fn","Relay","RouteTable","Table"]};

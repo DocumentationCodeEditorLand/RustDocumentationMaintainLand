@@ -2,13 +2,14 @@
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! ## Contract
 <a href=#4 id=4 data-nosnippet>4</a>//!
-<a href=#5 id=5 data-nosnippet>5</a>//! - `Fn(Path:&amp;std::path::Path) -&gt; Result&lt;String, Runtime::Error::Enum&gt;`: read
-<a href=#6 id=6 data-nosnippet>6</a>//!   a UTF-8 text file, mapping the IO failure into the runtime error.
-<a href=#7 id=7 data-nosnippet>7</a>
-<a href=#8 id=8 data-nosnippet>8</a>/// Read a UTF-8 text file, mapping the IO failure into the runtime error.
-<a href=#9 id=9 data-nosnippet>9</a></span><span class="kw">pub</span>(<span class="kw">in </span><span class="kw">crate</span>::CLI::Run) <span class="kw">fn </span>Fn(
-<a href=#10 id=10 data-nosnippet>10</a>	Path:<span class="kw-2">&amp;</span>std::path::Path,
-<a href=#11 id=11 data-nosnippet>11</a>) -&gt; <span class="prelude-ty">Result</span>&lt;String, <span class="kw">crate</span>::Runtime::Error::Enum&gt; {
-<a href=#12 id=12 data-nosnippet>12</a>	std::fs::read_to_string(Path).map_err(<span class="kw">crate</span>::Runtime::Error::Enum::IO)
-<a href=#13 id=13 data-nosnippet>13</a>}
+<a href=#5 id=5 data-nosnippet>5</a>//! - `Fn(Path:&amp;std::path::Path) -&gt; Result&lt;String,
+<a href=#6 id=6 data-nosnippet>6</a>//!   Generator::Runtime::Error::Enum&gt;`: read a UTF-8 text file, mapping the IO
+<a href=#7 id=7 data-nosnippet>7</a>//!   failure into the runtime error.
+<a href=#8 id=8 data-nosnippet>8</a>
+<a href=#9 id=9 data-nosnippet>9</a>/// Read a UTF-8 text file, mapping the IO failure into the runtime error.
+<a href=#10 id=10 data-nosnippet>10</a></span><span class="kw">pub</span>(<span class="kw">in </span><span class="kw">crate</span>::CLI::Run) <span class="kw">fn </span>Fn(
+<a href=#11 id=11 data-nosnippet>11</a>	Path:<span class="kw-2">&amp;</span>std::path::Path,
+<a href=#12 id=12 data-nosnippet>12</a>) -&gt; <span class="prelude-ty">Result</span>&lt;String, ::Generator::Runtime::Error::Enum&gt; {
+<a href=#13 id=13 data-nosnippet>13</a>	std::fs::read_to_string(Path).map_err(::Generator::Runtime::Error::Enum::IO)
+<a href=#14 id=14 data-nosnippet>14</a>}
 </code></pre></div></section></main></body></html>

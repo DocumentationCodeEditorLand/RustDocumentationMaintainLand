@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["DTO","DiagnosticRegistry","DirectoryFence","Endpoint","EnvironmentDescriptor","EnvironmentRegistry","Identity","MainThreadProtocol","MainThreadProtocolInference","ObjectOwnership","PathLayout","Reverse","Services","SkyBridgeAdapters","TerminalRegistry","URISchemeRegistry","ValueConverters"]};

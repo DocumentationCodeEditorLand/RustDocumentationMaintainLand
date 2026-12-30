@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Assign","Block","Conditional","For_","One","Update_","Value_"]};

@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Ownership::Size::Collect: derive measured artifact and build-output sizes from existing owners"><title>LibraryMaintain::Ownership::Size::Collect - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Collect</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Collect</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#ownershipsizecollect-derive-measured-artifact-and-build-output-sizes-from-existing-owners" title="Ownership::Size::Collect: derive measured artifact and build-output sizes from existing owners">Ownership::Size::Collect: derive measured artifact and build-output sizes from existing owners</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Ownership::<wbr>Size</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Ownership</a>::<wbr><a href="../index.html">Size</a></div><h1>Module <span>Collect</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Ownership/Size/Collect.rs.html#1-487">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="ownershipsizecollect-derive-measured-artifact-and-build-output-sizes-from-existing-owners"><a class="doc-anchor" href="#ownershipsizecollect-derive-measured-artifact-and-build-output-sizes-from-existing-owners">§</a>Ownership::Size::Collect: derive measured artifact and build-output sizes from existing owners</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Report(Root) -&gt; Result&lt;Report, String&gt;</code>: derives the ownership map and
+measures every tracked category; <code>Report_From_Map(Root, &amp;Map)</code> reuses an
+already derived map.</li>
+<li>Generated categories come from <code>Ownership::Collect</code> artifact rows:
+<code>TypedRust</code> -&gt; <code>GeneratedRust</code>, <code>TypedTypeScript</code> -&gt;
+<code>GeneratedTypeScript</code>, <code>.redb</code> artifacts -&gt; <code>Database</code> keyed by path, and
+every other format -&gt; <code>Manifest</code>; generated Rust/TS/manifest bytes are
+grouped by producer id.</li>
+<li>Authored manifests come from <code>WorkspaceTopology::Collect::Build</code>:
+workspace package manifests, member <code>Cargo.toml</code> manifests, tsconfig files
+and source-alias config files, keyed by path.</li>
+<li>Bundles come from <code>Validate::Check::Bundle_DCE::Default_Directories</code>,
+measured as whole directories through the existing
+<code>Build::Driver::CLI::Size::Dir_Bytes</code>; packages come from
+<code>Build::Driver::CLI::Size::Size::Parts</code>; databases include
+<code>Common::Profile::Layout::Build::StoreFile</code> and every <code>.redb</code> found under
+the shared content-addressed cache root (<code>Hosted::Cache::Shared::Root</code>);
+shared cache children containing a <code>.redb</code> are <code>Database</code>, the rest are
+<code>Cache</code>, with portable <code>SharedCache/&lt;child&gt;</code> ids independent of the cache
+location.</li>
+<li>Artifacts under bundle directories or the shared cache root are skipped
+from generated categories so no byte is counted twice.</li>
+<li><code>MUST</code> derive every row from declarations and filesystem facts; no
+hand-maintained artifact, bundle, package or cache inventory lives here.</li>
+<li><code>MUST NOT</code> write anything or run a generator/build; measurement is
+metadata and directory-byte reads only.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Build outputs exist only after a build; absent directories/files are
+skipped and later become additive entries until the baseline is accepted.</li>
+<li>Package parts follow the existing <code>Build::Driver::CLI::Size</code> product-part
+owner; portable <code>built/</code> package trees stay owned by <code>Build::Package</code>.</li>
+<li>Bundle bytes are whole-directory bytes; <code>Bundle_DCE</code> still owns the
+post-build JS/marker scan and its explicit CLI budget flags.</li>
+</ul>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Category_Of.html" title="fn LibraryMaintain::Ownership::Size::Collect::Category_Of">Category_<wbr>Of</a></dt><dd>Classify one ownership artifact row by format and extension.</dd><dt><a class="fn" href="fn.Report.html" title="fn LibraryMaintain::Ownership::Size::Collect::Report">Report</a></dt><dd>Derive the ownership map and return the measured size report.</dd><dt><a class="fn" href="fn.Report_From_Map.html" title="fn LibraryMaintain::Ownership::Size::Collect::Report_From_Map">Report_<wbr>From_<wbr>Map</a></dt><dd>Return the measured size report over an explicit ownership map.</dd></dl></section></div></main></body></html>

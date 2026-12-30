@@ -128,7 +128,7 @@
 <a href=#128 id=128 data-nosnippet>128</a>
 <a href=#129 id=129 data-nosnippet>129</a>	<span class="kw">let </span>App_Root = Package_Root.join(<span class="string">"app"</span>);
 <a href=#130 id=130 data-nosnippet>130</a>
-<a href=#131 id=131 data-nosnippet>131</a>	<span class="kw">let </span>Target_Dir = Root.join(<span class="kw-2">&amp;</span>Plan.Out_Dir);
+<a href=#131 id=131 data-nosnippet>131</a>	<span class="kw">let </span>Target_Dir = Root.join(<span class="kw-2">&amp;</span>Plan.Out_Directory);
 <a href=#132 id=132 data-nosnippet>132</a>
 <a href=#133 id=133 data-nosnippet>133</a>	<span class="kw">let </span>Triple = <span class="kw">crate</span>::Build::Contract::Target::Detect::Fn()
 <a href=#134 id=134 data-nosnippet>134</a>		.map_err(|Why| <span class="macro">format!</span>(<span class="string">"detect target triple: {Why}"</span>))<span class="question-mark">?</span>;
@@ -343,7 +343,7 @@
 <a href=#343 id=343 data-nosnippet>343</a></span><span class="kw">fn </span>Commit_Of(Root:<span class="kw-2">&amp;</span>Path) -&gt; String {
 <a href=#344 id=344 data-nosnippet>344</a>	<span class="kw">let </span>Root_Text = Root.display().to_string();
 <a href=#345 id=345 data-nosnippet>345</a>
-<a href=#346 id=346 data-nosnippet>346</a>	<span class="kw">if let </span><span class="prelude-val">Ok</span>(Outcome) = <span class="kw">crate</span>::Runtime::Command::Run::Fn(
+<a href=#346 id=346 data-nosnippet>346</a>	<span class="kw">if let </span><span class="prelude-val">Ok</span>(Outcome) = ::Runtime::Command::Run::Fn(
 <a href=#347 id=347 data-nosnippet>347</a>		<span class="string">"git"</span>,
 <a href=#348 id=348 data-nosnippet>348</a>		<span class="kw-2">&amp;</span>[<span class="string">"-C"</span>, Root_Text.as_str(), <span class="string">"rev-parse"</span>, <span class="string">"HEAD"</span>],
 <a href=#349 id=349 data-nosnippet>349</a>		Root,
@@ -357,7 +357,7 @@
 <a href=#357 id=357 data-nosnippet>357</a>		}
 <a href=#358 id=358 data-nosnippet>358</a>	}
 <a href=#359 id=359 data-nosnippet>359</a>
-<a href=#360 id=360 data-nosnippet>360</a>	<span class="kw">if let </span><span class="prelude-val">Ok</span>(Document) = <span class="kw">crate</span>::Codegen::Product::Read::Fn(Root) {
+<a href=#360 id=360 data-nosnippet>360</a>	<span class="kw">if let </span><span class="prelude-val">Ok</span>(Document) = ::Codegen::Product::Read::Fn(Root) {
 <a href=#361 id=361 data-nosnippet>361</a>		<span class="kw">if let </span><span class="prelude-val">Some</span>(Commit) =
 <a href=#362 id=362 data-nosnippet>362</a>			Document.Data.get(<span class="string">"commit"</span>).and_then(serde_json::Value::as_str)
 <a href=#363 id=363 data-nosnippet>363</a>		{
@@ -386,55 +386,54 @@
 <a href=#386 id=386 data-nosnippet>386</a>	<span class="kw">let </span>Cache = Root.join(<span class="string">"Element/SideCar/Cache.json"</span>);
 <a href=#387 id=387 data-nosnippet>387</a>
 <a href=#388 id=388 data-nosnippet>388</a>	<span class="kw">if let </span><span class="prelude-val">Ok</span>(Text) = std::fs::read_to_string(<span class="kw-2">&amp;</span>Cache) {
-<a href=#389 id=389 data-nosnippet>389</a>		<span class="kw">if let </span><span class="prelude-val">Ok</span>(Entries) = <span class="kw">crate</span>::Derive::Runtime::Extract::Fn(
-<a href=#390 id=390 data-nosnippet>390</a>			<span class="kw-2">&amp;</span>Text,
-<a href=#391 id=391 data-nosnippet>391</a>			<span class="kw-2">&amp;</span>Cache.display().to_string(),
-<a href=#392 id=392 data-nosnippet>392</a>		) {
-<a href=#393 id=393 data-nosnippet>393</a>			<span class="kw">if let </span><span class="prelude-val">Ok</span>(Major_Number) = Major.parse::&lt;u32&gt;() {
-<a href=#394 id=394 data-nosnippet>394</a>				<span class="kw">if let </span><span class="prelude-val">Some</span>(Entry) = Entries.iter().find(|Each| {
-<a href=#395 id=395 data-nosnippet>395</a>					Each.Arch == Triple &amp;&amp; Each.Major == Major_Number
-<a href=#396 id=396 data-nosnippet>396</a>				}) {
-<a href=#397 id=397 data-nosnippet>397</a>					<span class="kw">let </span>Version = Entry.Version.trim();
-<a href=#398 id=398 data-nosnippet>398</a>
-<a href=#399 id=399 data-nosnippet>399</a>					<span class="kw">if </span>!Version.is_empty() {
-<a href=#400 id=400 data-nosnippet>400</a>						<span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="kw">match </span>Version.starts_with(<span class="string">'v'</span>) {
-<a href=#401 id=401 data-nosnippet>401</a>							<span class="bool-val">true </span>=&gt; Version.to_string(),
-<a href=#402 id=402 data-nosnippet>402</a>
-<a href=#403 id=403 data-nosnippet>403</a>							<span class="bool-val">false </span>=&gt; <span class="macro">format!</span>(<span class="string">"v{Version}"</span>),
-<a href=#404 id=404 data-nosnippet>404</a>						});
-<a href=#405 id=405 data-nosnippet>405</a>					}
-<a href=#406 id=406 data-nosnippet>406</a>				}
-<a href=#407 id=407 data-nosnippet>407</a>			}
-<a href=#408 id=408 data-nosnippet>408</a>		}
-<a href=#409 id=409 data-nosnippet>409</a>	}
-<a href=#410 id=410 data-nosnippet>410</a>
-<a href=#411 id=411 data-nosnippet>411</a>	<span class="kw">let </span>Program = Executable.display().to_string();
-<a href=#412 id=412 data-nosnippet>412</a>
-<a href=#413 id=413 data-nosnippet>413</a>	<span class="kw">match </span><span class="kw">crate</span>::Runtime::Command::Run::Fn(<span class="kw-2">&amp;</span>Program, <span class="kw-2">&amp;</span>[<span class="string">"--version"</span>], Root) {
-<a href=#414 id=414 data-nosnippet>414</a>		<span class="prelude-val">Ok</span>(Outcome)
-<a href=#415 id=415 data-nosnippet>415</a>			<span class="kw">if </span>Outcome.Code == <span class="number">0 </span>&amp;&amp; !Outcome.Stdout.trim().is_empty() =&gt;
-<a href=#416 id=416 data-nosnippet>416</a>		{
-<a href=#417 id=417 data-nosnippet>417</a>			<span class="prelude-val">Ok</span>(Outcome.Stdout.trim().to_string())
-<a href=#418 id=418 data-nosnippet>418</a>		},
-<a href=#419 id=419 data-nosnippet>419</a>
-<a href=#420 id=420 data-nosnippet>420</a>		<span class="prelude-val">Ok</span>(Outcome) =&gt; {
-<a href=#421 id=421 data-nosnippet>421</a>			<span class="prelude-val">Err</span>(<span class="macro">format!</span>(
-<a href=#422 id=422 data-nosnippet>422</a>				<span class="string">"node executable {} reported no version (exit {})"</span>,
-<a href=#423 id=423 data-nosnippet>423</a>				Executable.display(),
-<a href=#424 id=424 data-nosnippet>424</a>				Outcome.Code
-<a href=#425 id=425 data-nosnippet>425</a>			))
-<a href=#426 id=426 data-nosnippet>426</a>		},
-<a href=#427 id=427 data-nosnippet>427</a>
-<a href=#428 id=428 data-nosnippet>428</a>		<span class="prelude-val">Err</span>(Why) =&gt; {
-<a href=#429 id=429 data-nosnippet>429</a>			<span class="prelude-val">Err</span>(<span class="macro">format!</span>(
-<a href=#430 id=430 data-nosnippet>430</a>				<span class="string">"run node executable {} for its version: {Why}"</span>,
-<a href=#431 id=431 data-nosnippet>431</a>				Executable.display()
-<a href=#432 id=432 data-nosnippet>432</a>			))
-<a href=#433 id=433 data-nosnippet>433</a>		},
-<a href=#434 id=434 data-nosnippet>434</a>	}
-<a href=#435 id=435 data-nosnippet>435</a>}
-<a href=#436 id=436 data-nosnippet>436</a>
-<a href=#437 id=437 data-nosnippet>437</a><span class="kw">use </span>std::{collections::HashMap, path::Path};
-<a href=#438 id=438 data-nosnippet>438</a>
-<a href=#439 id=439 data-nosnippet>439</a><span class="kw">use </span><span class="kw">super</span>::Schema::{Executable_Facts, Node_Facts, Package_Source};
+<a href=#389 id=389 data-nosnippet>389</a>		<span class="kw">if let </span><span class="prelude-val">Ok</span>(Entries) =
+<a href=#390 id=390 data-nosnippet>390</a>			::Derive::Runtime::Extract::Fn(<span class="kw-2">&amp;</span>Text, <span class="kw-2">&amp;</span>Cache.display().to_string())
+<a href=#391 id=391 data-nosnippet>391</a>		{
+<a href=#392 id=392 data-nosnippet>392</a>			<span class="kw">if let </span><span class="prelude-val">Ok</span>(Major_Number) = Major.parse::&lt;u32&gt;() {
+<a href=#393 id=393 data-nosnippet>393</a>				<span class="kw">if let </span><span class="prelude-val">Some</span>(Entry) = Entries.iter().find(|Each| {
+<a href=#394 id=394 data-nosnippet>394</a>					Each.Arch == Triple &amp;&amp; Each.Major == Major_Number
+<a href=#395 id=395 data-nosnippet>395</a>				}) {
+<a href=#396 id=396 data-nosnippet>396</a>					<span class="kw">let </span>Version = Entry.Version.trim();
+<a href=#397 id=397 data-nosnippet>397</a>
+<a href=#398 id=398 data-nosnippet>398</a>					<span class="kw">if </span>!Version.is_empty() {
+<a href=#399 id=399 data-nosnippet>399</a>						<span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="kw">match </span>Version.starts_with(<span class="string">'v'</span>) {
+<a href=#400 id=400 data-nosnippet>400</a>							<span class="bool-val">true </span>=&gt; Version.to_string(),
+<a href=#401 id=401 data-nosnippet>401</a>
+<a href=#402 id=402 data-nosnippet>402</a>							<span class="bool-val">false </span>=&gt; <span class="macro">format!</span>(<span class="string">"v{Version}"</span>),
+<a href=#403 id=403 data-nosnippet>403</a>						});
+<a href=#404 id=404 data-nosnippet>404</a>					}
+<a href=#405 id=405 data-nosnippet>405</a>				}
+<a href=#406 id=406 data-nosnippet>406</a>			}
+<a href=#407 id=407 data-nosnippet>407</a>		}
+<a href=#408 id=408 data-nosnippet>408</a>	}
+<a href=#409 id=409 data-nosnippet>409</a>
+<a href=#410 id=410 data-nosnippet>410</a>	<span class="kw">let </span>Program = Executable.display().to_string();
+<a href=#411 id=411 data-nosnippet>411</a>
+<a href=#412 id=412 data-nosnippet>412</a>	<span class="kw">match </span>::Runtime::Command::Run::Fn(<span class="kw-2">&amp;</span>Program, <span class="kw-2">&amp;</span>[<span class="string">"--version"</span>], Root) {
+<a href=#413 id=413 data-nosnippet>413</a>		<span class="prelude-val">Ok</span>(Outcome)
+<a href=#414 id=414 data-nosnippet>414</a>			<span class="kw">if </span>Outcome.Code == <span class="number">0 </span>&amp;&amp; !Outcome.Stdout.trim().is_empty() =&gt;
+<a href=#415 id=415 data-nosnippet>415</a>		{
+<a href=#416 id=416 data-nosnippet>416</a>			<span class="prelude-val">Ok</span>(Outcome.Stdout.trim().to_string())
+<a href=#417 id=417 data-nosnippet>417</a>		},
+<a href=#418 id=418 data-nosnippet>418</a>
+<a href=#419 id=419 data-nosnippet>419</a>		<span class="prelude-val">Ok</span>(Outcome) =&gt; {
+<a href=#420 id=420 data-nosnippet>420</a>			<span class="prelude-val">Err</span>(<span class="macro">format!</span>(
+<a href=#421 id=421 data-nosnippet>421</a>				<span class="string">"node executable {} reported no version (exit {})"</span>,
+<a href=#422 id=422 data-nosnippet>422</a>				Executable.display(),
+<a href=#423 id=423 data-nosnippet>423</a>				Outcome.Code
+<a href=#424 id=424 data-nosnippet>424</a>			))
+<a href=#425 id=425 data-nosnippet>425</a>		},
+<a href=#426 id=426 data-nosnippet>426</a>
+<a href=#427 id=427 data-nosnippet>427</a>		<span class="prelude-val">Err</span>(Why) =&gt; {
+<a href=#428 id=428 data-nosnippet>428</a>			<span class="prelude-val">Err</span>(<span class="macro">format!</span>(
+<a href=#429 id=429 data-nosnippet>429</a>				<span class="string">"run node executable {} for its version: {Why}"</span>,
+<a href=#430 id=430 data-nosnippet>430</a>				Executable.display()
+<a href=#431 id=431 data-nosnippet>431</a>			))
+<a href=#432 id=432 data-nosnippet>432</a>		},
+<a href=#433 id=433 data-nosnippet>433</a>	}
+<a href=#434 id=434 data-nosnippet>434</a>}
+<a href=#435 id=435 data-nosnippet>435</a>
+<a href=#436 id=436 data-nosnippet>436</a><span class="kw">use </span>std::{collections::HashMap, path::Path};
+<a href=#437 id=437 data-nosnippet>437</a>
+<a href=#438 id=438 data-nosnippet>438</a><span class="kw">use </span><span class="kw">super</span>::Schema::{Executable_Facts, Node_Facts, Package_Source};
 </code></pre></div></section></main></body></html>

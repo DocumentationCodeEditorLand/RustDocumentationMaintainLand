@@ -33,7 +33,7 @@
 <a href=#33 id=33 data-nosnippet>33</a>
 <a href=#34 id=34 data-nosnippet>34</a>	<span class="doccomment">/// The bundle root relative to the Land root.
 <a href=#35 id=35 data-nosnippet>35</a>	</span><span class="attr">#[serde(rename = <span class="string">"outDir"</span>)]
-<a href=#36 id=36 data-nosnippet>36</a>	</span><span class="kw">pub </span>Out_Dir:String,
+<a href=#36 id=36 data-nosnippet>36</a>	</span><span class="kw">pub </span>Out_Directory:String,
 <a href=#37 id=37 data-nosnippet>37</a>
 <a href=#38 id=38 data-nosnippet>38</a>	<span class="doccomment">/// The URL base the manifest and Sky page use.
 <a href=#39 id=39 data-nosnippet>39</a>	</span><span class="attr">#[serde(rename = <span class="string">"baseURL"</span>)]
@@ -70,27 +70,25 @@
 <a href=#70 id=70 data-nosnippet>70</a>};
 <a href=#71 id=71 data-nosnippet>71</a>
 <a href=#72 id=72 data-nosnippet>72</a><span class="kw">use </span>serde::{Deserialize, Serialize};
-<a href=#73 id=73 data-nosnippet>73</a>
-<a href=#74 id=74 data-nosnippet>74</a><span class="kw">use crate</span>::{
-<a href=#75 id=75 data-nosnippet>75</a>	Build::{
-<a href=#76 id=76 data-nosnippet>76</a>		Contract::Decision,
-<a href=#77 id=77 data-nosnippet>77</a>		Transaction::Bundle::{
-<a href=#78 id=78 data-nosnippet>78</a>			Contract::{
-<a href=#79 id=79 data-nosnippet>79</a>				Handoff::Struct <span class="kw">as </span>Handoff,
-<a href=#80 id=80 data-nosnippet>80</a>				ManifestSchema::Const <span class="kw">as </span>MANIFEST_SCHEMA,
-<a href=#81 id=81 data-nosnippet>81</a>				RequestSchema::Const <span class="kw">as </span>REQUEST_SCHEMA,
-<a href=#82 id=82 data-nosnippet>82</a>			},
-<a href=#83 id=83 data-nosnippet>83</a>			Handoff::{
-<a href=#84 id=84 data-nosnippet>84</a>				Cache_Key::Fn <span class="kw">as </span>Cache_Key,
-<a href=#85 id=85 data-nosnippet>85</a>				Ensure::Fn <span class="kw">as </span>Ensure,
-<a href=#86 id=86 data-nosnippet>86</a>				Safe_Relative::Fn <span class="kw">as </span>Safe_Relative,
-<a href=#87 id=87 data-nosnippet>87</a>				Safe_URL_Path::Fn <span class="kw">as </span>Safe_URL_Path,
-<a href=#88 id=88 data-nosnippet>88</a>				Source_Digest::Fn <span class="kw">as </span>Source_Digest,
-<a href=#89 id=89 data-nosnippet>89</a>				Validate_Manifest::Fn <span class="kw">as </span>Validate_Manifest,
-<a href=#90 id=90 data-nosnippet>90</a>			},
-<a href=#91 id=91 data-nosnippet>91</a>		},
-<a href=#92 id=92 data-nosnippet>92</a>	},
-<a href=#93 id=93 data-nosnippet>93</a>	Runtime::Error::{Enum, Result::Type},
-<a href=#94 id=94 data-nosnippet>94</a>};
-<a href=#95 id=95 data-nosnippet>95</a><span class="kw">use </span><span class="self">self</span>::Struct <span class="kw">as </span>Request;
+<a href=#73 id=73 data-nosnippet>73</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#74 id=74 data-nosnippet>74</a>
+<a href=#75 id=75 data-nosnippet>75</a><span class="kw">use </span><span class="kw">crate</span>::Build::{
+<a href=#76 id=76 data-nosnippet>76</a>	Contract::Decision,
+<a href=#77 id=77 data-nosnippet>77</a>	Transaction::Bundle::{
+<a href=#78 id=78 data-nosnippet>78</a>		Contract::{
+<a href=#79 id=79 data-nosnippet>79</a>			Handoff::Struct <span class="kw">as </span>Handoff,
+<a href=#80 id=80 data-nosnippet>80</a>			ManifestSchema::Const <span class="kw">as </span>MANIFEST_SCHEMA,
+<a href=#81 id=81 data-nosnippet>81</a>			RequestSchema::Const <span class="kw">as </span>REQUEST_SCHEMA,
+<a href=#82 id=82 data-nosnippet>82</a>		},
+<a href=#83 id=83 data-nosnippet>83</a>		Handoff::{
+<a href=#84 id=84 data-nosnippet>84</a>			Cache_Key::Fn <span class="kw">as </span>Cache_Key,
+<a href=#85 id=85 data-nosnippet>85</a>			Ensure::Fn <span class="kw">as </span>Ensure,
+<a href=#86 id=86 data-nosnippet>86</a>			Safe_Relative::Fn <span class="kw">as </span>Safe_Relative,
+<a href=#87 id=87 data-nosnippet>87</a>			Safe_URL_Path::Fn <span class="kw">as </span>Safe_URL_Path,
+<a href=#88 id=88 data-nosnippet>88</a>			Source_Digest::Fn <span class="kw">as </span>Source_Digest,
+<a href=#89 id=89 data-nosnippet>89</a>			Validate_Manifest::Fn <span class="kw">as </span>Validate_Manifest,
+<a href=#90 id=90 data-nosnippet>90</a>		},
+<a href=#91 id=91 data-nosnippet>91</a>	},
+<a href=#92 id=92 data-nosnippet>92</a>};
+<a href=#93 id=93 data-nosnippet>93</a><span class="kw">use </span><span class="self">self</span>::Struct <span class="kw">as </span>Request;
 </code></pre></div></section></main></body></html>

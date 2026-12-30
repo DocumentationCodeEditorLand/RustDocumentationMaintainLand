@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Call","Collect","Legacy","Resolve","Rust","Suffix","Target"]};

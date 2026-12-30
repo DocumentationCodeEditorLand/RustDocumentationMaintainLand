@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["ArmLiterals","CountLines","DeclaredLen","Prefixes","UsizeConst","Vocabulary","VocabularyRefs"]};

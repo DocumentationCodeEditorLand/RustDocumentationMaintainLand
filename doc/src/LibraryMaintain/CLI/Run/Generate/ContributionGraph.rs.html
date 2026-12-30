@@ -52,7 +52,7 @@
 <a href=#52 id=52 data-nosnippet>52</a>
 <a href=#53 id=53 data-nosnippet>53</a>		<span class="bool-val">false </span>=&gt; <span class="kw">crate</span>::Facts::Ensure::Auto(<span class="kw-2">&amp;</span>LandRoot),
 <a href=#54 id=54 data-nosnippet>54</a>	}
-<a href=#55 id=55 data-nosnippet>55</a>	.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
+<a href=#55 id=55 data-nosnippet>55</a>	.map_err(::Generator::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
 <a href=#56 id=56 data-nosnippet>56</a>
 <a href=#57 id=57 data-nosnippet>57</a>	<span class="kw">match </span>Operation.unwrap_or(Verb::Enum::Emit) {
 <a href=#58 id=58 data-nosnippet>58</a>		Verb::Enum::Emit =&gt; {
@@ -64,12 +64,12 @@
 <a href=#64 id=64 data-nosnippet>64</a>				<span class="kw-2">&amp;</span>LandRoot,
 <a href=#65 id=65 data-nosnippet>65</a>			)
 <a href=#66 id=66 data-nosnippet>66</a>			.ok_or_else(|| {
-<a href=#67 id=67 data-nosnippet>67</a>				<span class="kw">crate</span>::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
+<a href=#67 id=67 data-nosnippet>67</a>				::Generator::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
 <a href=#68 id=68 data-nosnippet>68</a>					<span class="string">"derivation `{ID}` is not registered"
 <a href=#69 id=69 data-nosnippet>69</a>				</span>))
 <a href=#70 id=70 data-nosnippet>70</a>			})<span class="question-mark">?
 <a href=#71 id=71 data-nosnippet>71</a>			</span>.map_err(|Why| {
-<a href=#72 id=72 data-nosnippet>72</a>				<span class="kw">crate</span>::Runtime::Error::Enum::Refused(Why.to_string())
+<a href=#72 id=72 data-nosnippet>72</a>				::Generator::Runtime::Error::Enum::Refused(Why.to_string())
 <a href=#73 id=73 data-nosnippet>73</a>			})<span class="question-mark">?</span>;
 <a href=#74 id=74 data-nosnippet>74</a>
 <a href=#75 id=75 data-nosnippet>75</a>			<span class="kw">let </span>Changed = Emitted.iter().filter(|Each| Each.Changed).count();
@@ -84,7 +84,7 @@
 <a href=#84 id=84 data-nosnippet>84</a>			</span><span class="kw">let </span>_Read_Only = <span class="kw">crate</span>::Facts::Read_Only::Enter();
 <a href=#85 id=85 data-nosnippet>85</a>
 <a href=#86 id=86 data-nosnippet>86</a>			<span class="kw">crate</span>::ContributionGraph::Gate::Check(<span class="kw-2">&amp;</span>LandRoot)
-<a href=#87 id=87 data-nosnippet>87</a>				.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
+<a href=#87 id=87 data-nosnippet>87</a>				.map_err(::Generator::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
 <a href=#88 id=88 data-nosnippet>88</a>
 <a href=#89 id=89 data-nosnippet>89</a>			<span class="macro">println!</span>(<span class="string">"contribution graph: current"</span>);
 <a href=#90 id=90 data-nosnippet>90</a>		},
@@ -93,5 +93,6 @@
 <a href=#93 id=93 data-nosnippet>93</a>	<span class="prelude-val">Ok</span>(())
 <a href=#94 id=94 data-nosnippet>94</a>}
 <a href=#95 id=95 data-nosnippet>95</a>
-<a href=#96 id=96 data-nosnippet>96</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{Error::Result::Type, Root};
+<a href=#96 id=96 data-nosnippet>96</a><span class="kw">use </span>::Generator::Runtime::Error::Result::Type;
+<a href=#97 id=97 data-nosnippet>97</a><span class="kw">use </span>::Runtime::Root;
 </code></pre></div></section></main></body></html>

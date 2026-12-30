@@ -14,7 +14,7 @@
 <a href=#14 id=14 data-nosnippet>14</a>//! - Does not return an error for a non-zero exit; the failure is text.
 <a href=#15 id=15 data-nosnippet>15</a>
 <a href=#16 id=16 data-nosnippet>16</a>/// Render one seam result as the line a repository verb prints.
-<a href=#17 id=17 data-nosnippet>17</a></span><span class="kw">pub fn </span>Fn(What:<span class="kw-2">&amp;</span>str, Done:<span class="kw-2">&amp;</span><span class="kw">crate</span>::Runtime::Command::Output::Struct) -&gt; String {
+<a href=#17 id=17 data-nosnippet>17</a></span><span class="kw">pub fn </span>Fn(What:<span class="kw-2">&amp;</span>str, Done:<span class="kw-2">&amp;</span>::Runtime::Command::Output::Struct) -&gt; String {
 <a href=#18 id=18 data-nosnippet>18</a>	<span class="kw">if </span>Done.Code == <span class="number">0 </span>{
 <a href=#19 id=19 data-nosnippet>19</a>		<span class="kw">return </span><span class="macro">format!</span>(<span class="string">"{} ok"</span>, What);
 <a href=#20 id=20 data-nosnippet>20</a>	}

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["All_Caps_Improper","Baseline_Relative","Internal_Mappings","Registry_Mappings"],"fn":["Find_Improper","Normalize","Run","Scan","Scan_Text","Valid"],"struct":["Counts"]};
+window.SIDEBAR_ITEMS = {"constant":["Abbreviation_Mappings","Action_Mappings","All_Caps_Improper","Baseline_Relative","Internal_Mappings","Registry_Mappings"],"fn":["Find_Abbreviation","Find_Action","Find_Improper","Normalize","Normalize_Abbreviation","Normalize_Action","Run","Scan","Scan_Text","Valid"],"struct":["Counts"]};

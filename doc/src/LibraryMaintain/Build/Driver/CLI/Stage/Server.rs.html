@@ -305,78 +305,86 @@
 <a href=#305 id=305 data-nosnippet>305</a>
 <a href=#306 id=306 data-nosnippet>306</a>	<span class="kw">let </span>Borrowed:Vec&lt;<span class="kw-2">&amp;</span>str&gt; = Arguments.iter().map(String::as_str).collect();
 <a href=#307 id=307 data-nosnippet>307</a>
-<a href=#308 id=308 data-nosnippet>308</a>	<span class="macro">println!</span>(
-<a href=#309 id=309 data-nosnippet>309</a>		<span class="string">"\nEnsuring Rest binary features [{}] for profile {} ({})"</span>,
-<a href=#310 id=310 data-nosnippet>310</a>		Features.join(<span class="string">","</span>),
-<a href=#311 id=311 data-nosnippet>311</a>		Name,
-<a href=#312 id=312 data-nosnippet>312</a>		<span class="kw">match </span>Release {
-<a href=#313 id=313 data-nosnippet>313</a>			<span class="bool-val">true </span>=&gt; <span class="string">"release"</span>,
-<a href=#314 id=314 data-nosnippet>314</a>
-<a href=#315 id=315 data-nosnippet>315</a>			<span class="bool-val">false </span>=&gt; <span class="string">"debug"</span>,
-<a href=#316 id=316 data-nosnippet>316</a>		}
-<a href=#317 id=317 data-nosnippet>317</a>	);
+<a href=#308 id=308 data-nosnippet>308</a>	<span class="kw">let </span>Jobs = Hosted::Execution::Worker::Cargo_Jobs().to_string();
+<a href=#309 id=309 data-nosnippet>309</a>
+<a href=#310 id=310 data-nosnippet>310</a>	<span class="kw">let </span>Pairs = [(<span class="string">"CARGO_BUILD_JOBS"</span>, Jobs.as_str())];
+<a href=#311 id=311 data-nosnippet>311</a>
+<a href=#312 id=312 data-nosnippet>312</a>	<span class="macro">println!</span>(
+<a href=#313 id=313 data-nosnippet>313</a>		<span class="string">"\nEnsuring Rest binary features [{}] for profile {} ({})"</span>,
+<a href=#314 id=314 data-nosnippet>314</a>		Features.join(<span class="string">","</span>),
+<a href=#315 id=315 data-nosnippet>315</a>		Name,
+<a href=#316 id=316 data-nosnippet>316</a>		<span class="kw">match </span>Release {
+<a href=#317 id=317 data-nosnippet>317</a>			<span class="bool-val">true </span>=&gt; <span class="string">"release"</span>,
 <a href=#318 id=318 data-nosnippet>318</a>
-<a href=#319 id=319 data-nosnippet>319</a>	<span class="kw">let </span>Code =
-<a href=#320 id=320 data-nosnippet>320</a>		<span class="kw">crate</span>::Runtime::Command::Stream::Fn(<span class="string">"cargo"</span>, <span class="kw-2">&amp;</span>Borrowed, Root, <span class="kw-2">&amp;</span>[])
-<a href=#321 id=321 data-nosnippet>321</a>			.map_err(|Cause| {
-<a href=#322 id=322 data-nosnippet>322</a>				Enum::Command(<span class="macro">format!</span>(<span class="string">"Rest build for profile {Name}: {Cause}"</span>))
-<a href=#323 id=323 data-nosnippet>323</a>			})<span class="question-mark">?</span>;
-<a href=#324 id=324 data-nosnippet>324</a>
-<a href=#325 id=325 data-nosnippet>325</a>	<span class="kw">if </span>Code != <span class="number">0 </span>{
-<a href=#326 id=326 data-nosnippet>326</a>		<span class="kw">return </span><span class="prelude-val">Err</span>(Enum::Command(<span class="macro">format!</span>(
-<a href=#327 id=327 data-nosnippet>327</a>			<span class="string">"Rest build for profile {Name} exited {Code}"
-<a href=#328 id=328 data-nosnippet>328</a>		</span>)));
-<a href=#329 id=329 data-nosnippet>329</a>	}
-<a href=#330 id=330 data-nosnippet>330</a>
-<a href=#331 id=331 data-nosnippet>331</a>	<span class="prelude-val">Ok</span>(())
-<a href=#332 id=332 data-nosnippet>332</a>}
-<a href=#333 id=333 data-nosnippet>333</a>
-<a href=#334 id=334 data-nosnippet>334</a><span class="kw">use </span>std::{
-<a href=#335 id=335 data-nosnippet>335</a>	collections::HashMap,
-<a href=#336 id=336 data-nosnippet>336</a>	path::{Path, PathBuf},
-<a href=#337 id=337 data-nosnippet>337</a>};
-<a href=#338 id=338 data-nosnippet>338</a>
-<a href=#339 id=339 data-nosnippet>339</a><span class="kw">use </span>colored::Colorize;
+<a href=#319 id=319 data-nosnippet>319</a>			<span class="bool-val">false </span>=&gt; <span class="string">"debug"</span>,
+<a href=#320 id=320 data-nosnippet>320</a>		}
+<a href=#321 id=321 data-nosnippet>321</a>	);
+<a href=#322 id=322 data-nosnippet>322</a>
+<a href=#323 id=323 data-nosnippet>323</a>	<span class="kw">let </span>Code = ::Runtime::Command::Stream::Measured(
+<a href=#324 id=324 data-nosnippet>324</a>		<span class="string">"Maintain.Cargo"</span>,
+<a href=#325 id=325 data-nosnippet>325</a>		<span class="string">"Element/Maintain/Configuration/Source/Build/Driver/CLI/Stage/Server.rs"</span>,
+<a href=#326 id=326 data-nosnippet>326</a>		<span class="string">"cargo"</span>,
+<a href=#327 id=327 data-nosnippet>327</a>		<span class="kw-2">&amp;</span>Borrowed,
+<a href=#328 id=328 data-nosnippet>328</a>		Root,
+<a href=#329 id=329 data-nosnippet>329</a>		<span class="kw-2">&amp;</span>Pairs,
+<a href=#330 id=330 data-nosnippet>330</a>	)
+<a href=#331 id=331 data-nosnippet>331</a>	.map_err(|Cause| {
+<a href=#332 id=332 data-nosnippet>332</a>		Enum::Command(<span class="macro">format!</span>(<span class="string">"Rest build for profile {Name}: {Cause}"</span>))
+<a href=#333 id=333 data-nosnippet>333</a>	})<span class="question-mark">?</span>;
+<a href=#334 id=334 data-nosnippet>334</a>
+<a href=#335 id=335 data-nosnippet>335</a>	<span class="kw">if </span>Code != <span class="number">0 </span>{
+<a href=#336 id=336 data-nosnippet>336</a>		<span class="kw">return </span><span class="prelude-val">Err</span>(Enum::Command(<span class="macro">format!</span>(
+<a href=#337 id=337 data-nosnippet>337</a>			<span class="string">"Rest build for profile {Name} exited {Code}"
+<a href=#338 id=338 data-nosnippet>338</a>		</span>)));
+<a href=#339 id=339 data-nosnippet>339</a>	}
 <a href=#340 id=340 data-nosnippet>340</a>
-<a href=#341 id=341 data-nosnippet>341</a><span class="kw">use crate</span>::{
-<a href=#342 id=342 data-nosnippet>342</a>	Build::Driver::CLI::{
-<a href=#343 id=343 data-nosnippet>343</a>		Compile::{
-<a href=#344 id=344 data-nosnippet>344</a>			Collect_Rewrite_Sources::Fn <span class="kw">as </span>Collect_Rewrite_Sources,
-<a href=#345 id=345 data-nosnippet>345</a>			Compile_Cocoon::Fn <span class="kw">as </span>Compile_Cocoon,
-<a href=#346 id=346 data-nosnippet>346</a>			Compile_Wind::Fn <span class="kw">as </span>Compile_Wind,
-<a href=#347 id=347 data-nosnippet>347</a>			Rest_Rewrite_Digest::Fn <span class="kw">as </span>Rest_Rewrite_Digest,
-<a href=#348 id=348 data-nosnippet>348</a>			Wind_IPC_Digest::Fn <span class="kw">as </span>Wind_IPC_Digest,
-<a href=#349 id=349 data-nosnippet>349</a>		},
-<a href=#350 id=350 data-nosnippet>350</a>		Environment::{
-<a href=#351 id=351 data-nosnippet>351</a>			Featureless_Defaults::Fn <span class="kw">as </span>Featureless_Defaults,
-<a href=#352 id=352 data-nosnippet>352</a>			Prepare_Embedded_Frontend::Fn <span class="kw">as </span>Prepare_Embedded_Frontend,
-<a href=#353 id=353 data-nosnippet>353</a>			Publish_Environment::Fn <span class="kw">as </span>Publish_Environment,
-<a href=#354 id=354 data-nosnippet>354</a>			Relevant::Fn <span class="kw">as </span>Relevant,
-<a href=#355 id=355 data-nosnippet>355</a>			Web::Fn <span class="kw">as </span>Web,
-<a href=#356 id=356 data-nosnippet>356</a>		},
-<a href=#357 id=357 data-nosnippet>357</a>		Producer::Rest_Producer::Struct <span class="kw">as </span>Rest_Producer,
-<a href=#358 id=358 data-nosnippet>358</a>		Resolve::{
-<a href=#359 id=359 data-nosnippet>359</a>			Build::Fn <span class="kw">as </span>Build,
-<a href=#360 id=360 data-nosnippet>360</a>			Dispatch::Fn <span class="kw">as </span>Dispatch,
-<a href=#361 id=361 data-nosnippet>361</a>			Route_Profiles::Fn <span class="kw">as </span>Route_Profiles,
-<a href=#362 id=362 data-nosnippet>362</a>			Route_Show::Fn <span class="kw">as </span>Route_Show,
-<a href=#363 id=363 data-nosnippet>363</a>			VariantBuild::Fn <span class="kw">as </span>VariantBuild,
-<a href=#364 id=364 data-nosnippet>364</a>		},
-<a href=#365 id=365 data-nosnippet>365</a>		Size::{Dir_Bytes::Fn <span class="kw">as </span>Dir_Bytes, Size::Fn <span class="kw">as </span>Size},
-<a href=#366 id=366 data-nosnippet>366</a>		Stage::{
-<a href=#367 id=367 data-nosnippet>367</a>			Execute::Fn <span class="kw">as </span>Execute,
-<a href=#368 id=368 data-nosnippet>368</a>			Prepare::Fn <span class="kw">as </span>Prepare,
-<a href=#369 id=369 data-nosnippet>369</a>			Stage_Sidecar::Fn <span class="kw">as </span>Stage_Sidecar,
-<a href=#370 id=370 data-nosnippet>370</a>			TauriConfigOverride::Fn <span class="kw">as </span>TauriConfigOverride,
-<a href=#371 id=371 data-nosnippet>371</a>		},
-<a href=#372 id=372 data-nosnippet>372</a>	},
-<a href=#373 id=373 data-nosnippet>373</a>	CLI::Build::{Argument::Struct, Verb::Enum <span class="kw">as </span>Verb},
-<a href=#374 id=374 data-nosnippet>374</a>	Configuration,
-<a href=#375 id=375 data-nosnippet>375</a>	Configuration::Profile::Struct <span class="kw">as </span>Profile,
-<a href=#376 id=376 data-nosnippet>376</a>	Runtime::{
-<a href=#377 id=377 data-nosnippet>377</a>		Command::Stream,
-<a href=#378 id=378 data-nosnippet>378</a>		Error::{Enum, Result::Type},
-<a href=#379 id=379 data-nosnippet>379</a>	},
-<a href=#380 id=380 data-nosnippet>380</a>};
-<a href=#381 id=381 data-nosnippet>381</a><span class="kw">use </span><span class="self">self</span>::Fn <span class="kw">as </span>Server;
+<a href=#341 id=341 data-nosnippet>341</a>	<span class="prelude-val">Ok</span>(())
+<a href=#342 id=342 data-nosnippet>342</a>}
+<a href=#343 id=343 data-nosnippet>343</a>
+<a href=#344 id=344 data-nosnippet>344</a><span class="kw">use </span>std::{
+<a href=#345 id=345 data-nosnippet>345</a>	collections::HashMap,
+<a href=#346 id=346 data-nosnippet>346</a>	path::{Path, PathBuf},
+<a href=#347 id=347 data-nosnippet>347</a>};
+<a href=#348 id=348 data-nosnippet>348</a>
+<a href=#349 id=349 data-nosnippet>349</a><span class="kw">use </span>colored::Colorize;
+<a href=#350 id=350 data-nosnippet>350</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#351 id=351 data-nosnippet>351</a><span class="kw">use </span>::Runtime::Command::Stream;
+<a href=#352 id=352 data-nosnippet>352</a>
+<a href=#353 id=353 data-nosnippet>353</a><span class="kw">use crate</span>::{
+<a href=#354 id=354 data-nosnippet>354</a>	Build::Driver::CLI::{
+<a href=#355 id=355 data-nosnippet>355</a>		Compile::{
+<a href=#356 id=356 data-nosnippet>356</a>			Collect_Rewrite_Sources::Fn <span class="kw">as </span>Collect_Rewrite_Sources,
+<a href=#357 id=357 data-nosnippet>357</a>			Compile_Cocoon::Fn <span class="kw">as </span>Compile_Cocoon,
+<a href=#358 id=358 data-nosnippet>358</a>			Compile_Wind::Fn <span class="kw">as </span>Compile_Wind,
+<a href=#359 id=359 data-nosnippet>359</a>			Rest_Rewrite_Digest::Fn <span class="kw">as </span>Rest_Rewrite_Digest,
+<a href=#360 id=360 data-nosnippet>360</a>			Wind_IPC_Digest::Fn <span class="kw">as </span>Wind_IPC_Digest,
+<a href=#361 id=361 data-nosnippet>361</a>		},
+<a href=#362 id=362 data-nosnippet>362</a>		Environment::{
+<a href=#363 id=363 data-nosnippet>363</a>			Featureless_Defaults::Fn <span class="kw">as </span>Featureless_Defaults,
+<a href=#364 id=364 data-nosnippet>364</a>			Prepare_Embedded_Frontend::Fn <span class="kw">as </span>Prepare_Embedded_Frontend,
+<a href=#365 id=365 data-nosnippet>365</a>			Publish_Environment::Fn <span class="kw">as </span>Publish_Environment,
+<a href=#366 id=366 data-nosnippet>366</a>			Relevant::Fn <span class="kw">as </span>Relevant,
+<a href=#367 id=367 data-nosnippet>367</a>			Web::Fn <span class="kw">as </span>Web,
+<a href=#368 id=368 data-nosnippet>368</a>		},
+<a href=#369 id=369 data-nosnippet>369</a>		Producer::Rest_Producer::Struct <span class="kw">as </span>Rest_Producer,
+<a href=#370 id=370 data-nosnippet>370</a>		Resolve::{
+<a href=#371 id=371 data-nosnippet>371</a>			Build::Fn <span class="kw">as </span>Build,
+<a href=#372 id=372 data-nosnippet>372</a>			Dispatch::Fn <span class="kw">as </span>Dispatch,
+<a href=#373 id=373 data-nosnippet>373</a>			Route_Profiles::Fn <span class="kw">as </span>Route_Profiles,
+<a href=#374 id=374 data-nosnippet>374</a>			Route_Show::Fn <span class="kw">as </span>Route_Show,
+<a href=#375 id=375 data-nosnippet>375</a>			VariantBuild::Fn <span class="kw">as </span>VariantBuild,
+<a href=#376 id=376 data-nosnippet>376</a>		},
+<a href=#377 id=377 data-nosnippet>377</a>		Size::{Dir_Bytes::Fn <span class="kw">as </span>Dir_Bytes, Size::Fn <span class="kw">as </span>Size},
+<a href=#378 id=378 data-nosnippet>378</a>		Stage::{
+<a href=#379 id=379 data-nosnippet>379</a>			Execute::Fn <span class="kw">as </span>Execute,
+<a href=#380 id=380 data-nosnippet>380</a>			Prepare::Fn <span class="kw">as </span>Prepare,
+<a href=#381 id=381 data-nosnippet>381</a>			Stage_Sidecar::Fn <span class="kw">as </span>Stage_Sidecar,
+<a href=#382 id=382 data-nosnippet>382</a>			TauriConfigOverride::Fn <span class="kw">as </span>TauriConfigOverride,
+<a href=#383 id=383 data-nosnippet>383</a>		},
+<a href=#384 id=384 data-nosnippet>384</a>	},
+<a href=#385 id=385 data-nosnippet>385</a>	CLI::Build::{Argument::Struct, Verb::Enum <span class="kw">as </span>Verb},
+<a href=#386 id=386 data-nosnippet>386</a>	Configuration,
+<a href=#387 id=387 data-nosnippet>387</a>	Configuration::Profile::Struct <span class="kw">as </span>Profile,
+<a href=#388 id=388 data-nosnippet>388</a>};
+<a href=#389 id=389 data-nosnippet>389</a><span class="kw">use </span><span class="self">self</span>::Fn <span class="kw">as </span>Server;
 </code></pre></div></section></main></body></html>

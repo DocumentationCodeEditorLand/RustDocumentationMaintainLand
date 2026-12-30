@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Binary_","Coerce","Combine","Construct","Promote","Record","Template_","Unary_"]};

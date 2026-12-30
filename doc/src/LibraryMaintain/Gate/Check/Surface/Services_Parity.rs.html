@@ -19,15 +19,15 @@
 <a href=#19 id=19 data-nosnippet>19</a>/// interface or bag key repeats.
 <a href=#20 id=20 data-nosnippet>20</a></span><span class="kw">pub fn </span>Fn() -&gt; <span class="prelude-ty">Result</span>&lt;(), String&gt; {
 <a href=#21 id=21 data-nosnippet>21</a>	<span class="kw">let </span>LandRoot =
-<a href=#22 id=22 data-nosnippet>22</a>		<span class="kw">crate</span>::Runtime::Root::Fn::Fn().map_err(|Each| Each.to_string())<span class="question-mark">?</span>;
+<a href=#22 id=22 data-nosnippet>22</a>		::Runtime::Root::Fn::Fn().map_err(|Each| Each.to_string())<span class="question-mark">?</span>;
 <a href=#23 id=23 data-nosnippet>23</a>
-<a href=#24 id=24 data-nosnippet>24</a>	<span class="kw">let </span>Manifest = <span class="kw">crate</span>::Codegen::Generator::Services::Record::Manifest::Fn();
+<a href=#24 id=24 data-nosnippet>24</a>	<span class="kw">let </span>Manifest = ::Codegen::Generator::Services::Record::Manifest::Fn();
 <a href=#25 id=25 data-nosnippet>25</a>
 <a href=#26 id=26 data-nosnippet>26</a>	<span class="kw">let </span>(Services, Schemas) =
-<a href=#27 id=27 data-nosnippet>27</a>		<span class="kw">crate</span>::Codegen::Generator::Services::Facts::Fn(<span class="kw-2">&amp;</span>LandRoot)
+<a href=#27 id=27 data-nosnippet>27</a>		::Codegen::Generator::Services::Facts::Fn(<span class="kw-2">&amp;</span>LandRoot)
 <a href=#28 id=28 data-nosnippet>28</a>			.map_err(|Each| Each.to_string())<span class="question-mark">?</span>;
 <a href=#29 id=29 data-nosnippet>29</a>
-<a href=#30 id=30 data-nosnippet>30</a>	<span class="kw">crate</span>::Codegen::Generator::Services::Check::Validate::Fn(
+<a href=#30 id=30 data-nosnippet>30</a>	::Codegen::Generator::Services::Check::Validate::Fn(
 <a href=#31 id=31 data-nosnippet>31</a>		<span class="kw-2">&amp;</span>Manifest, <span class="kw-2">&amp;</span>Services, <span class="kw-2">&amp;</span>Schemas,
 <a href=#32 id=32 data-nosnippet>32</a>	)<span class="question-mark">?</span>;
 <a href=#33 id=33 data-nosnippet>33</a>
@@ -37,9 +37,9 @@
 <a href=#37 id=37 data-nosnippet>37</a>		})<span class="question-mark">?</span>;
 <a href=#38 id=38 data-nosnippet>38</a>
 <a href=#39 id=39 data-nosnippet>39</a>	<span class="kw">let </span>Declared =
-<a href=#40 id=40 data-nosnippet>40</a>		<span class="kw">crate</span>::Codegen::Generator::Services::Inspect::Interfaces::Fn(<span class="kw-2">&amp;</span>Text);
+<a href=#40 id=40 data-nosnippet>40</a>		::Codegen::Generator::Services::Inspect::Interfaces::Fn(<span class="kw-2">&amp;</span>Text);
 <a href=#41 id=41 data-nosnippet>41</a>
-<a href=#42 id=42 data-nosnippet>42</a>	<span class="kw">let </span>Keys = <span class="kw">crate</span>::Codegen::Generator::Services::Inspect::BagKeys::Fn(<span class="kw-2">&amp;</span>Text);
+<a href=#42 id=42 data-nosnippet>42</a>	<span class="kw">let </span>Keys = ::Codegen::Generator::Services::Inspect::BagKeys::Fn(<span class="kw-2">&amp;</span>Text);
 <a href=#43 id=43 data-nosnippet>43</a>
 <a href=#44 id=44 data-nosnippet>44</a>	<span class="kw">let </span><span class="kw-2">mut </span>Manifest_Names:bbtree::unsync::BBTreeMap&lt;<span class="kw-2">&amp;</span>str, usize&gt; =
 <a href=#45 id=45 data-nosnippet>45</a>		bbtree::unsync::BBTreeMap::new();

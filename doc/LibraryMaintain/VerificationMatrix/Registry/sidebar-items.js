@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Gaps","Rows"]};
+window.SIDEBAR_ITEMS = {"fn":["Gaps","Gate_Inputs","Rows"]};

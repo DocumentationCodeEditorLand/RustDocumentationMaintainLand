@@ -5,15 +5,15 @@ here (mechanism: module declarations only).</li>
 </ul>
 <h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
 <ul>
-<li>Nothing at this level: declaration file; <code>Database</code>, <code>Export</code>, <code>Identity</code>,
-<code>Ask</code>, <code>Claim</code>, <code>Dispatch</code>, <code>Duplicate</code>, <code>Ingest</code>, <code>Publish</code>, <code>Round</code>,
-<code>Placement</code>, <code>Pages</code>, <code>Workaround</code>, <code>ReadOnly</code>, <code>Reader</code>, <code>Reconcile</code>,
-<code>Record</code> and <code>Scope</code> own the records and operations.</li>
+<li>Nothing at this level: declaration file; <code>Ask</code>, <code>Claim</code>, <code>Dispatch</code>,
+<code>Duplicate</code>, <code>Ingest</code>, <code>Publish</code>, <code>Round</code>, <code>Placement</code>, <code>Pages</code>,
+<code>Workaround</code>, <code>Reader</code> and <code>Reconcile</code> own the records and operations. The
+lower database, export, read-only, record and scope owners live in the
+<code>Knowledge</code> crate (<code>::Knowledge::&lt;Child&gt;</code>).</li>
 </ul>
 <h3 id="categories"><a class="doc-anchor" href="#categories">§</a>Categories</h3>
 <ul>
-<li><code>Store</code> groups <code>Database</code>, <code>Export</code>, <code>Identity</code>, <code>ReadOnly</code>, <code>Reader</code>,
-<code>Reconcile</code>, <code>Record</code> and <code>Scope</code>.</li>
+<li><code>Store</code> groups <code>Reader</code> and <code>Reconcile</code>.</li>
 <li><code>Flow</code> groups <code>Ask</code>, <code>Claim</code>, <code>Dispatch</code>, <code>Duplicate</code>, <code>Ingest</code> and
 <code>Publish</code>.</li>
 <li><code>Cycle</code> groups <code>Round</code>, <code>Placement</code>, <code>Pages</code> and <code>Workaround</code>.</li>
@@ -21,4 +21,4 @@ here (mechanism: module declarations only).</li>
 <p>All three categories are public and re-exported at this root, so every
 original path (<code>Knowledge::&lt;Child&gt;</code>) remains valid.</p>
 <p>Schema index: <code>Knowledge</code> declares the context’s category routers.</p>
-</div></details><h2 id="reexports" class="section-header">Re-exports<a href="#reexports" class="anchor">§</a></h2><dl class="item-table reexports"><dt><code>pub use <a class="mod" href="Store/index.html" title="mod LibraryMaintain::Knowledge::Store">Store</a>::*;</code></dt><dt><code>pub use <a class="mod" href="Flow/index.html" title="mod LibraryMaintain::Knowledge::Flow">Flow</a>::*;</code></dt><dt><code>pub use <a class="mod" href="Cycle/index.html" title="mod LibraryMaintain::Knowledge::Cycle">Cycle</a>::*;</code></dt></dl><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Cycle/index.html" title="mod LibraryMaintain::Knowledge::Cycle">Cycle</a></dt><dd>Knowledge::Cycle: round automation, placement, pages and workarounds</dd><dt><a class="mod" href="Flow/index.html" title="mod LibraryMaintain::Knowledge::Flow">Flow</a></dt><dd>Knowledge::Flow: claims, dispatch, ingest and publication</dd><dt><a class="mod" href="Store/index.html" title="mod LibraryMaintain::Knowledge::Store">Store</a></dt><dd>Knowledge::Store: database, records, readers and reconciliation</dd></dl></section></div></main></body></html>
+</div></details><h2 id="reexports" class="section-header">Re-exports<a href="#reexports" class="anchor">§</a></h2><dl class="item-table reexports"><dt><code>pub use <a class="mod" href="Store/index.html" title="mod LibraryMaintain::Knowledge::Store">Store</a>::*;</code></dt><dt><code>pub use <a class="mod" href="Flow/index.html" title="mod LibraryMaintain::Knowledge::Flow">Flow</a>::*;</code></dt><dt><code>pub use <a class="mod" href="Cycle/index.html" title="mod LibraryMaintain::Knowledge::Cycle">Cycle</a>::*;</code></dt></dl><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Cycle/index.html" title="mod LibraryMaintain::Knowledge::Cycle">Cycle</a></dt><dd>Knowledge::Cycle: round automation, placement, pages and workarounds</dd><dt><a class="mod" href="Flow/index.html" title="mod LibraryMaintain::Knowledge::Flow">Flow</a></dt><dd>Knowledge::Flow: claims, dispatch, ingest and publication</dd><dt><a class="mod" href="Store/index.html" title="mod LibraryMaintain::Knowledge::Store">Store</a></dt><dd>Knowledge::Store: readers and reconciliation</dd></dl></section></div></main></body></html>

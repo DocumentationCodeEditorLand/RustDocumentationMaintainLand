@@ -33,7 +33,7 @@
 <a href=#33 id=33 data-nosnippet>33</a>
 <a href=#34 id=34 data-nosnippet>34</a>	<span class="kw">let </span>Request_Path = LandRoot.join(<span class="kw-2">&amp;</span>Request_Rel);
 <a href=#35 id=35 data-nosnippet>35</a>
-<a href=#36 id=36 data-nosnippet>36</a>	<span class="kw">let </span>Out_Dir = LandRoot.join(<span class="kw-2">&amp;</span>Out_Rel);
+<a href=#36 id=36 data-nosnippet>36</a>	<span class="kw">let </span>Out_Directory = LandRoot.join(<span class="kw-2">&amp;</span>Out_Rel);
 <a href=#37 id=37 data-nosnippet>37</a>
 <a href=#38 id=38 data-nosnippet>38</a>	<span class="kw">let </span>Source_Digest = Source_Digest(LandRoot)<span class="question-mark">?</span>;
 <a href=#39 id=39 data-nosnippet>39</a>
@@ -52,7 +52,7 @@
 <a href=#52 id=52 data-nosnippet>52</a>
 <a href=#53 id=53 data-nosnippet>53</a>		Mode:Plan.Mode.clone(),
 <a href=#54 id=54 data-nosnippet>54</a>
-<a href=#55 id=55 data-nosnippet>55</a>		Out_Dir:String::from(<span class="string">"Element/Rest/Target/Bundle"</span>),
+<a href=#55 id=55 data-nosnippet>55</a>		Out_Directory:String::from(<span class="string">"Element/Rest/Target/Bundle"</span>),
 <a href=#56 id=56 data-nosnippet>56</a>
 <a href=#57 id=57 data-nosnippet>57</a>		Overlays:Plan.Overlays.clone(),
 <a href=#58 id=58 data-nosnippet>58</a>
@@ -110,7 +110,7 @@
 <a href=#110 id=110 data-nosnippet>110</a>		Out_Rel.as_str(),
 <a href=#111 id=111 data-nosnippet>111</a>	];
 <a href=#112 id=112 data-nosnippet>112</a>
-<a href=#113 id=113 data-nosnippet>113</a>	<span class="kw">let </span>Manifest_Path = Out_Dir.join(<span class="string">"manifest.json"</span>);
+<a href=#113 id=113 data-nosnippet>113</a>	<span class="kw">let </span>Manifest_Path = Out_Directory.join(<span class="string">"manifest.json"</span>);
 <a href=#114 id=114 data-nosnippet>114</a>
 <a href=#115 id=115 data-nosnippet>115</a>	<span class="comment">// With `LAND_REACTOR_BUILD=1`, the bundle cache skips `Rest
 <a href=#116 id=116 data-nosnippet>116</a>	// WorkbenchBundle` when the request fingerprint and the validated manifest
@@ -121,12 +121,12 @@
 <a href=#121 id=121 data-nosnippet>121</a>	</span><span class="kw">let </span>Manifest_Digest = <span class="kw">crate</span>::Build::Transaction::Bundle::Cache::Run::Fn(
 <a href=#122 id=122 data-nosnippet>122</a>		LandRoot,
 <a href=#123 id=123 data-nosnippet>123</a>		<span class="kw-2">&amp;</span>Request,
-<a href=#124 id=124 data-nosnippet>124</a>		<span class="kw-2">&amp;</span>Out_Dir,
+<a href=#124 id=124 data-nosnippet>124</a>		<span class="kw-2">&amp;</span>Out_Directory,
 <a href=#125 id=125 data-nosnippet>125</a>		<span class="kw-2">&amp;</span>Out_Rel,
 <a href=#126 id=126 data-nosnippet>126</a>		<span class="prelude-val">Some</span>(Path::new(<span class="kw-2">&amp;</span>Program)),
 <a href=#127 id=127 data-nosnippet>127</a>		<span class="kw-2">&amp;*</span>Environment,
 <a href=#128 id=128 data-nosnippet>128</a>		|| {
-<a href=#129 id=129 data-nosnippet>129</a>			<span class="kw">let </span>Code = <span class="kw">crate</span>::Runtime::Command::Stream::Fn(
+<a href=#129 id=129 data-nosnippet>129</a>			<span class="kw">let </span>Code = ::Runtime::Command::Stream::Fn(
 <a href=#130 id=130 data-nosnippet>130</a>				<span class="kw-2">&amp;</span>Program, <span class="kw-2">&amp;</span>Args, LandRoot, <span class="kw-2">&amp;</span>Pairs,
 <a href=#131 id=131 data-nosnippet>131</a>			)
 <a href=#132 id=132 data-nosnippet>132</a>			.map_err(|Cause| {
@@ -142,14 +142,14 @@
 <a href=#142 id=142 data-nosnippet>142</a>				)));
 <a href=#143 id=143 data-nosnippet>143</a>			}
 <a href=#144 id=144 data-nosnippet>144</a>
-<a href=#145 id=145 data-nosnippet>145</a>			Validate_Manifest(<span class="kw-2">&amp;</span>Out_Dir, <span class="kw-2">&amp;</span>Manifest_Path, Plan)
+<a href=#145 id=145 data-nosnippet>145</a>			Validate_Manifest(<span class="kw-2">&amp;</span>Out_Directory, <span class="kw-2">&amp;</span>Manifest_Path, Plan)
 <a href=#146 id=146 data-nosnippet>146</a>		},
-<a href=#147 id=147 data-nosnippet>147</a>		|| Validate_Manifest(<span class="kw-2">&amp;</span>Out_Dir, <span class="kw-2">&amp;</span>Manifest_Path, Plan),
+<a href=#147 id=147 data-nosnippet>147</a>		|| Validate_Manifest(<span class="kw-2">&amp;</span>Out_Directory, <span class="kw-2">&amp;</span>Manifest_Path, Plan),
 <a href=#148 id=148 data-nosnippet>148</a>	)<span class="question-mark">?</span>;
 <a href=#149 id=149 data-nosnippet>149</a>
 <a href=#150 id=150 data-nosnippet>150</a>	<span class="kw">let </span>Manifest_Text = Manifest_Path.to_string_lossy().into_owned();
 <a href=#151 id=151 data-nosnippet>151</a>
-<a href=#152 id=152 data-nosnippet>152</a>	<span class="kw">let </span>Dir_Text = Out_Dir.to_string_lossy().into_owned();
+<a href=#152 id=152 data-nosnippet>152</a>	<span class="kw">let </span>Dir_Text = Out_Directory.to_string_lossy().into_owned();
 <a href=#153 id=153 data-nosnippet>153</a>
 <a href=#154 id=154 data-nosnippet>154</a>	<span class="kw">let </span>Request_Text = Request_Path.to_string_lossy().into_owned();
 <a href=#155 id=155 data-nosnippet>155</a>
@@ -189,7 +189,7 @@
 <a href=#189 id=189 data-nosnippet>189</a>
 <a href=#190 id=190 data-nosnippet>190</a>		Cache_Key:Request.Cache_Key,
 <a href=#191 id=191 data-nosnippet>191</a>
-<a href=#192 id=192 data-nosnippet>192</a>		Dir:Out_Dir,
+<a href=#192 id=192 data-nosnippet>192</a>		Dir:Out_Directory,
 <a href=#193 id=193 data-nosnippet>193</a>
 <a href=#194 id=194 data-nosnippet>194</a>		Manifest:Manifest_Path,
 <a href=#195 id=195 data-nosnippet>195</a>
@@ -209,27 +209,25 @@
 <a href=#209 id=209 data-nosnippet>209</a>};
 <a href=#210 id=210 data-nosnippet>210</a>
 <a href=#211 id=211 data-nosnippet>211</a><span class="kw">use </span>serde::{Deserialize, Serialize};
-<a href=#212 id=212 data-nosnippet>212</a>
-<a href=#213 id=213 data-nosnippet>213</a><span class="kw">use crate</span>::{
-<a href=#214 id=214 data-nosnippet>214</a>	Build::{
-<a href=#215 id=215 data-nosnippet>215</a>		Contract::Decision,
-<a href=#216 id=216 data-nosnippet>216</a>		Transaction::Bundle::{
-<a href=#217 id=217 data-nosnippet>217</a>			Contract::{
-<a href=#218 id=218 data-nosnippet>218</a>				Handoff::Struct <span class="kw">as </span>Handoff,
-<a href=#219 id=219 data-nosnippet>219</a>				ManifestSchema::Const <span class="kw">as </span>MANIFEST_SCHEMA,
-<a href=#220 id=220 data-nosnippet>220</a>				Request::Struct <span class="kw">as </span>Request,
-<a href=#221 id=221 data-nosnippet>221</a>				RequestSchema::Const <span class="kw">as </span>REQUEST_SCHEMA,
-<a href=#222 id=222 data-nosnippet>222</a>			},
-<a href=#223 id=223 data-nosnippet>223</a>			Handoff::{
-<a href=#224 id=224 data-nosnippet>224</a>				Cache_Key::Fn <span class="kw">as </span>Cache_Key,
-<a href=#225 id=225 data-nosnippet>225</a>				Safe_Relative::Fn <span class="kw">as </span>Safe_Relative,
-<a href=#226 id=226 data-nosnippet>226</a>				Safe_URL_Path::Fn <span class="kw">as </span>Safe_URL_Path,
-<a href=#227 id=227 data-nosnippet>227</a>				Source_Digest::Fn <span class="kw">as </span>Source_Digest,
-<a href=#228 id=228 data-nosnippet>228</a>				Validate_Manifest::Fn <span class="kw">as </span>Validate_Manifest,
-<a href=#229 id=229 data-nosnippet>229</a>			},
-<a href=#230 id=230 data-nosnippet>230</a>		},
-<a href=#231 id=231 data-nosnippet>231</a>	},
-<a href=#232 id=232 data-nosnippet>232</a>	Runtime::Error::{Enum, Result::Type},
-<a href=#233 id=233 data-nosnippet>233</a>};
-<a href=#234 id=234 data-nosnippet>234</a><span class="kw">use </span><span class="self">self</span>::Fn <span class="kw">as </span>Ensure;
+<a href=#212 id=212 data-nosnippet>212</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#213 id=213 data-nosnippet>213</a>
+<a href=#214 id=214 data-nosnippet>214</a><span class="kw">use </span><span class="kw">crate</span>::Build::{
+<a href=#215 id=215 data-nosnippet>215</a>	Contract::Decision,
+<a href=#216 id=216 data-nosnippet>216</a>	Transaction::Bundle::{
+<a href=#217 id=217 data-nosnippet>217</a>		Contract::{
+<a href=#218 id=218 data-nosnippet>218</a>			Handoff::Struct <span class="kw">as </span>Handoff,
+<a href=#219 id=219 data-nosnippet>219</a>			ManifestSchema::Const <span class="kw">as </span>MANIFEST_SCHEMA,
+<a href=#220 id=220 data-nosnippet>220</a>			Request::Struct <span class="kw">as </span>Request,
+<a href=#221 id=221 data-nosnippet>221</a>			RequestSchema::Const <span class="kw">as </span>REQUEST_SCHEMA,
+<a href=#222 id=222 data-nosnippet>222</a>		},
+<a href=#223 id=223 data-nosnippet>223</a>		Handoff::{
+<a href=#224 id=224 data-nosnippet>224</a>			Cache_Key::Fn <span class="kw">as </span>Cache_Key,
+<a href=#225 id=225 data-nosnippet>225</a>			Safe_Relative::Fn <span class="kw">as </span>Safe_Relative,
+<a href=#226 id=226 data-nosnippet>226</a>			Safe_URL_Path::Fn <span class="kw">as </span>Safe_URL_Path,
+<a href=#227 id=227 data-nosnippet>227</a>			Source_Digest::Fn <span class="kw">as </span>Source_Digest,
+<a href=#228 id=228 data-nosnippet>228</a>			Validate_Manifest::Fn <span class="kw">as </span>Validate_Manifest,
+<a href=#229 id=229 data-nosnippet>229</a>		},
+<a href=#230 id=230 data-nosnippet>230</a>	},
+<a href=#231 id=231 data-nosnippet>231</a>};
+<a href=#232 id=232 data-nosnippet>232</a><span class="kw">use </span><span class="self">self</span>::Fn <span class="kw">as </span>Ensure;
 </code></pre></div></section></main></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Performance::Trace: extract benchmark samples from existing trace owners"><title>LibraryMaintain::Performance::Trace - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Trace</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Trace</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#performancetrace-extract-benchmark-samples-from-existing-trace-owners" title="Performance::Trace: extract benchmark samples from existing trace owners">Performance::Trace: extract benchmark samples from existing trace owners</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Performance</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">LibraryMaintain</a>::<wbr><a href="../index.html">Performance</a></div><h1>Module <span>Trace</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/LibraryMaintain/Performance/Trace.rs.html#1-601">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="performancetrace-extract-benchmark-samples-from-existing-trace-owners"><a class="doc-anchor" href="#performancetrace-extract-benchmark-samples-from-existing-trace-owners">§</a>Performance::Trace: extract benchmark samples from existing trace owners</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li><code>Collect(Root, Row, Path) -&gt; Result&lt;Vec&lt;u64&gt;, String&gt;</code>: extracts sample
+values for one <code>Catalog</code> row from the existing owner named by its source:
+<ul>
+<li><code>Hosted::Stage</code> trace JSONL (<code>Read_Trace</code>): total stage wall time or
+maximum recorded peak memory;</li>
+<li><code>Test::Scenario::Report</code> report: durations of steps whose ID equals or
+extends <code>Prefix</code> (passing reports only);</li>
+<li>extension-host log through <code>Test::Scenario::Log::Segment</code>: maximum
+activation latency from the host start timestamp, or the maximum latency
+of activations whose activation event equals one named event (the <code>*</code>
+startup burst);</li>
+<li>Mountain development log: <code>Startup ready in &lt;N&gt;ms</code> lines;</li>
+<li>size owner (<code>crate::Ownership::Size::Collect::Report</code>): bytes summed
+over the requested category labels;</li>
+<li>OTLP trace payloads (the JSON bodies the existing Mountain/Cocoon
+<code>otel_span!</code>/<code>otel_event!</code> hooks post to <code>/v1/traces</code>): duration of
+every span named <code>Name</code>, or the milliseconds between a <code>From</code> and a <code>To</code>
+timestamp (a wire name or a <code>mountain:lifecycle:phase</code> event selected by
+its generated <code>lifecycle.phase</code> attribute).</li>
+</ul>
+</li>
+<li><code>MUST</code> return <code>Err</code> when a source is missing, malformed, has no matching
+records or lacks the requested measurement; never invent a zero sample.</li>
+<li><code>MUST</code> reuse existing parsers: <code>Hosted::Stage::Read_Trace</code>,
+<code>Test::Scenario::Report</code> serde model and <code>Test::Scenario::Log::Segment</code>.
+OTLP payloads are read through <code>serde_json</code> only (one or more concatenated
+<code>resourceSpans</code> documents per file) and the lifecycle phase event name and
+attribute key come from the generated
+<code>Common::Generated::TelemetrySchema</code>.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Reads trace files only; never runs builds, launches apps or writes traces.</li>
+<li>Stage total wall is the sum of recorded stage wall milliseconds (the same
+stage set must be compared); it is not a separate build stopwatch.</li>
+</ul>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Collect.html" title="fn LibraryMaintain::Performance::Trace::Collect">Collect</a></dt><dd>Extract sample values for one benchmark row.</dd></dl></section></div></main></body></html>

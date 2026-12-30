@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["ChannelServer","HandlerRegistry","Reverse","VineProto","VineRPC","WaterRPC","WaterRoute"]};

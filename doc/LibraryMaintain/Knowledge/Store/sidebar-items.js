@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Database","Export","Identity","ReadOnly","Reader","Reconcile","Record","Scope"]};
+window.SIDEBAR_ITEMS = {"mod":["Reader","Reconcile"]};

@@ -12,8 +12,8 @@ and <code>Overlays</code> (the <code>.env.Land.*</code> overlays the profile loa
 <li><code>For_Overlay(LandRoot, Overlay) -&gt; Option&lt;Overlay_Row&gt;</code>: maps every
 <code>.env.Land.*</code> overlay to its implied preset row (<code>Bundled</code> -&gt; Bundled) or
 a tier-only row (<code>Preset: None</code>) - every overlay is preserved.</li>
-<li><code>Env_Pairs(&amp;Route_Row)</code> returns the env the build receives: <code>LandRoute</code>,
-<code>LandPreset</code>, <code>Variant</code>, <code>Pack</code>, <code>Boot</code>, <code>Product</code>.</li>
+<li><code>Environment_Pairs(&amp;Route_Row)</code> returns the env the build receives:
+<code>LandRoute</code>, <code>LandPreset</code>, <code>Variant</code>, <code>Pack</code>, <code>Boot</code>, <code>Product</code>.</li>
 <li><code>Output::Features</code> returns the real Cargo route gates a preset selects
 (plus <code>DevLog</code> for debug route profiles); the build script uses it only as
 a fallback when no real route feature is active.</li>

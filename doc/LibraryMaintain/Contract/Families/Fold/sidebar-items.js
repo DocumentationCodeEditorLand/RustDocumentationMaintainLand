@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Fold","Inputs","Types","Validate"],"struct":["Report"]};

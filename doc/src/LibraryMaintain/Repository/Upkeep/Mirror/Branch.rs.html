@@ -145,7 +145,7 @@
 <a href=#145 id=145 data-nosnippet>145</a>		Word::Done,
 <a href=#146 id=146 data-nosnippet>146</a>		<span class="kw-2">&amp;</span>[
 <a href=#147 id=147 data-nosnippet>147</a>			<span class="kw-2">&amp;</span>Moved.to_string(),
-<a href=#148 id=148 data-nosnippet>148</a>			<span class="kw">crate</span>::Runtime::Report::Phase::Fn(DryRun, <span class="string">"to move"</span>, <span class="string">"moved"</span>),
+<a href=#148 id=148 data-nosnippet>148</a>			::Runtime::Report::Phase::Fn(DryRun, <span class="string">"to move"</span>, <span class="string">"moved"</span>),
 <a href=#149 id=149 data-nosnippet>149</a>			<span class="kw-2">&amp;</span>Already.to_string(),
 <a href=#150 id=150 data-nosnippet>150</a>			<span class="string">"already"</span>,
 <a href=#151 id=151 data-nosnippet>151</a>			<span class="kw-2">&amp;</span>Refused.to_string(),
@@ -159,9 +159,6 @@
 <a href=#159 id=159 data-nosnippet>159</a><span class="kw">use </span>std::path::Path;
 <a href=#160 id=160 data-nosnippet>160</a>
 <a href=#161 id=161 data-nosnippet>161</a><span class="kw">use </span>Evidential::Record::Word::Enum::Enum <span class="kw">as </span>Word;
-<a href=#162 id=162 data-nosnippet>162</a>
-<a href=#163 id=163 data-nosnippet>163</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{
-<a href=#164 id=164 data-nosnippet>164</a>	Error::{Enum, Result::Type},
-<a href=#165 id=165 data-nosnippet>165</a>	Report,
-<a href=#166 id=166 data-nosnippet>166</a>};
+<a href=#162 id=162 data-nosnippet>162</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#163 id=163 data-nosnippet>163</a><span class="kw">use </span>::Runtime::Report;
 </code></pre></div></section></main></body></html>

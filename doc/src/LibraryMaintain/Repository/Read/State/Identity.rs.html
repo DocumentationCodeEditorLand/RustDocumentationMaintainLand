@@ -149,7 +149,7 @@
 <a href=#149 id=149 data-nosnippet>149</a>						<span class="kw-2">&amp;</span>Target.Name,
 <a href=#150 id=150 data-nosnippet>150</a>						<span class="kw-2">&amp;</span>Key,
 <a href=#151 id=151 data-nosnippet>151</a>						<span class="kw-2">&amp;</span>Value,
-<a href=#152 id=152 data-nosnippet>152</a>						<span class="kw">crate</span>::Runtime::Report::Phase::Fn(
+<a href=#152 id=152 data-nosnippet>152</a>						::Runtime::Report::Phase::Fn(
 <a href=#153 id=153 data-nosnippet>153</a>							DryRun,
 <a href=#154 id=154 data-nosnippet>154</a>							<span class="string">"would cache"</span>,
 <a href=#155 id=155 data-nosnippet>155</a>							<span class="string">"cached"</span>,
@@ -177,7 +177,7 @@
 <a href=#177 id=177 data-nosnippet>177</a>		Word::Done,
 <a href=#178 id=178 data-nosnippet>178</a>		<span class="kw-2">&amp;</span>[
 <a href=#179 id=179 data-nosnippet>179</a>			<span class="kw-2">&amp;</span>Written.to_string(),
-<a href=#180 id=180 data-nosnippet>180</a>			<span class="kw">crate</span>::Runtime::Report::Phase::Fn(DryRun, <span class="string">"to cache"</span>, <span class="string">"cached"</span>),
+<a href=#180 id=180 data-nosnippet>180</a>			::Runtime::Report::Phase::Fn(DryRun, <span class="string">"to cache"</span>, <span class="string">"cached"</span>),
 <a href=#181 id=181 data-nosnippet>181</a>			<span class="kw-2">&amp;</span>Clean.to_string(),
 <a href=#182 id=182 data-nosnippet>182</a>			<span class="string">"already"</span>,
 <a href=#183 id=183 data-nosnippet>183</a>			<span class="kw-2">&amp;</span>Unknown.to_string(),
@@ -191,9 +191,6 @@
 <a href=#191 id=191 data-nosnippet>191</a><span class="kw">use </span>std::path::Path;
 <a href=#192 id=192 data-nosnippet>192</a>
 <a href=#193 id=193 data-nosnippet>193</a><span class="kw">use </span>Evidential::Record::Word::Enum::Enum <span class="kw">as </span>Word;
-<a href=#194 id=194 data-nosnippet>194</a>
-<a href=#195 id=195 data-nosnippet>195</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{
-<a href=#196 id=196 data-nosnippet>196</a>	Error::{Enum, Result::Type},
-<a href=#197 id=197 data-nosnippet>197</a>	Report,
-<a href=#198 id=198 data-nosnippet>198</a>};
+<a href=#194 id=194 data-nosnippet>194</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#195 id=195 data-nosnippet>195</a><span class="kw">use </span>::Runtime::Report;
 </code></pre></div></section></main></body></html>

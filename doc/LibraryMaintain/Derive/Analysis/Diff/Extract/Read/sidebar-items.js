@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Declarations","Extractor","Form","Members","Statement","Unwrap"]};

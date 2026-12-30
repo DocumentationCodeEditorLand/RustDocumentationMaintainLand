@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Digest_Row","Entry","Manifest"]};

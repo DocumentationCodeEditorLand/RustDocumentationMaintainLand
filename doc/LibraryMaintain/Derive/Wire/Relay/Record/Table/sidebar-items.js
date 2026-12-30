@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Extractor","Fn","ReadDeclaration","ReadSet","ReadTable"],"struct":["Struct"]};

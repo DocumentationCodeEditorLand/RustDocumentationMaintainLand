@@ -3,10 +3,10 @@
 <a href=#3 id=3 data-nosnippet>3</a>/// Generate or verify the build manual for every profile, flavor, shell and
 <a href=#4 id=4 data-nosnippet>4</a>/// icon.
 <a href=#5 id=5 data-nosnippet>5</a></span><span class="kw">pub fn </span>Fn(DryRun:bool, Check:bool) -&gt; Type&lt;()&gt; {
-<a href=#6 id=6 data-nosnippet>6</a>	<span class="kw">if </span>Check
-<a href=#7 id=7 data-nosnippet>7</a>		&amp;&amp; <span class="kw">crate</span>::Manual::Run::Fn(<span class="kw-2">&amp;</span>Root::Fn::Fn()<span class="question-mark">?</span>, DryRun, Check)
-<a href=#8 id=8 data-nosnippet>8</a>			.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Refused)<span class="question-mark">?
-<a href=#9 id=9 data-nosnippet>9</a>	</span>{
+<a href=#6 id=6 data-nosnippet>6</a>	<span class="kw">let </span>Changed = <span class="kw">crate</span>::Manual::Run::Fn(<span class="kw-2">&amp;</span>Root::Fn::Fn()<span class="question-mark">?</span>, DryRun, Check)
+<a href=#7 id=7 data-nosnippet>7</a>		.map_err(::Generator::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
+<a href=#8 id=8 data-nosnippet>8</a>
+<a href=#9 id=9 data-nosnippet>9</a>	<span class="kw">if </span>Check &amp;&amp; Changed {
 <a href=#10 id=10 data-nosnippet>10</a>		<span class="macro">eprintln!</span>(
 <a href=#11 id=11 data-nosnippet>11</a>			<span class="string">"manual: Documentation/Manual is not what the build tables render"
 <a href=#12 id=12 data-nosnippet>12</a>		</span>);
@@ -17,5 +17,6 @@
 <a href=#17 id=17 data-nosnippet>17</a>	<span class="prelude-val">Ok</span>(())
 <a href=#18 id=18 data-nosnippet>18</a>}
 <a href=#19 id=19 data-nosnippet>19</a>
-<a href=#20 id=20 data-nosnippet>20</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{Error::Result::Type, Root};
+<a href=#20 id=20 data-nosnippet>20</a><span class="kw">use </span>::Generator::Runtime::Error::Result::Type;
+<a href=#21 id=21 data-nosnippet>21</a><span class="kw">use </span>::Runtime::Root;
 </code></pre></div></section></main></body></html>

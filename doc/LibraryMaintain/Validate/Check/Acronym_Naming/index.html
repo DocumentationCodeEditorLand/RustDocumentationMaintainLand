@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validate::Check::Acronym_Naming: ratchet new non-canonical acronym words"><title>LibraryMaintain::Validate::Check::Acronym_Naming - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Acronym_Naming</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Acronym_<wbr>Naming</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#validatecheckacronym_naming-ratchet-new-non-canonical-acronym-words" title="Validate::Check::Acronym_Naming: ratchet new non-canonical acronym words">Validate::Check::Acronym_Naming: ratchet new non-canonical acronym words</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Validate::<wbr>Check</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Validate</a>::<wbr><a href="../index.html">Check</a></div><h1>Module <span>Acronym_<wbr>Naming</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Validate/Check/Acronym_Naming.rs.html#1-606">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="validatecheckacronym_naming-ratchet-new-non-canonical-acronym-words"><a class="doc-anchor" href="#validatecheckacronym_naming-ratchet-new-non-canonical-acronym-words">§</a>Validate::Check::Acronym_Naming: ratchet new non-canonical acronym words</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validate::Check::Acronym_Naming: ratchet non-canonical acronym, abbreviation and action names"><title>LibraryMaintain::Validate::Check::Acronym_Naming - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Acronym_Naming</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Acronym_<wbr>Naming</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#validatecheckacronym_naming-ratchet-non-canonical-acronym-abbreviation-and-action-names" title="Validate::Check::Acronym_Naming: ratchet non-canonical acronym, abbreviation and action names">Validate::Check::Acronym_Naming: ratchet non-canonical acronym, abbreviation and action names</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Validate::<wbr>Check</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">LibraryMaintain</a>::<wbr><a href="../../index.html">Validate</a>::<wbr><a href="../index.html">Check</a></div><h1>Module <span>Acronym_<wbr>Naming</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/LibraryMaintain/Validate/Check/Acronym_Naming.rs.html#1-1369">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="validatecheckacronym_naming-ratchet-non-canonical-acronym-abbreviation-and-action-names"><a class="doc-anchor" href="#validatecheckacronym_naming-ratchet-non-canonical-acronym-abbreviation-and-action-names">§</a>Validate::Check::Acronym_Naming: ratchet non-canonical acronym, abbreviation and action names</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
 <ul>
 <li>First-party identifiers, file stems and directory names MUST use canonical
 acronym casing: <code>JSON</code>, <code>HTTP</code>, <code>ID</code>/<code>IDs</code>, <code>URL</code>, <code>URI</code>, <code>API</code>, <code>DTO</code>,
@@ -7,43 +7,100 @@ acronym casing: <code>JSON</code>, <code>HTTP</code>, <code>ID</code>/<code>IDs<
 baseline in
 <code>Substrate/Store/Source/Build/Emit/Command_Registry/Acronym.rs</code> plus the
 internal tokens listed below).</li>
-<li>Boundary rules mirror <code>Command_Registry::Acronym::Valid</code>: a mixed-case
-token matches at the end of an identifier or before <code>_</code>, <code>.</code>, an ASCII
-digit or an ASCII uppercase letter; a plural <code>s</code> is accepted only before a
-boundary; <code>Os</code> at the end is not matched after an uppercase letter.</li>
-<li>The baseline is a vocabulary, not a count: <code>Words</code> lists the legacy
-non-canonical identifier words already present when the ratchet was
-seeded. Legacy words stay allowed (reusing them is not new debt); a word
-that is not in the baseline is reported as a <code>Warning</code> with its canonical
-replacement and up to six sample locations.</li>
-<li>SCREAMING_SNAKE_CASE names (environment-variable style, including
-<code>OTEL_*</code>, <code>VSCODE_*</code>, <code>GITHUB_*</code> and <code>__LAND_*</code>) are preserved verbatim
-and never reported. Product names (<code>Rest</code>, <code>Vine</code>, <code>Tauri</code>, <code>Sky</code>, …)
-are not acronyms and never match.</li>
+<li>First-party identifiers, file stems and directory names MUST use full
+words instead of abbreviations: <code>Environment</code>, <code>Configuration</code>,
+<code>Argument</code>, <code>Command</code>, <code>Directory</code>, <code>Package</code>, <code>Repository</code>, <code>Source</code>,
+<code>Destination</code>, <code>Message</code>, <code>Request</code>, <code>Response</code>, <code>Error</code> and <code>Function</code>.
+<code>Abbreviation_Mappings</code> owns the boundary-aware replacement table,
+including plural forms (<code>Dirs</code> -&gt; <code>Directories</code>, <code>Repos</code> -&gt;
+<code>Repositories</code>). A token matches when it ends at the end of the identifier
+or before <code>_</code>, <code>.</code>, an ASCII digit or an ASCII uppercase letter, so
+<code>Config</code> matches <code>BuildConfig</code> but never <code>Configuration</code>.</li>
+<li>New first-party actions MUST use present-tense action verbs instead of
+past participles, gerunds or agent nouns: <code>Parse</code>, <code>Validate</code>, <code>Render</code>,
+<code>Resolve</code>, <code>Build</code>, <code>Read</code>, <code>Write</code>, <code>Collect</code>, <code>Normalize</code>, <code>Convert</code>.
+<code>Action_Mappings</code> owns the boundary-aware replacement table
+(<code>Parser</code>/<code>Parsing</code>/<code>Parsed</code> -&gt; <code>Parse</code>, <code>Validator</code>/<code>Validation</code>/
+<code>Validated</code> -&gt; <code>Validate</code>, <code>Renderer</code>/<code>Rendering</code>/<code>Rendered</code> -&gt; <code>Render</code>,
+and the matching rows for Resolve, Build, Read, Write, Collect, Normalize
+and Convert).</li>
+<li>Boundary rules for acronyms mirror <code>Command_Registry::Acronym::Valid</code>: a
+mixed-case token matches at the end of an identifier or before <code>_</code>, <code>.</code>,
+an ASCII digit or an ASCII uppercase letter; a plural <code>s</code> is accepted only
+before a boundary; <code>Os</code> at the end is not matched after an uppercase
+letter. Full-word and action tokens use the same end boundary.</li>
+<li>Language and standard-library identifiers whose spelling is external
+(<code>Err</code>, <code>Fn</code>, <code>FnMut</code>, <code>FnOnce</code>) are preserved and never reported;
+SCREAMING_SNAKE_CASE names (environment-variable style, including
+<code>OTEL_*</code>, <code>VSCODE_*</code>, <code>GITHUB_*</code> and <code>__LAND_*</code>) are preserved verbatim.
+Product names (<code>Rest</code>, <code>Vine</code>, <code>Tauri</code>, <code>Sky</code>, …) are not acronyms and
+never match.</li>
+<li>Observability wire identifiers are preserved by construction rather than
+by baseline entries: telemetry event ids and OTel/1DS names are string
+literals (never scanned), and renderer-injected <code>__LAND_GRPC_*</code> globals
+are SCREAMING_SNAKE_CASE <code>__LAND_*</code> names skipped by
+<code>Is_Environment_Style</code>. Their generated Rust/TS variant identifiers and
+property constants are scanned and must follow this standard.</li>
+<li>Generator-emitted names are covered: <code>Generated</code>/<code>generated</code> output
+directories are scanned by a second pass with the same lexer and rules,
+recorded in their own baseline families so upstream-generated legacy names
+stay explicit and new generator output cannot introduce non-canonical
+first-party names.</li>
 <li>Only identifiers outside comments and string literals are scanned, so
 upstream wire strings, documentation prose and test fixture text cannot
-create findings. Upstream-ported trees (<code>Element/Mountain/Configuration/ Source/VSCode/**</code>), generated directories (<code>Generated</code>, <code>.config</code>), build
-output (<code>Target</code>, <code>dist</code>, <code>node_modules</code>), vendored code (<code>TestHarness</code>,
-<code>vendor</code>, <code>Dependency</code>) and docs are not scanned.</li>
+create findings. Upstream-ported trees (<code>Element/Mountain/Configuration/ Source/VSCode/**</code>), generated rustdoc (<code>Documentation</code>), build output
+(<code>Target</code>, <code>dist</code>, <code>node_modules</code>), vendored code (<code>TestHarness</code>,
+<code>vendor</code>, <code>Dependency</code>) and fixtures are not scanned.</li>
+<li>First-party Rust source MUST NOT contain a <code>:::</code> token outside comments,
+string, char and raw-string literals: <code>rustfmt.toml</code>’s
+<code>space_after_colon = false</code> collapses <code>Field: ::Crate::Path</code> into invalid
+<code>Field:::Crate::Path</code>. Every hit is an <code>Error</code> naming its <code>file:line</code>; it
+is never ratcheted.</li>
+<li>The baseline is an explicit <strong>removal-only</strong> vocabulary (Schema 2):
+<code>Words</code> (acronym casing), <code>Abbreviations</code> (full words), <code>Action_Names</code>
+(present-tense action verbs), and <code>Generated_Words</code>,
+<code>Generated_Abbreviations</code>, <code>Generated_Action_Names</code> for generator output.
+Legacy entries stay allowed; a finding absent from its baseline family is
+reported as a <code>Warning</code> with its suggested replacement and up to six
+sample locations. <code>--UpdateBaseline</code> only removes entries that no longer
+occur; it never adds a new finding. New debt MUST be renamed, or its
+external/upstream provenance documented in this module and the vocabulary
+reviewed explicitly.</li>
 <li>Baseline update: <code>Maintain Validate --Only acronym-naming --UpdateBaseline</code> writes <code>Element/Maintain/Configuration/Validate/ Baseline/acronym-naming.json</code>. The validator is read-only otherwise.</li>
-<li><code>MUST</code> report every new word, not stop at the first (mechanism: one
-<code>BTreeMap</code> of words, then one report row per new word in sorted order).</li>
+<li><code>MUST</code> report every new finding, not stop at the first (mechanism: one
+<code>BTreeMap</code> per family, then one report row per new word in sorted order).</li>
 </ul>
 <h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
 <ul>
 <li>The scan is a lightweight lexer, not a full parser: identifiers inside
 TypeScript template-literal interpolations and JavaScript regular
 expression literals are skipped, and non-ASCII identifiers are ignored.</li>
+<li>Lowercase words and lowercase snake_case segments (<code>config_path</code>,
+<code>read_dir</code>, <code>std::env</code>) are not matched: they overlap language and library
+names such as <code>map_err</code> and <code>read_dir</code>. New lowercase first-party
+identifiers remain governed by review.</li>
+<li>Singular-form coverage is mechanical for abbreviated plurals (<code>Dirs</code> -&gt;
+<code>Directories</code>, <code>Args</code> -&gt; <code>Arguments</code>); generic plural nouns that the
+domain requires (table rows, collections) are not flagged. Action-verb
+coverage is the explicit <code>Action_Mappings</code> family, not a general English
+verb classifier.</li>
 <li>Files larger than 4 MiB are skipped as generated or vendored.</li>
-<li>The baseline is vocabulary-based: once a legacy word is allowed, a new
-occurrence of that same legacy word is not counted as new debt. The
-validator never rewrites legacy debt; fixing a legacy word is progress and
-<code>--UpdateBaseline</code> locks the smaller vocabulary in.</li>
-<li>A brand-new external identifier whose acronym segment was never seen in
-the tree before is reported once as a warning; review its provenance and
-either rename the wrapper or refresh the baseline with evidence.</li>
+<li>The <code>:::</code> guard is lexical, not a Rust parser: it runs on the shared
+source lexer, skips comments and string/char/raw-string literals, and
+regex literals in Rust source are raw strings so <code>(?:::Fn)</code> is allowed.</li>
+<li>The baseline is vocabulary-based: once a legacy identifier is allowed, a
+new occurrence of that same legacy identifier is not counted as new debt.
+The validator never rewrites legacy debt; fixing a legacy identifier is
+progress and <code>--UpdateBaseline</code> locks the smaller vocabulary in.</li>
+<li>A brand-new external identifier whose token was never seen in the tree
+before is reported once as a warning; review its provenance and either
+rename the wrapper or document it explicitly.</li>
 </ul>
-</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Counts.html" title="struct LibraryMaintain::Validate::Check::Acronym_Naming::Counts">Counts</a></dt><dd>One scanned candidate word: its sample locations, bounded.</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt><a class="constant" href="constant.All_Caps_Improper.html" title="constant LibraryMaintain::Validate::Check::Acronym_Naming::All_Caps_Improper">All_<wbr>Caps_<wbr>Improper</a></dt><dd>Acronym mappings and the boundary rule are owned by the canonical
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Counts.html" title="struct LibraryMaintain::Validate::Check::Acronym_Naming::Counts">Counts</a></dt><dd>One scanned candidate word: its sample locations, bounded.</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt><a class="constant" href="constant.Abbreviation_Mappings.html" title="constant LibraryMaintain::Validate::Check::Acronym_Naming::Abbreviation_Mappings">Abbreviation_<wbr>Mappings</a></dt><dd>Full-word replacements for abbreviated first-party identifier tokens. The
+table is boundary-aware: <code>Config</code> matches <code>BuildConfig</code> but not
+<code>Configuration</code>, and plurals are explicit so <code>Dirs</code> suggests
+<code>Directories</code> rather than <code>Directorys</code>.</dd><dt><a class="constant" href="constant.Action_Mappings.html" title="constant LibraryMaintain::Validate::Check::Acronym_Naming::Action_Mappings">Action_<wbr>Mappings</a></dt><dd>Present-tense action replacements for past-participle, gerund and
+agent-noun first-party identifier tokens.</dd><dt><a class="constant" href="constant.All_Caps_Improper.html" title="constant LibraryMaintain::Validate::Check::Acronym_Naming::All_Caps_Improper">All_<wbr>Caps_<wbr>Improper</a></dt><dd>Acronym mappings and the boundary rule are owned by the canonical
 <code>Store::Build::Emit::Command_Registry::Acronym</code> module; the validator
 only scans identifiers and never keeps a second copy of the table.
 All-caps improper variants that normalize to the same canonical forms.</dd><dt><a class="constant" href="constant.Baseline_Relative.html" title="constant LibraryMaintain::Validate::Check::Acronym_Naming::Baseline_Relative">Baseline_<wbr>Relative</a></dt><dd>Relative path of the naming ratchet baseline.</dd><dt><a class="constant" href="constant.Internal_Mappings.html" title="constant LibraryMaintain::Validate::Check::Acronym_Naming::Internal_Mappings">Internal_<wbr>Mappings</a></dt><dd>Acronym mappings and the boundary rule are owned by the canonical
@@ -53,14 +110,15 @@ First-party internal acronym tokens outside the registry baseline.</dd><dt><a cl
 <code>Store::Build::Emit::Command_Registry::Acronym</code> module; the validator
 only scans identifiers and never keeps a second copy of the table.
 The canonical mixed-case acronym mappings used by generated command
-identifiers (<code>Fn</code>) and by every first-party naming check.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Find_Improper.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Find_Improper">Find_<wbr>Improper</a></dt><dd>Acronym mappings and the boundary rule are owned by the canonical
+identifiers (<code>Fn</code>) and by every first-party naming check.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Find_Abbreviation.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Find_Abbreviation">Find_<wbr>Abbreviation</a></dt><dd>The first abbreviated token in <code>Identifier</code> with its full-word replacement.</dd><dt><a class="fn" href="fn.Find_Action.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Find_Action">Find_<wbr>Action</a></dt><dd>The first action-noun, gerund or past-participle token in <code>Identifier</code>
+with its present-tense replacement.</dd><dt><a class="fn" href="fn.Find_Improper.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Find_Improper">Find_<wbr>Improper</a></dt><dd>Acronym mappings and the boundary rule are owned by the canonical
 <code>Store::Build::Emit::Command_Registry::Acronym</code> module; the validator
 only scans identifiers and never keeps a second copy of the table.
 The first non-canonical acronym token in <code>Identifier</code>, with its canonical
 replacement; <code>None</code> when the identifier is canonical.</dd><dt><a class="fn" href="fn.Normalize.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Normalize">Normalize</a></dt><dd>Acronym mappings and the boundary rule are owned by the canonical
 <code>Store::Build::Emit::Command_Registry::Acronym</code> module; the validator
 only scans identifiers and never keeps a second copy of the table.
-Normalize one identifier with every mapping table until stable.</dd><dt><a class="fn" href="fn.Run.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Run">Run</a></dt><dd>Run the acronym naming ratchet; returns a report.</dd><dt><a class="fn" href="fn.Scan.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Scan">Scan</a></dt><dd>Scan every first-party source under <code>Root</code>.</dd><dt><a class="fn" href="fn.Scan_Text.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Scan_Text">Scan_<wbr>Text</a></dt><dd>Scan one source file’s identifiers and record non-canonical words.</dd><dt><a class="fn" href="fn.Valid.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Valid">Valid</a></dt><dd>Acronym mappings and the boundary rule are owned by the canonical
+Normalize one identifier with every mapping table until stable.</dd><dt><a class="fn" href="fn.Normalize_Abbreviation.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Normalize_Abbreviation">Normalize_<wbr>Abbreviation</a></dt><dd>Normalize every abbreviated token in <code>Identifier</code> until stable.</dd><dt><a class="fn" href="fn.Normalize_Action.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Normalize_Action">Normalize_<wbr>Action</a></dt><dd>Normalize every action token in <code>Identifier</code> until stable.</dd><dt><a class="fn" href="fn.Run.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Run">Run</a></dt><dd>Run the acronym, full-word and action naming ratchet; returns a report.</dd><dt><a class="fn" href="fn.Scan.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Scan">Scan</a></dt><dd>Scan every first-party source and generator output under <code>Root</code>.</dd><dt><a class="fn" href="fn.Scan_Text.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Scan_Text">Scan_<wbr>Text</a></dt><dd>Scan one source file’s identifiers and record non-canonical words.</dd><dt><a class="fn" href="fn.Valid.html" title="fn LibraryMaintain::Validate::Check::Acronym_Naming::Valid">Valid</a></dt><dd>Acronym mappings and the boundary rule are owned by the canonical
 <code>Store::Build::Emit::Command_Registry::Acronym</code> module; the validator
 only scans identifiers and never keeps a second copy of the table.
 Whether the acronym occurrence ends at an identifier boundary.</dd></dl></section></div></main></body></html>

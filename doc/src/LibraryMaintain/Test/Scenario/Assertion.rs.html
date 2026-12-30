@@ -588,7 +588,7 @@
 <a href=#588 id=588 data-nosnippet>588</a>
 <a href=#589 id=589 data-nosnippet>589</a>	<span class="kw">for </span>Item <span class="kw">in </span><span class="kw-2">&amp;</span>Outcome.Results {
 <a href=#590 id=590 data-nosnippet>590</a>		<span class="kw">if </span>!Item.Pass {
-<a href=#591 id=591 data-nosnippet>591</a>			Text.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"; {} failed: {}"</span>, Item.ID, Item.Message));
+<a href=#591 id=591 data-nosnippet>591</a>			<span class="kw">let _ </span>= <span class="macro">write!</span>(Text, <span class="string">"; {} failed: {}"</span>, Item.ID, Item.Message);
 <a href=#592 id=592 data-nosnippet>592</a>		}
 <a href=#593 id=593 data-nosnippet>593</a>	}
 <a href=#594 id=594 data-nosnippet>594</a>
@@ -1959,7 +1959,7 @@
 <a href=#1959 id=1959 data-nosnippet>1959</a>	Text
 <a href=#1960 id=1960 data-nosnippet>1960</a>}
 <a href=#1961 id=1961 data-nosnippet>1961</a>
-<a href=#1962 id=1962 data-nosnippet>1962</a><span class="kw">use </span>std::collections::BTreeMap;
+<a href=#1962 id=1962 data-nosnippet>1962</a><span class="kw">use </span>std::{collections::BTreeMap, fmt::Write <span class="kw">as _</span>};
 <a href=#1963 id=1963 data-nosnippet>1963</a>
 <a href=#1964 id=1964 data-nosnippet>1964</a><span class="kw">use </span>serde::{Deserialize, Serialize};
 <a href=#1965 id=1965 data-nosnippet>1965</a><span class="kw">use </span>serde_json::{Value, json};

@@ -17,20 +17,23 @@
 <a href=#17 id=17 data-nosnippet>17</a>//!   `Skipped` (mechanism: `match`).
 <a href=#18 id=18 data-nosnippet>18</a>//! - Refuses a write under `DryRun`: the flag returns before
 <a href=#19 id=19 data-nosnippet>19</a>//!   `Runtime::Project::Fn` (mechanism: `match`).
-<a href=#20 id=20 data-nosnippet>20</a>//!
-<a href=#21 id=21 data-nosnippet>21</a>//! ## Limits
-<a href=#22 id=22 data-nosnippet>22</a>//!
-<a href=#23 id=23 data-nosnippet>23</a>//! - Does not update a card for an Element without an exported template.
-<a href=#24 id=24 data-nosnippet>24</a>//! - Does not preserve formatting outside the rendered text; the whole target
-<a href=#25 id=25 data-nosnippet>25</a>//!   file is replaced when it changes.
-<a href=#26 id=26 data-nosnippet>26</a>//! - Does not create the Land root; `Runtime::Project::Fn` is given the
-<a href=#27 id=27 data-nosnippet>27</a>//!   resolved target path.
-<a href=#28 id=28 data-nosnippet>28</a>//!
-<a href=#29 id=29 data-nosnippet>29</a>//! Schema index: `Run` declares its two constants and its `Fn` leaf.
-<a href=#30 id=30 data-nosnippet>30</a>
-<a href=#31 id=31 data-nosnippet>31</a></span><span class="kw">pub mod </span>Fn;
-<a href=#32 id=32 data-nosnippet>32</a>
-<a href=#33 id=33 data-nosnippet>33</a><span class="kw">pub mod </span>IndexFile;
-<a href=#34 id=34 data-nosnippet>34</a>
-<a href=#35 id=35 data-nosnippet>35</a><span class="kw">pub mod </span>Repository;
+<a href=#20 id=20 data-nosnippet>20</a>//! - `MUST` evaluate every folded projection even when the index or an earlier
+<a href=#21 id=21 data-nosnippet>21</a>//!   projection changed; one write run refreshes every stale artefact
+<a href=#22 id=22 data-nosnippet>22</a>//!   (mechanism: unconditional sequential accumulation, no short-circuit).
+<a href=#23 id=23 data-nosnippet>23</a>//!
+<a href=#24 id=24 data-nosnippet>24</a>//! ## Limits
+<a href=#25 id=25 data-nosnippet>25</a>//!
+<a href=#26 id=26 data-nosnippet>26</a>//! - Does not update a card for an Element without an exported template.
+<a href=#27 id=27 data-nosnippet>27</a>//! - Does not preserve formatting outside the rendered text; the whole target
+<a href=#28 id=28 data-nosnippet>28</a>//!   file is replaced when it changes.
+<a href=#29 id=29 data-nosnippet>29</a>//! - Does not create the Land root; `Runtime::Project::Fn` is given the
+<a href=#30 id=30 data-nosnippet>30</a>//!   resolved target path.
+<a href=#31 id=31 data-nosnippet>31</a>//!
+<a href=#32 id=32 data-nosnippet>32</a>//! Schema index: `Run` declares its two constants and its `Fn` leaf.
+<a href=#33 id=33 data-nosnippet>33</a>
+<a href=#34 id=34 data-nosnippet>34</a></span><span class="kw">pub mod </span>Fn;
+<a href=#35 id=35 data-nosnippet>35</a>
+<a href=#36 id=36 data-nosnippet>36</a><span class="kw">pub mod </span>IndexFile;
+<a href=#37 id=37 data-nosnippet>37</a>
+<a href=#38 id=38 data-nosnippet>38</a><span class="kw">pub mod </span>Repository;
 </code></pre></div></section></main></body></html>

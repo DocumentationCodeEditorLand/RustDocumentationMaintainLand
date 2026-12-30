@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Engine","Generator","Output","Product","Sync"]};
+window.SIDEBAR_ITEMS = {"mod":["Engine"]};

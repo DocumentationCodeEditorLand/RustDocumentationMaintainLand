@@ -24,7 +24,7 @@
 <a href=#24 id=24 data-nosnippet>24</a>	Path:<span class="kw-2">&amp;</span>Path,
 <a href=#25 id=25 data-nosnippet>25</a>
 <a href=#26 id=26 data-nosnippet>26</a>	Scope:Scope::Enum,
-<a href=#27 id=27 data-nosnippet>27</a>) -&gt; <span class="kw">crate</span>::Runtime::Error::Result::Type&lt;Type&gt; {
+<a href=#27 id=27 data-nosnippet>27</a>) -&gt; ::Generator::Runtime::Error::Result::Type&lt;Type&gt; {
 <a href=#28 id=28 data-nosnippet>28</a>	<span class="kw">let </span>Store = ReadOnly::Type::Open(Path)<span class="question-mark">?</span>;
 <a href=#29 id=29 data-nosnippet>29</a>
 <a href=#30 id=30 data-nosnippet>30</a>	<span class="kw">let </span>Bytes = <span class="macro">M!</span>(Take_Some_Or(
@@ -76,7 +76,7 @@
 <a href=#76 id=76 data-nosnippet>76</a>		},
 <a href=#77 id=77 data-nosnippet>77</a>	}
 <a href=#78 id=78 data-nosnippet>78</a>
-<a href=#79 id=79 data-nosnippet>79</a>	<span class="kw">use </span><span class="kw">crate</span>::Runtime::Error::Enum;
+<a href=#79 id=79 data-nosnippet>79</a>	<span class="kw">use </span>::Generator::Runtime::Error::Enum;
 <a href=#80 id=80 data-nosnippet>80</a>
 <a href=#81 id=81 data-nosnippet>81</a>	<span class="prelude-val">Ok</span>(Type { Metadata, Store })
 <a href=#82 id=82 data-nosnippet>82</a>}
@@ -84,13 +84,11 @@
 <a href=#84 id=84 data-nosnippet>84</a><span class="kw">use </span>std::path::Path;
 <a href=#85 id=85 data-nosnippet>85</a>
 <a href=#86 id=86 data-nosnippet>86</a><span class="kw">use </span>Tabular::Storage::Table;
-<a href=#87 id=87 data-nosnippet>87</a>
-<a href=#88 id=88 data-nosnippet>88</a><span class="kw">use super</span>::{
-<a href=#89 id=89 data-nosnippet>89</a>	<span class="kw">super</span>::{
-<a href=#90 id=90 data-nosnippet>90</a>		ReadOnly,
-<a href=#91 id=91 data-nosnippet>91</a>		Record::{Metadata, Schema},
-<a href=#92 id=92 data-nosnippet>92</a>		Scope,
-<a href=#93 id=93 data-nosnippet>93</a>	},
-<a href=#94 id=94 data-nosnippet>94</a>	Type,
-<a href=#95 id=95 data-nosnippet>95</a>};
+<a href=#87 id=87 data-nosnippet>87</a><span class="kw">use </span>::Knowledge::{
+<a href=#88 id=88 data-nosnippet>88</a>	ReadOnly,
+<a href=#89 id=89 data-nosnippet>89</a>	Record::{Metadata, Schema},
+<a href=#90 id=90 data-nosnippet>90</a>	Scope,
+<a href=#91 id=91 data-nosnippet>91</a>};
+<a href=#92 id=92 data-nosnippet>92</a>
+<a href=#93 id=93 data-nosnippet>93</a><span class="kw">use </span><span class="kw">super</span>::Type;
 </code></pre></div></section></main></body></html>

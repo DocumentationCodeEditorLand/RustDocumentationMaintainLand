@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Dimension","Extract","OTLP_Point","Source"],"struct":["Benchmark"]};

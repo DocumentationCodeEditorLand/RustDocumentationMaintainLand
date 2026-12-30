@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Certificate_JSON","Digest_Of","Is_Reactor_Policy","Render_Runtime_TS","Render_Rust","Render_TS","Stamp"]};
+window.SIDEBAR_ITEMS = {"fn":["Certificate_JSON","Digest_Of","Is_Reactor_Policy","Render_Capability_TS","Render_Runtime_TS","Render_Rust","Render_TS","Stamp"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Known_Names","Run","Run_Gated"],"mod":["Check","Command","Derivation","Options","Parse","Registry","Report","Repository"]};
+window.SIDEBAR_ITEMS = {"fn":["Known_Names","Run","Run_Gated"],"mod":["Check","Command","Derivation","Options","Parse","Registry","Report","Repository","Select"]};

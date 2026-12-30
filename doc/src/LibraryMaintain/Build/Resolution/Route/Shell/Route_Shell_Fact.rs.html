@@ -80,56 +80,58 @@
 <a href=#80 id=80 data-nosnippet>80</a>
 <a href=#81 id=81 data-nosnippet>81</a><span class="kw">use </span>std::{path::Path, sync::OnceLock};
 <a href=#82 id=82 data-nosnippet>82</a>
-<a href=#83 id=83 data-nosnippet>83</a><span class="kw">use crate</span>::{
-<a href=#84 id=84 data-nosnippet>84</a>	Build::Resolution::Route::{
-<a href=#85 id=85 data-nosnippet>85</a>		Output::{Env_Pairs::Fn <span class="kw">as </span>Env_Pairs, Summary::Fn <span class="kw">as </span>Summary},
-<a href=#86 id=86 data-nosnippet>86</a>		Overlay::{
-<a href=#87 id=87 data-nosnippet>87</a>			All_Overlays::Fn <span class="kw">as </span>All_Overlays,
-<a href=#88 id=88 data-nosnippet>88</a>			For_Overlay::Fn <span class="kw">as </span>For_Overlay,
-<a href=#89 id=89 data-nosnippet>89</a>			Resolve_Overlay::Fn <span class="kw">as </span>Resolve_Overlay,
-<a href=#90 id=90 data-nosnippet>90</a>		},
-<a href=#91 id=91 data-nosnippet>91</a>		Parse::{
-<a href=#92 id=92 data-nosnippet>92</a>			Block::Fn <span class="kw">as </span>Block,
-<a href=#93 id=93 data-nosnippet>93</a>			EXTRA_PROFILES::Const <span class="kw">as </span>EXTRA_PROFILES,
-<a href=#94 id=94 data-nosnippet>94</a>			Entries::Fn <span class="kw">as </span>Entries,
-<a href=#95 id=95 data-nosnippet>95</a>			RECORD::Const <span class="kw">as </span>RECORD,
-<a href=#96 id=96 data-nosnippet>96</a>			Strings::Fn <span class="kw">as </span>Strings,
-<a href=#97 id=97 data-nosnippet>97</a>			Strip_Comments::Fn <span class="kw">as </span>Strip_Comments,
-<a href=#98 id=98 data-nosnippet>98</a>			Tables::Fn <span class="kw">as </span>Tables,
-<a href=#99 id=99 data-nosnippet>99</a>		},
-<a href=#100 id=100 data-nosnippet>100</a>		Preset::{
-<a href=#101 id=101 data-nosnippet>101</a>			Preset_Row::Fn <span class="kw">as </span>Preset_Row,
-<a href=#102 id=102 data-nosnippet>102</a>			Preset_Wind_Route::Fn <span class="kw">as </span>Preset_Wind_Route,
-<a href=#103 id=103 data-nosnippet>103</a>			Presets::Const <span class="kw">as </span>Presets,
-<a href=#104 id=104 data-nosnippet>104</a>			Rest_Of::Fn <span class="kw">as </span>Rest_Of,
-<a href=#105 id=105 data-nosnippet>105</a>			Route_Of::Fn <span class="kw">as </span>Route_Of,
-<a href=#106 id=106 data-nosnippet>106</a>			Shell_Routes::Fn <span class="kw">as </span>Shell_Routes,
-<a href=#107 id=107 data-nosnippet>107</a>			Shells::Fn <span class="kw">as </span>Shells,
-<a href=#108 id=108 data-nosnippet>108</a>		},
-<a href=#109 id=109 data-nosnippet>109</a>		Profile::{
-<a href=#110 id=110 data-nosnippet>110</a>			All_Profiles::Fn <span class="kw">as </span>All_Profiles,
-<a href=#111 id=111 data-nosnippet>111</a>			For_Profile::Fn <span class="kw">as </span>For_Profile,
-<a href=#112 id=112 data-nosnippet>112</a>			Is_Bundled_Profile::Fn <span class="kw">as </span>Is_Bundled_Profile,
-<a href=#113 id=113 data-nosnippet>113</a>			Row_Of::Fn <span class="kw">as </span>Row_Of,
-<a href=#114 id=114 data-nosnippet>114</a>		},
-<a href=#115 id=115 data-nosnippet>115</a>		Shell::{
-<a href=#116 id=116 data-nosnippet>116</a>			AUTHORED_ROUTES::Const <span class="kw">as </span>AUTHORED_ROUTES,
-<a href=#117 id=117 data-nosnippet>117</a>			AUTHORED_SHELLS::Const <span class="kw">as </span>AUTHORED_SHELLS,
-<a href=#118 id=118 data-nosnippet>118</a>			ROUTE_SHELL_FACT_PATHS::Const <span class="kw">as </span>ROUTE_SHELL_FACT_PATHS,
-<a href=#119 id=119 data-nosnippet>119</a>			Route_Shell_Fact_Cache::Static <span class="kw">as </span>ROUTE_SHELL_FACT,
-<a href=#120 id=120 data-nosnippet>120</a>			SHELL_ROUTES::Static <span class="kw">as </span>SHELL_ROUTES,
-<a href=#121 id=121 data-nosnippet>121</a>			SHELLS::Static <span class="kw">as </span>SHELLS,
-<a href=#122 id=122 data-nosnippet>122</a>		},
-<a href=#123 id=123 data-nosnippet>123</a>		Table::{
-<a href=#124 id=124 data-nosnippet>124</a>			Overlay::Struct <span class="kw">as </span>Overlay,
-<a href=#125 id=125 data-nosnippet>125</a>			Overlay_Row::Struct <span class="kw">as </span>Overlay_Row,
-<a href=#126 id=126 data-nosnippet>126</a>			Preset::Struct <span class="kw">as </span>Preset,
-<a href=#127 id=127 data-nosnippet>127</a>			Profile::Struct <span class="kw">as </span>Profile,
-<a href=#128 id=128 data-nosnippet>128</a>			Route_Row::Struct <span class="kw">as </span>Route_Row,
-<a href=#129 id=129 data-nosnippet>129</a>			Tables::Struct <span class="kw">as </span>Tables,
-<a href=#130 id=130 data-nosnippet>130</a>		},
-<a href=#131 id=131 data-nosnippet>131</a>	},
-<a href=#132 id=132 data-nosnippet>132</a>	Runtime::Error::{Enum, Result::Type},
-<a href=#133 id=133 data-nosnippet>133</a>};
-<a href=#134 id=134 data-nosnippet>134</a><span class="kw">use </span><span class="self">self</span>::Fn <span class="kw">as </span>Route_Shell_Fact;
+<a href=#83 id=83 data-nosnippet>83</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#84 id=84 data-nosnippet>84</a>
+<a href=#85 id=85 data-nosnippet>85</a><span class="kw">use </span><span class="kw">crate</span>::Build::Resolution::Route::{
+<a href=#86 id=86 data-nosnippet>86</a>	Output::{
+<a href=#87 id=87 data-nosnippet>87</a>		Environment_Pairs::Fn <span class="kw">as </span>Environment_Pairs,
+<a href=#88 id=88 data-nosnippet>88</a>		Summary::Fn <span class="kw">as </span>Summary,
+<a href=#89 id=89 data-nosnippet>89</a>	},
+<a href=#90 id=90 data-nosnippet>90</a>	Overlay::{
+<a href=#91 id=91 data-nosnippet>91</a>		All_Overlays::Fn <span class="kw">as </span>All_Overlays,
+<a href=#92 id=92 data-nosnippet>92</a>		For_Overlay::Fn <span class="kw">as </span>For_Overlay,
+<a href=#93 id=93 data-nosnippet>93</a>		Resolve_Overlay::Fn <span class="kw">as </span>Resolve_Overlay,
+<a href=#94 id=94 data-nosnippet>94</a>	},
+<a href=#95 id=95 data-nosnippet>95</a>	Parse::{
+<a href=#96 id=96 data-nosnippet>96</a>		Block::Fn <span class="kw">as </span>Block,
+<a href=#97 id=97 data-nosnippet>97</a>		EXTRA_PROFILES::Const <span class="kw">as </span>EXTRA_PROFILES,
+<a href=#98 id=98 data-nosnippet>98</a>		Entries::Fn <span class="kw">as </span>Entries,
+<a href=#99 id=99 data-nosnippet>99</a>		RECORD::Const <span class="kw">as </span>RECORD,
+<a href=#100 id=100 data-nosnippet>100</a>		Strings::Fn <span class="kw">as </span>Strings,
+<a href=#101 id=101 data-nosnippet>101</a>		Strip_Comments::Fn <span class="kw">as </span>Strip_Comments,
+<a href=#102 id=102 data-nosnippet>102</a>		Tables::Fn <span class="kw">as </span>Tables,
+<a href=#103 id=103 data-nosnippet>103</a>	},
+<a href=#104 id=104 data-nosnippet>104</a>	Preset::{
+<a href=#105 id=105 data-nosnippet>105</a>		Preset_Row::Fn <span class="kw">as </span>Preset_Row,
+<a href=#106 id=106 data-nosnippet>106</a>		Preset_Wind_Route::Fn <span class="kw">as </span>Preset_Wind_Route,
+<a href=#107 id=107 data-nosnippet>107</a>		Presets::Const <span class="kw">as </span>Presets,
+<a href=#108 id=108 data-nosnippet>108</a>		Rest_Of::Fn <span class="kw">as </span>Rest_Of,
+<a href=#109 id=109 data-nosnippet>109</a>		Route_Of::Fn <span class="kw">as </span>Route_Of,
+<a href=#110 id=110 data-nosnippet>110</a>		Shell_Routes::Fn <span class="kw">as </span>Shell_Routes,
+<a href=#111 id=111 data-nosnippet>111</a>		Shells::Fn <span class="kw">as </span>Shells,
+<a href=#112 id=112 data-nosnippet>112</a>	},
+<a href=#113 id=113 data-nosnippet>113</a>	Profile::{
+<a href=#114 id=114 data-nosnippet>114</a>		All_Profiles::Fn <span class="kw">as </span>All_Profiles,
+<a href=#115 id=115 data-nosnippet>115</a>		For_Profile::Fn <span class="kw">as </span>For_Profile,
+<a href=#116 id=116 data-nosnippet>116</a>		Is_Bundled_Profile::Fn <span class="kw">as </span>Is_Bundled_Profile,
+<a href=#117 id=117 data-nosnippet>117</a>		Row_Of::Fn <span class="kw">as </span>Row_Of,
+<a href=#118 id=118 data-nosnippet>118</a>	},
+<a href=#119 id=119 data-nosnippet>119</a>	Shell::{
+<a href=#120 id=120 data-nosnippet>120</a>		AUTHORED_ROUTES::Const <span class="kw">as </span>AUTHORED_ROUTES,
+<a href=#121 id=121 data-nosnippet>121</a>		AUTHORED_SHELLS::Const <span class="kw">as </span>AUTHORED_SHELLS,
+<a href=#122 id=122 data-nosnippet>122</a>		ROUTE_SHELL_FACT_PATHS::Const <span class="kw">as </span>ROUTE_SHELL_FACT_PATHS,
+<a href=#123 id=123 data-nosnippet>123</a>		Route_Shell_Fact_Cache::Static <span class="kw">as </span>ROUTE_SHELL_FACT,
+<a href=#124 id=124 data-nosnippet>124</a>		SHELL_ROUTES::Static <span class="kw">as </span>SHELL_ROUTES,
+<a href=#125 id=125 data-nosnippet>125</a>		SHELLS::Static <span class="kw">as </span>SHELLS,
+<a href=#126 id=126 data-nosnippet>126</a>	},
+<a href=#127 id=127 data-nosnippet>127</a>	Table::{
+<a href=#128 id=128 data-nosnippet>128</a>		Overlay::Struct <span class="kw">as </span>Overlay,
+<a href=#129 id=129 data-nosnippet>129</a>		Overlay_Row::Struct <span class="kw">as </span>Overlay_Row,
+<a href=#130 id=130 data-nosnippet>130</a>		Preset::Struct <span class="kw">as </span>Preset,
+<a href=#131 id=131 data-nosnippet>131</a>		Profile::Struct <span class="kw">as </span>Profile,
+<a href=#132 id=132 data-nosnippet>132</a>		Route_Row::Struct <span class="kw">as </span>Route_Row,
+<a href=#133 id=133 data-nosnippet>133</a>		Tables::Struct <span class="kw">as </span>Tables,
+<a href=#134 id=134 data-nosnippet>134</a>	},
+<a href=#135 id=135 data-nosnippet>135</a>};
+<a href=#136 id=136 data-nosnippet>136</a><span class="kw">use </span><span class="self">self</span>::Fn <span class="kw">as </span>Route_Shell_Fact;
 </code></pre></div></section></main></body></html>

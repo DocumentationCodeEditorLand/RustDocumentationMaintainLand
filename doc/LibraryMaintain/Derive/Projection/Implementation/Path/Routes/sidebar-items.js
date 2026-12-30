@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["VineRoute","WindChannel","WindRoute","WindSkyEvent"]};

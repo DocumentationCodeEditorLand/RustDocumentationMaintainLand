@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Builtin_Source","Definition_Prefix","Schema"],"enum":["Mode"],"fn":["Build","Changed_Files","Normalize","Parse_Porcelain","Relative_Input"],"struct":["Owner_Hit","Plan","Request","Selected"]};

@@ -61,7 +61,7 @@
 <a href=#61 id=61 data-nosnippet>61</a>			<span class="kw-2">&amp;</span><span class="macro">format!</span>(
 <a href=#62 id=62 data-nosnippet>62</a>				<span class="string">"facts are stale ({} problem(s)); regenerate: {}"</span>,
 <a href=#63 id=63 data-nosnippet>63</a>				Report.Problems.len(),
-<a href=#64 id=64 data-nosnippet>64</a>				<span class="kw">crate</span>::Facts::Regen_Instruction()
+<a href=#64 id=64 data-nosnippet>64</a>				::Generator::Fact::Regen_Instruction()
 <a href=#65 id=65 data-nosnippet>65</a>			),
 <a href=#66 id=66 data-nosnippet>66</a>		);
 <a href=#67 id=67 data-nosnippet>67</a>	}
@@ -227,8 +227,8 @@
 <a href=#227 id=227 data-nosnippet>227</a><span class="doccomment">/// `ConfigurationModel.rs` must equal a fresh derivation from the current
 <a href=#228 id=228 data-nosnippet>228</a>/// contribution rows in `Target/Knowledge.redb`.
 <a href=#229 id=229 data-nosnippet>229</a></span><span class="kw">fn </span>Check_Configuration_Model(Root:<span class="kw-2">&amp;</span>std::path::Path, Out:<span class="kw-2">&amp;mut </span>Report::Report) {
-<a href=#230 id=230 data-nosnippet>230</a>	<span class="kw">const </span>Relative:<span class="kw-2">&amp;</span>str =
-<a href=#231 id=231 data-nosnippet>231</a>		<span class="string">"Element/Rest/Configuration/Generated/ConfigurationModel.rs"</span>;
+<a href=#230 id=230 data-nosnippet>230</a>	<span class="kw">let </span>Relative =
+<a href=#231 id=231 data-nosnippet>231</a>		Rest::Fact::Upstream::Contribution::ConfigurationModel::Artifact_Path;
 <a href=#232 id=232 data-nosnippet>232</a>
 <a href=#233 id=233 data-nosnippet>233</a>	<span class="kw">let </span>Store = Root.join(Common::Profile::Layout::Build::StoreFile::Const);
 <a href=#234 id=234 data-nosnippet>234</a>
@@ -353,7 +353,7 @@
 <a href=#353 id=353 data-nosnippet>353</a>		.expect(<span class="string">"seed keybindings"</span>);
 <a href=#354 id=354 data-nosnippet>354</a>
 <a href=#355 id=355 data-nosnippet>355</a>		Rest::Fact::Upstream::Contribution::Projection::Write(
-<a href=#356 id=356 data-nosnippet>356</a>			<span class="kw-2">&amp;</span>Root.join(<span class="string">"Element/Rest/Configuration/Generated"</span>),
+<a href=#356 id=356 data-nosnippet>356</a>			<span class="kw-2">&amp;</span>Root.join(<span class="string">"Element/Mountain/Configuration/Generated"</span>),
 <a href=#357 id=357 data-nosnippet>357</a>			<span class="kw-2">&amp;</span>Root.join(<span class="string">"Element/Sky/Source/Generated"</span>),
 <a href=#358 id=358 data-nosnippet>358</a>			<span class="kw-2">&amp;</span>Store,
 <a href=#359 id=359 data-nosnippet>359</a>			<span class="kw-2">&amp;</span>Contributions,
@@ -361,7 +361,7 @@
 <a href=#361 id=361 data-nosnippet>361</a>		.expect(<span class="string">"write fresh contribution registry"</span>);
 <a href=#362 id=362 data-nosnippet>362</a>
 <a href=#363 id=363 data-nosnippet>363</a>		Rest::Fact::Upstream::Contribution::ConfigurationModel::Write(
-<a href=#364 id=364 data-nosnippet>364</a>			<span class="kw-2">&amp;</span>Root.join(<span class="string">"Element/Rest/Configuration/Generated"</span>),
+<a href=#364 id=364 data-nosnippet>364</a>			<span class="kw-2">&amp;</span>Root.join(<span class="string">"Element/Mountain/Configuration/Generated"</span>),
 <a href=#365 id=365 data-nosnippet>365</a>			<span class="kw-2">&amp;</span>Store,
 <a href=#366 id=366 data-nosnippet>366</a>			<span class="kw-2">&amp;</span>Contributions,
 <a href=#367 id=367 data-nosnippet>367</a>		)
@@ -397,7 +397,7 @@
 <a href=#397 id=397 data-nosnippet>397</a>
 <a href=#398 id=398 data-nosnippet>398</a>		std::fs::write(
 <a href=#399 id=399 data-nosnippet>399</a>			Root.join(
-<a href=#400 id=400 data-nosnippet>400</a>				<span class="string">"Element/Rest/Configuration/Generated/ConfigurationModel.rs"</span>,
+<a href=#400 id=400 data-nosnippet>400</a>				Rest::Fact::Upstream::Contribution::ConfigurationModel::Artifact_Path,
 <a href=#401 id=401 data-nosnippet>401</a>			),
 <a href=#402 id=402 data-nosnippet>402</a>			<span class="string">"stale"</span>,
 <a href=#403 id=403 data-nosnippet>403</a>		)

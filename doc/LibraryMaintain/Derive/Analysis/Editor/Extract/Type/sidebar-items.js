@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Collapse","Decorator","Fingerprint","SpanOf","TypeName","TypeOf","Union_"]};

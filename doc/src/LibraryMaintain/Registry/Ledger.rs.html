@@ -54,7 +54,7 @@
 <a href=#54 id=54 data-nosnippet>54</a></span><span class="kw">pub fn </span>Fn() -&gt; Struct {
 <a href=#55 id=55 data-nosnippet>55</a>	<span class="kw">let </span><span class="kw-2">mut </span>Artifacts:Vec&lt;(u8, <span class="kw-2">&amp;</span>Ledger_Row)&gt; = Vec::new();
 <a href=#56 id=56 data-nosnippet>56</a>
-<a href=#57 id=57 data-nosnippet>57</a>	<span class="kw">for </span>Each <span class="kw">in </span><span class="kw">crate</span>::Registry::Derivations() {
+<a href=#57 id=57 data-nosnippet>57</a>	<span class="kw">for </span>Each <span class="kw">in </span>::Generator::Registry::Derivations() {
 <a href=#58 id=58 data-nosnippet>58</a>		<span class="kw">if </span>Each.Section == Section::Artifacts {
 <a href=#59 id=59 data-nosnippet>59</a>			<span class="kw">if let </span><span class="prelude-val">Some</span>(Order) = Each.Artifact_Order {
 <a href=#60 id=60 data-nosnippet>60</a>				Artifacts.push((Order, <span class="kw-2">&amp;</span>Each.Ledger));
@@ -62,16 +62,16 @@
 <a href=#62 id=62 data-nosnippet>62</a>		}
 <a href=#63 id=63 data-nosnippet>63</a>	}
 <a href=#64 id=64 data-nosnippet>64</a>
-<a href=#65 id=65 data-nosnippet>65</a>	<span class="kw">for </span>Each <span class="kw">in </span><span class="kw">crate</span>::Registry::Other_Artifacts() {
+<a href=#65 id=65 data-nosnippet>65</a>	<span class="kw">for </span>Each <span class="kw">in </span>::Generator::Registry::Other_Artifacts() {
 <a href=#66 id=66 data-nosnippet>66</a>		Artifacts.push((Each.Order, <span class="kw-2">&amp;</span>Each.Ledger));
 <a href=#67 id=67 data-nosnippet>67</a>	}
 <a href=#68 id=68 data-nosnippet>68</a>
 <a href=#69 id=69 data-nosnippet>69</a>	Artifacts.sort_by_key(|(Order, <span class="kw">_</span>)| <span class="kw-2">*</span>Order);
 <a href=#70 id=70 data-nosnippet>70</a>
 <a href=#71 id=71 data-nosnippet>71</a>	Struct {
-<a href=#72 id=72 data-nosnippet>72</a>		Schema:<span class="kw">crate</span>::Registry::Generation_Schema.to_string(),
+<a href=#72 id=72 data-nosnippet>72</a>		Schema:Registry::Generation_Schema.to_string(),
 <a href=#73 id=73 data-nosnippet>73</a>
-<a href=#74 id=74 data-nosnippet>74</a>		Owners:<span class="kw">crate</span>::Registry::Owners()
+<a href=#74 id=74 data-nosnippet>74</a>		Owners:Registry::Owners()
 <a href=#75 id=75 data-nosnippet>75</a>			.iter()
 <a href=#76 id=76 data-nosnippet>76</a>			.map(|Value| {
 <a href=#77 id=77 data-nosnippet>77</a>				Owner::Struct {
@@ -88,7 +88,7 @@
 <a href=#88 id=88 data-nosnippet>88</a>			})
 <a href=#89 id=89 data-nosnippet>89</a>			.collect(),
 <a href=#90 id=90 data-nosnippet>90</a>
-<a href=#91 id=91 data-nosnippet>91</a>		Generators:<span class="kw">crate</span>::Registry::Generators()
+<a href=#91 id=91 data-nosnippet>91</a>		Generators:Registry::Generators()
 <a href=#92 id=92 data-nosnippet>92</a>			.iter()
 <a href=#93 id=93 data-nosnippet>93</a>			.map(|Value| {
 <a href=#94 id=94 data-nosnippet>94</a>				Row::Struct {
@@ -178,7 +178,7 @@
 <a href=#178 id=178 data-nosnippet>178</a>			})
 <a href=#179 id=179 data-nosnippet>179</a>			.collect(),
 <a href=#180 id=180 data-nosnippet>180</a>
-<a href=#181 id=181 data-nosnippet>181</a>		Findings:<span class="kw">crate</span>::Registry::Findings()
+<a href=#181 id=181 data-nosnippet>181</a>		Findings:Registry::Findings()
 <a href=#182 id=182 data-nosnippet>182</a>			.iter()
 <a href=#183 id=183 data-nosnippet>183</a>			.map(|Value| {
 <a href=#184 id=184 data-nosnippet>184</a>				Finding::Struct {
@@ -197,17 +197,17 @@
 <a href=#197 id=197 data-nosnippet>197</a>			})
 <a href=#198 id=198 data-nosnippet>198</a>			.collect(),
 <a href=#199 id=199 data-nosnippet>199</a>
-<a href=#200 id=200 data-nosnippet>200</a>		Overlaps:<span class="kw">crate</span>::Registry::Overlaps()
+<a href=#200 id=200 data-nosnippet>200</a>		Overlaps:Registry::Overlaps()
 <a href=#201 id=201 data-nosnippet>201</a>			.iter()
 <a href=#202 id=202 data-nosnippet>202</a>			.map(|Each| (<span class="kw-2">*</span>Each).to_string())
 <a href=#203 id=203 data-nosnippet>203</a>			.collect(),
 <a href=#204 id=204 data-nosnippet>204</a>
-<a href=#205 id=205 data-nosnippet>205</a>		SpliceAllow:<span class="kw">crate</span>::Registry::Splice_Allow()
+<a href=#205 id=205 data-nosnippet>205</a>		SpliceAllow:Registry::Splice_Allow()
 <a href=#206 id=206 data-nosnippet>206</a>			.iter()
 <a href=#207 id=207 data-nosnippet>207</a>			.map(|Each| (<span class="kw-2">*</span>Each).to_string())
 <a href=#208 id=208 data-nosnippet>208</a>			.collect(),
 <a href=#209 id=209 data-nosnippet>209</a>	}
 <a href=#210 id=210 data-nosnippet>210</a>}
 <a href=#211 id=211 data-nosnippet>211</a>
-<a href=#212 id=212 data-nosnippet>212</a><span class="kw">use super</span>::{Ledger_Row, Section};
+<a href=#212 id=212 data-nosnippet>212</a><span class="kw">use </span>::Generator::Registry::{<span class="self">self</span>, Ledger_Row, Section};
 </code></pre></div></section></main></body></html>

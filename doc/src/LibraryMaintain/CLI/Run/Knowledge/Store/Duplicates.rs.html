@@ -23,7 +23,7 @@
 <a href=#23 id=23 data-nosnippet>23</a>
 <a href=#24 id=24 data-nosnippet>24</a>	<span class="kw">let </span>Groups =
 <a href=#25 id=25 data-nosnippet>25</a>		<span class="kw">crate</span>::Knowledge::Duplicate::Fn::Fn(std::path::Path::new(<span class="kw-2">&amp;</span>Store))
-<a href=#26 id=26 data-nosnippet>26</a>			.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Knowledge)<span class="question-mark">?</span>;
+<a href=#26 id=26 data-nosnippet>26</a>			.map_err(::Generator::Runtime::Error::Enum::Knowledge)<span class="question-mark">?</span>;
 <a href=#27 id=27 data-nosnippet>27</a>
 <a href=#28 id=28 data-nosnippet>28</a>	<span class="kw">if </span>Groups.is_empty() {
 <a href=#29 id=29 data-nosnippet>29</a>		<span class="macro">println!</span>(<span class="string">"no duplicate digests: every artefact has its own bytes"</span>);
@@ -40,5 +40,6 @@
 <a href=#40 id=40 data-nosnippet>40</a>	<span class="prelude-val">Ok</span>(())
 <a href=#41 id=41 data-nosnippet>41</a>}
 <a href=#42 id=42 data-nosnippet>42</a>
-<a href=#43 id=43 data-nosnippet>43</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{Error::Result::Type, Root};
+<a href=#43 id=43 data-nosnippet>43</a><span class="kw">use </span>::Generator::Runtime::Error::Result::Type;
+<a href=#44 id=44 data-nosnippet>44</a><span class="kw">use </span>::Runtime::Root;
 </code></pre></div></section></main></body></html>

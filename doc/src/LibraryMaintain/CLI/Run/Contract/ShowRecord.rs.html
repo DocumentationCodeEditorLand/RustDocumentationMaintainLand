@@ -5,7 +5,7 @@
 <a href=#5 id=5 data-nosnippet>5</a>//! - `Fn&lt;Item&gt;(Path, What, Parse, Check, Digest) -&gt; Type&lt;()&gt;`: read, parse,
 <a href=#6 id=6 data-nosnippet>6</a>//!   check and report one text record with its digest.
 <a href=#7 id=7 data-nosnippet>7</a>//! - `MUST` refuse a record whose text does not parse or whose check fails
-<a href=#8 id=8 data-nosnippet>8</a>//!   (mechanism: `Runtime::Error::Enum::Refused`).
+<a href=#8 id=8 data-nosnippet>8</a>//!   (mechanism: `Generator::Runtime::Error::Enum::Refused`).
 <a href=#9 id=9 data-nosnippet>9</a>
 <a href=#10 id=10 data-nosnippet>10</a>/// Read, parse, check and report one text record with its digest.
 <a href=#11 id=11 data-nosnippet>11</a></span><span class="kw">pub</span>(<span class="kw">in </span><span class="kw">crate</span>::CLI::Run) <span class="kw">fn </span>Fn&lt;Item&gt;(
@@ -18,18 +18,18 @@
 <a href=#18 id=18 data-nosnippet>18</a>	Check:<span class="kw">impl </span>Fn(<span class="kw-2">&amp;</span>Item) -&gt; <span class="prelude-ty">Result</span>&lt;(), String&gt;,
 <a href=#19 id=19 data-nosnippet>19</a>
 <a href=#20 id=20 data-nosnippet>20</a>	Digest:<span class="kw">impl </span>Fn(<span class="kw-2">&amp;</span>Item) -&gt; String,
-<a href=#21 id=21 data-nosnippet>21</a>) -&gt; <span class="kw">crate</span>::Runtime::Error::Result::Type&lt;()&gt; {
+<a href=#21 id=21 data-nosnippet>21</a>) -&gt; ::Generator::Runtime::Error::Result::Type&lt;()&gt; {
 <a href=#22 id=22 data-nosnippet>22</a>	<span class="kw">let </span>Text = <span class="kw">super</span>::ReadFile::Fn(Path)<span class="question-mark">?</span>;
 <a href=#23 id=23 data-nosnippet>23</a>
 <a href=#24 id=24 data-nosnippet>24</a>	<span class="kw">let </span>Parsed = Parse(<span class="kw-2">&amp;</span>Text).ok_or_else(|| {
-<a href=#25 id=25 data-nosnippet>25</a>		<span class="kw">crate</span>::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
+<a href=#25 id=25 data-nosnippet>25</a>		::Generator::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
 <a href=#26 id=26 data-nosnippet>26</a>			<span class="string">"{What} text did not parse"
 <a href=#27 id=27 data-nosnippet>27</a>		</span>))
 <a href=#28 id=28 data-nosnippet>28</a>	})<span class="question-mark">?</span>;
 <a href=#29 id=29 data-nosnippet>29</a>
-<a href=#30 id=30 data-nosnippet>30</a>	Check(<span class="kw-2">&amp;</span>Parsed).map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
+<a href=#30 id=30 data-nosnippet>30</a>	Check(<span class="kw-2">&amp;</span>Parsed).map_err(::Generator::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
 <a href=#31 id=31 data-nosnippet>31</a>
-<a href=#32 id=32 data-nosnippet>32</a>	<span class="kw">crate</span>::Runtime::Report::Line::Fn(
+<a href=#32 id=32 data-nosnippet>32</a>	::Runtime::Report::Line::Fn(
 <a href=#33 id=33 data-nosnippet>33</a>		Evidential::Record::Word::Enum::Enum::Done,
 <a href=#34 id=34 data-nosnippet>34</a>		<span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span>Path.display().to_string(), <span class="kw-2">&amp;</span>Digest(<span class="kw-2">&amp;</span>Parsed)],
 <a href=#35 id=35 data-nosnippet>35</a>	);

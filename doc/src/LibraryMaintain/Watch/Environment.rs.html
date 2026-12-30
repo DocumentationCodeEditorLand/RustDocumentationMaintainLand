@@ -10,7 +10,7 @@
 <a href=#10 id=10 data-nosnippet>10</a></span><span class="kw">pub fn </span>Fn(Root:<span class="kw-2">&amp;</span>Path, Port:u16, Variant:<span class="kw-2">&amp;</span>str) -&gt; Vec&lt;(String, String)&gt; {
 <a href=#11 id=11 data-nosnippet>11</a>	<span class="kw">let </span>Bin = Root.join(<span class="string">"node_modules"</span>).join(<span class="string">".bin"</span>);
 <a href=#12 id=12 data-nosnippet>12</a>
-<a href=#13 id=13 data-nosnippet>13</a>	<span class="kw">let </span>Path = <span class="kw">crate</span>::Runtime::Shell::Environment::Path::Fn(<span class="kw-2">&amp;</span>[Bin]);
+<a href=#13 id=13 data-nosnippet>13</a>	<span class="kw">let </span>Path = ::Runtime::Shell::Environment::Path::Fn(<span class="kw-2">&amp;</span>[Bin]);
 <a href=#14 id=14 data-nosnippet>14</a>
 <a href=#15 id=15 data-nosnippet>15</a>	<span class="macro">vec!</span>[
 <a href=#16 id=16 data-nosnippet>16</a>		(String::from(<span class="string">"LiveReloadPort"</span>), Port.to_string()),

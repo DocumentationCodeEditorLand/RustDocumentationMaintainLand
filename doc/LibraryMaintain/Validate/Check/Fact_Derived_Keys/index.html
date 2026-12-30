@@ -11,7 +11,7 @@ authored routing arms:
 </li>
 <li>This validator does not re-derive protocol methods or <code>Route.rs</code> channels
 itself. It calls the owning Rust API
-<code>crate::Derive::FactKeys::Check::At::Fn(&amp;Root)</code> — which recomputes both
+<code>::Derive::FactKeys::Check::At::Fn(&amp;Root)</code> — which recomputes both
 artifacts through <code>Compute::Fn</code> and compares the committed <code>Keys.rs</code> and
 certificate text (including their input/output digests, sorted/unique
 first-appearance <code>LanguageFeatureChannels</code> and counts) — and maps a

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Derive","Derived","Facts","Families","Model","Render"]};

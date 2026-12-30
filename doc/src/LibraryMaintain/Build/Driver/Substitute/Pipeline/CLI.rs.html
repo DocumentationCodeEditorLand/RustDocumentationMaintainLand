@@ -8,15 +8,15 @@
 <a href=#8 id=8 data-nosnippet>8</a>///
 <a href=#9 id=9 data-nosnippet>9</a>/// # Errors
 <a href=#10 id=10 data-nosnippet>10</a>///
-<a href=#11 id=11 data-nosnippet>11</a>/// Returns `Runtime::Error::Enum::Refused` when the port is absent, the plan
-<a href=#12 id=12 data-nosnippet>12</a>/// cannot be derived, the service is undeclared, the fold refuses, or a store
-<a href=#13 id=13 data-nosnippet>13</a>/// read, write, settle, receipt, reduction or key refresh fails.
+<a href=#11 id=11 data-nosnippet>11</a>/// Returns `Generator::Runtime::Error::Enum::Refused` when the port is absent,
+<a href=#12 id=12 data-nosnippet>12</a>/// the plan cannot be derived, the service is undeclared, the fold refuses, or
+<a href=#13 id=13 data-nosnippet>13</a>/// a store read, write, settle, receipt, reduction or key refresh fails.
 <a href=#14 id=14 data-nosnippet>14</a></span><span class="kw">pub fn </span>Fn(
 <a href=#15 id=15 data-nosnippet>15</a>	Service:<span class="kw-2">&amp;</span>str,
 <a href=#16 id=16 data-nosnippet>16</a>
 <a href=#17 id=17 data-nosnippet>17</a>	DryRun:bool,
-<a href=#18 id=18 data-nosnippet>18</a>) -&gt; <span class="kw">crate</span>::Runtime::Error::Result::Type&lt;()&gt; {
-<a href=#19 id=19 data-nosnippet>19</a>	<span class="kw">let </span>Root = <span class="kw">crate</span>::Runtime::Root::Fn::Fn()<span class="question-mark">?</span>;
+<a href=#18 id=18 data-nosnippet>18</a>) -&gt; ::Generator::Runtime::Error::Result::Type&lt;()&gt; {
+<a href=#19 id=19 data-nosnippet>19</a>	<span class="kw">let </span>Root = ::Runtime::Root::Fn::Fn()<span class="question-mark">?</span>;
 <a href=#20 id=20 data-nosnippet>20</a>
 <a href=#21 id=21 data-nosnippet>21</a>	<span class="kw">let </span>Knowledge = Root.join(Common::Profile::Layout::Build::StoreFile::Const);
 <a href=#22 id=22 data-nosnippet>22</a>
@@ -26,14 +26,14 @@
 <a href=#26 id=26 data-nosnippet>26</a>		.into_iter()
 <a href=#27 id=27 data-nosnippet>27</a>		.find(|Each| Each.ID == <span class="string">"Procedure/Substitute"</span>)
 <a href=#28 id=28 data-nosnippet>28</a>		.ok_or_else(|| {
-<a href=#29 id=29 data-nosnippet>29</a>			<span class="kw">crate</span>::Runtime::Error::Enum::Refused(String::from(
+<a href=#29 id=29 data-nosnippet>29</a>			::Generator::Runtime::Error::Enum::Refused(String::from(
 <a href=#30 id=30 data-nosnippet>30</a>				<span class="string">"substitute plan refused: port `Procedure/Substitute` is not \
 <a href=#31 id=31 data-nosnippet>31</a>				 declared"</span>,
 <a href=#32 id=32 data-nosnippet>32</a>			))
 <a href=#33 id=33 data-nosnippet>33</a>		})<span class="question-mark">?</span>;
 <a href=#34 id=34 data-nosnippet>34</a>
 <a href=#35 id=35 data-nosnippet>35</a>	<span class="kw">let </span>Plan = Store::Workflow::Procedure::Plan::Fn(<span class="kw-2">&amp;</span>Port, <span class="kw-2">&amp;</span>Profile, Service)
-<a href=#36 id=36 data-nosnippet>36</a>		.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
+<a href=#36 id=36 data-nosnippet>36</a>		.map_err(::Generator::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
 <a href=#37 id=37 data-nosnippet>37</a>
 <a href=#38 id=38 data-nosnippet>38</a>	<span class="kw">if </span>DryRun {
 <a href=#39 id=39 data-nosnippet>39</a>		<span class="macro">println!</span>(
@@ -56,13 +56,13 @@
 <a href=#56 id=56 data-nosnippet>56</a>		<span class="kw">return </span><span class="prelude-val">Ok</span>(());
 <a href=#57 id=57 data-nosnippet>57</a>	}
 <a href=#58 id=58 data-nosnippet>58</a>
-<a href=#59 id=59 data-nosnippet>59</a>	<span class="kw">let </span>Services = <span class="kw">crate</span>::Build::Contract::Fact::Read::Fn(
+<a href=#59 id=59 data-nosnippet>59</a>	<span class="kw">let </span>Services = ::Generator::Fact::Read::Fn(
 <a href=#60 id=60 data-nosnippet>60</a>		<span class="kw-2">&amp;</span>Knowledge,
 <a href=#61 id=61 data-nosnippet>61</a>		<span class="string">"services"</span>,
 <a href=#62 id=62 data-nosnippet>62</a>		Store::Contract::Service::Read,
 <a href=#63 id=63 data-nosnippet>63</a>	)
 <a href=#64 id=64 data-nosnippet>64</a>	.map_err(|Cause| {
-<a href=#65 id=65 data-nosnippet>65</a>		<span class="kw">crate</span>::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
+<a href=#65 id=65 data-nosnippet>65</a>		::Generator::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
 <a href=#66 id=66 data-nosnippet>66</a>			<span class="string">"substitute {Service}: services unreadable: {Cause}"
 <a href=#67 id=67 data-nosnippet>67</a>		</span>))
 <a href=#68 id=68 data-nosnippet>68</a>	})<span class="question-mark">?</span>;
@@ -73,7 +73,7 @@
 <a href=#73 id=73 data-nosnippet>73</a>			.find(|Each| <span class="macro">format!</span>(<span class="string">"{}@{}"</span>, Each.ID, Each.Module) == Service),
 <a href=#74 id=74 data-nosnippet>74</a>		Row,
 <a href=#75 id=75 data-nosnippet>75</a>		{
-<a href=#76 id=76 data-nosnippet>76</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="kw">crate</span>::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
+<a href=#76 id=76 data-nosnippet>76</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(::Generator::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
 <a href=#77 id=77 data-nosnippet>77</a>				<span class="string">"substitute {Service}: service is not declared in the store"
 <a href=#78 id=78 data-nosnippet>78</a>			</span>)));
 <a href=#79 id=79 data-nosnippet>79</a>		}
@@ -81,7 +81,7 @@
 <a href=#81 id=81 data-nosnippet>81</a>
 <a href=#82 id=82 data-nosnippet>82</a>	<span class="kw">let </span>Boundaries =
 <a href=#83 id=83 data-nosnippet>83</a>		Store::Interface::Boundary::Read(<span class="kw-2">&amp;</span>Knowledge).map_err(|Cause| {
-<a href=#84 id=84 data-nosnippet>84</a>			<span class="kw">crate</span>::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
+<a href=#84 id=84 data-nosnippet>84</a>			::Generator::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
 <a href=#85 id=85 data-nosnippet>85</a>				<span class="string">"substitute {Service}: boundaries unreadable: {Cause}"
 <a href=#86 id=86 data-nosnippet>86</a>			</span>))
 <a href=#87 id=87 data-nosnippet>87</a>		})<span class="question-mark">?</span>;
@@ -92,13 +92,13 @@
 <a href=#92 id=92 data-nosnippet>92</a>		.map(|Each| Each.Holes)
 <a href=#93 id=93 data-nosnippet>93</a>		.unwrap_or(<span class="number">0</span>);
 <a href=#94 id=94 data-nosnippet>94</a>
-<a href=#95 id=95 data-nosnippet>95</a>	<span class="kw">let </span>Consumers = <span class="kw">crate</span>::Build::Contract::Fact::Read::Fn(
+<a href=#95 id=95 data-nosnippet>95</a>	<span class="kw">let </span>Consumers = ::Generator::Fact::Read::Fn(
 <a href=#96 id=96 data-nosnippet>96</a>		<span class="kw-2">&amp;</span>Knowledge,
 <a href=#97 id=97 data-nosnippet>97</a>		<span class="string">"consumers"</span>,
 <a href=#98 id=98 data-nosnippet>98</a>		Store::Projection::Consumer::Read,
 <a href=#99 id=99 data-nosnippet>99</a>	)
 <a href=#100 id=100 data-nosnippet>100</a>	.map_err(|Cause| {
-<a href=#101 id=101 data-nosnippet>101</a>		<span class="kw">crate</span>::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
+<a href=#101 id=101 data-nosnippet>101</a>		::Generator::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
 <a href=#102 id=102 data-nosnippet>102</a>			<span class="string">"substitute {Service}: consumers unreadable: {Cause}"
 <a href=#103 id=103 data-nosnippet>103</a>		</span>))
 <a href=#104 id=104 data-nosnippet>104</a>	})<span class="question-mark">?</span>;

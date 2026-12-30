@@ -3,7 +3,7 @@
     Destination: &amp;<a class="struct" href="https://doc.rust-lang.org/nightly/std/path/struct.Path.html" title="struct std::path::Path">Path</a>,
     DryRun: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.bool.html">bool</a>,
     Apply: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.bool.html">bool</a>,
-) -&gt; <a class="type" href="../../Runtime/Error/Result/type.Type.html" title="type LibraryMaintain::Runtime::Error::Result::Type">Type</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Print the plan, then copy the files that differ only on request.</p>
+) -&gt; Type&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Print the plan, then copy the files that differ only on request.</p>
 <h2 id="errors"><a class="doc-anchor" href="#errors">§</a>Errors</h2>
 <p>Returns <code>Err</code> when <code>DryRun</code> and <code>Apply</code> are both set, when <code>Source</code> is not
 a directory, when the source cannot be read or walked, or when a

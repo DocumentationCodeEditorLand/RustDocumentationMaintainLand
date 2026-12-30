@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["BindingGroup","BindingRow","KeyGroup","KindGroup","KindRow","LegacyGroup"]};

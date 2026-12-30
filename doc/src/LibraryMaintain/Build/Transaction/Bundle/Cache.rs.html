@@ -2,7 +2,7 @@
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! ## Contract
 <a href=#4 id=4 data-nosnippet>4</a>//!
-<a href=#5 id=5 data-nosnippet>5</a>//! - `Run::Fn(Root, Request, Out_Dir, Out_Rel, Generator, Env, Full,
+<a href=#5 id=5 data-nosnippet>5</a>//! - `Run::Fn(Root, Request, Out_Directory, Out_Rel, Generator, Env, Full,
 <a href=#6 id=6 data-nosnippet>6</a>//!   Validate)`: with `LAND_REACTOR_BUILD=1`, computes a content fingerprint
 <a href=#7 id=7 data-nosnippet>7</a>//!   over the bundle stage inputs (`Fingerprint`: the request document, the
 <a href=#8 id=8 data-nosnippet>8</a>//!   resolved bundle-shaping environment and the Rest generator binary's
@@ -22,65 +22,66 @@
 <a href=#22 id=22 data-nosnippet>22</a>//!   failed run; a `Validate` error on a cached candidate is a miss or repair,
 <a href=#23 id=23 data-nosnippet>23</a>//!   never a build failure.
 <a href=#24 id=24 data-nosnippet>24</a>//! - Cache location: `LAND_REACTOR_BUNDLE_CACHE` when set (absolute or relative
-<a href=#25 id=25 data-nosnippet>25</a>//!   to the workspace root), else
-<a href=#26 id=26 data-nosnippet>26</a>//!   `&lt;workspace&gt;/Target/build-reactor/bundle-cache`; one typed
-<a href=#27 id=27 data-nosnippet>27</a>//!   `Hosted::Cache::Manager` entry per fingerprint lives under
-<a href=#28 id=28 data-nosnippet>28</a>//!   `entries/maintain-bundle/...` (namespace `maintain-bundle`, name and
-<a href=#29 id=29 data-nosnippet>29</a>//!   source the fingerprint, producer `FORMAT`), replaced atomically through
-<a href=#30 id=30 data-nosnippet>30</a>//!   the manager, and output bytes live under `blobs/&lt;sha256&gt;`.
-<a href=#31 id=31 data-nosnippet>31</a>//! - Collection uses `Hosted::Cache::Manager::Collect_Keeping` to keep the
-<a href=#32 id=32 data-nosnippet>32</a>//!   just-recorded entry and at most `LAND_REACTOR_BUNDLE_CACHE_MAX_RECORDS`
-<a href=#33 id=33 data-nosnippet>33</a>//!   (default 8, `0` unbounded) newest records, then deletes orphan blobs older
-<a href=#34 id=34 data-nosnippet>34</a>//!   than the temp grace and prunes only `.land-cache-*` leftover temp files
-<a href=#35 id=35 data-nosnippet>35</a>//!   older than `LAND_REACTOR_BUNDLE_CACHE_TEMP_GRACE_SECS` (default 300 s).
-<a href=#36 id=36 data-nosnippet>36</a>//! - Traces: with `LAND_REACTOR_BUILD=1`, one `[land-reactor-build]
-<a href=#37 id=37 data-nosnippet>37</a>//!   bundle-cache ...` line per decision (hit, repair, miss, skip, gc) to
-<a href=#38 id=38 data-nosnippet>38</a>//!   stderr, and fixed-size hit/repair/miss/skip/pruned counters
-<a href=#39 id=39 data-nosnippet>39</a>//!   (`Counters::Snapshot`).
-<a href=#40 id=40 data-nosnippet>40</a>//!
-<a href=#41 id=41 data-nosnippet>41</a>//! ## Limits
-<a href=#42 id=42 data-nosnippet>42</a>//!
-<a href=#43 id=43 data-nosnippet>43</a>//! - The fingerprint is conservative, not minimal: the request fields and cache
-<a href=#44 id=44 data-nosnippet>44</a>//!   key, the selected bundle-shaping environment names, the explicit
-<a href=#45 id=45 data-nosnippet>45</a>//!   test-build identity (`Environment::Test_Build`: mode, normalized roots and
-<a href=#46 id=46 data-nosnippet>46</a>//!   harness) and the Rest generator binary's size/mtime. A rebuild of Rest is
-<a href=#47 id=47 data-nosnippet>47</a>//!   a conservative miss.
-<a href=#48 id=48 data-nosnippet>48</a>//! - The compiled Rest tree is covered by `Request.Source_Digest` (Rest's
-<a href=#49 id=49 data-nosnippet>49</a>//!   `out`, extensions, product, manifest and asar digests), computed by the
-<a href=#50 id=50 data-nosnippet>50</a>//!   caller before the request is written.
-<a href=#51 id=51 data-nosnippet>51</a>//! - Output validity is Rest's manifest plus the SHA-256 of every listed file
-<a href=#52 id=52 data-nosnippet>52</a>//!   and of the manifest text itself, not a fresh scan of unlisted files in
-<a href=#53 id=53 data-nosnippet>53</a>//!   `Out_Dir`; Rest publishes `Out_Dir` atomically, so an unlisted extra file
-<a href=#54 id=54 data-nosnippet>54</a>//!   is ignored. Missing or altered listed files and manifest are repaired from
-<a href=#55 id=55 data-nosnippet>55</a>//!   verified blobs.
-<a href=#56 id=56 data-nosnippet>56</a>//! - Repairs write output files through a sibling temp and remove it on
-<a href=#57 id=57 data-nosnippet>57</a>//!   failure; a crash between write and rename can leave one hidden temp file
-<a href=#58 id=58 data-nosnippet>58</a>//!   in `Out_Dir`, which the next full Rest publish replaces.
-<a href=#59 id=59 data-nosnippet>59</a>//! - Records are content-addressed and written atomically through the shared
-<a href=#60 id=60 data-nosnippet>60</a>//!   manager; the manager's lock guards only collection/refresh. Each run holds
-<a href=#61 id=61 data-nosnippet>61</a>//!   an advisory slot lease so concurrent collection never evicts the entry
-<a href=#62 id=62 data-nosnippet>62</a>//!   under an in-flight hit, repair or capture. Orphan blob collection only
-<a href=#63 id=63 data-nosnippet>63</a>//!   removes blobs older than the grace period, so a concurrent capture is
-<a href=#64 id=64 data-nosnippet>64</a>//!   never robbed of a fresh blob. A concurrent eviction can at worst force the
-<a href=#65 id=65 data-nosnippet>65</a>//!   other build's repair to fall back to `Full`.
-<a href=#66 id=66 data-nosnippet>66</a>//! - Does not run or own the Rest bundler or manifest schema; the caller passes
-<a href=#67 id=67 data-nosnippet>67</a>//!   `Full` and `Validate`.
-<a href=#68 id=68 data-nosnippet>68</a>//!
-<a href=#69 id=69 data-nosnippet>69</a>//! Because: `Rest WorkbenchBundle` bundles the whole compiled workbench with
-<a href=#70 id=70 data-nosnippet>70</a>//! Rolldown on every bundled `Maintain Build`, while the published bundle is a
-<a href=#71 id=71 data-nosnippet>71</a>//! pure function of the request (which already carries a content cache key and
-<a href=#72 id=72 data-nosnippet>72</a>//! compiled-tree source digest) and the Rest binary.
-<a href=#73 id=73 data-nosnippet>73</a>
-<a href=#74 id=74 data-nosnippet>74</a></span><span class="kw">pub mod </span>Fingerprint;
-<a href=#75 id=75 data-nosnippet>75</a>
-<a href=#76 id=76 data-nosnippet>76</a><span class="kw">pub mod </span>Marker;
-<a href=#77 id=77 data-nosnippet>77</a>
-<a href=#78 id=78 data-nosnippet>78</a><span class="kw">pub mod </span>Outputs;
-<a href=#79 id=79 data-nosnippet>79</a>
-<a href=#80 id=80 data-nosnippet>80</a><span class="kw">pub mod </span>Run;
-<a href=#81 id=81 data-nosnippet>81</a>
-<a href=#82 id=82 data-nosnippet>82</a><span class="attr">#[cfg(test)]
-<a href=#83 id=83 data-nosnippet>83</a></span><span class="kw">mod </span>Tests {
-<a href=#84 id=84 data-nosnippet>84</a>	<span class="macro">include!</span>(<span class="string">"Cache/Tests.rs"</span>);
-<a href=#85 id=85 data-nosnippet>85</a>}
+<a href=#25 id=25 data-nosnippet>25</a>//!   to the workspace root), else `&lt;Hosted::Cache::Shared::Root&gt;/bundle-cache`
+<a href=#26 id=26 data-nosnippet>26</a>//!   (the shared main-checkout `Target/build-reactor/bundle-cache`, overridden
+<a href=#27 id=27 data-nosnippet>27</a>//!   by `LAND_REACTOR_BUNDLE_CACHE` or `LAND_SHARED_CACHE`); one typed
+<a href=#28 id=28 data-nosnippet>28</a>//!   `Hosted::Cache::Manager` entry per fingerprint lives under
+<a href=#29 id=29 data-nosnippet>29</a>//!   `entries/maintain-bundle/...` (namespace `maintain-bundle`, name and
+<a href=#30 id=30 data-nosnippet>30</a>//!   source the fingerprint, producer `FORMAT`), replaced atomically through
+<a href=#31 id=31 data-nosnippet>31</a>//!   the manager, and output bytes live under `blobs/&lt;sha256&gt;`.
+<a href=#32 id=32 data-nosnippet>32</a>//! - Collection uses `Hosted::Cache::Manager::Collect_Keeping` to keep the
+<a href=#33 id=33 data-nosnippet>33</a>//!   just-recorded entry and at most `LAND_REACTOR_BUNDLE_CACHE_MAX_RECORDS`
+<a href=#34 id=34 data-nosnippet>34</a>//!   (default 8, `0` unbounded) newest records, then deletes orphan blobs older
+<a href=#35 id=35 data-nosnippet>35</a>//!   than the temp grace and prunes only `.land-cache-*` leftover temp files
+<a href=#36 id=36 data-nosnippet>36</a>//!   older than `LAND_REACTOR_BUNDLE_CACHE_TEMP_GRACE_SECS` (default 300 s).
+<a href=#37 id=37 data-nosnippet>37</a>//! - Traces: with `LAND_REACTOR_BUILD=1`, one `[land-reactor-build]
+<a href=#38 id=38 data-nosnippet>38</a>//!   bundle-cache ...` line per decision (hit, repair, miss, skip, gc) to
+<a href=#39 id=39 data-nosnippet>39</a>//!   stderr, and fixed-size hit/repair/miss/skip/pruned counters
+<a href=#40 id=40 data-nosnippet>40</a>//!   (`Counters::Snapshot`).
+<a href=#41 id=41 data-nosnippet>41</a>//!
+<a href=#42 id=42 data-nosnippet>42</a>//! ## Limits
+<a href=#43 id=43 data-nosnippet>43</a>//!
+<a href=#44 id=44 data-nosnippet>44</a>//! - The fingerprint is conservative, not minimal: the request fields and cache
+<a href=#45 id=45 data-nosnippet>45</a>//!   key, the selected bundle-shaping environment names, the explicit
+<a href=#46 id=46 data-nosnippet>46</a>//!   test-build identity (`Environment::Test_Build`: mode, normalized roots and
+<a href=#47 id=47 data-nosnippet>47</a>//!   harness) and the Rest generator binary's size/mtime. A rebuild of Rest is
+<a href=#48 id=48 data-nosnippet>48</a>//!   a conservative miss.
+<a href=#49 id=49 data-nosnippet>49</a>//! - The compiled Rest tree is covered by `Request.Source_Digest` (Rest's
+<a href=#50 id=50 data-nosnippet>50</a>//!   `out`, extensions, product, manifest and asar digests), computed by the
+<a href=#51 id=51 data-nosnippet>51</a>//!   caller before the request is written.
+<a href=#52 id=52 data-nosnippet>52</a>//! - Output validity is Rest's manifest plus the SHA-256 of every listed file
+<a href=#53 id=53 data-nosnippet>53</a>//!   and of the manifest text itself, not a fresh scan of unlisted files in
+<a href=#54 id=54 data-nosnippet>54</a>//!   `Out_Directory`; Rest publishes `Out_Directory` atomically, so an unlisted
+<a href=#55 id=55 data-nosnippet>55</a>//!   extra file is ignored. Missing or altered listed files and manifest are
+<a href=#56 id=56 data-nosnippet>56</a>//!   repaired from verified blobs.
+<a href=#57 id=57 data-nosnippet>57</a>//! - Repairs write output files through a sibling temp and remove it on
+<a href=#58 id=58 data-nosnippet>58</a>//!   failure; a crash between write and rename can leave one hidden temp file
+<a href=#59 id=59 data-nosnippet>59</a>//!   in `Out_Directory`, which the next full Rest publish replaces.
+<a href=#60 id=60 data-nosnippet>60</a>//! - Records are content-addressed and written atomically through the shared
+<a href=#61 id=61 data-nosnippet>61</a>//!   manager; the manager's lock guards only collection/refresh. Each run holds
+<a href=#62 id=62 data-nosnippet>62</a>//!   an advisory slot lease so concurrent collection never evicts the entry
+<a href=#63 id=63 data-nosnippet>63</a>//!   under an in-flight hit, repair or capture. Orphan blob collection only
+<a href=#64 id=64 data-nosnippet>64</a>//!   removes blobs older than the grace period, so a concurrent capture is
+<a href=#65 id=65 data-nosnippet>65</a>//!   never robbed of a fresh blob. A concurrent eviction can at worst force the
+<a href=#66 id=66 data-nosnippet>66</a>//!   other build's repair to fall back to `Full`.
+<a href=#67 id=67 data-nosnippet>67</a>//! - Does not run or own the Rest bundler or manifest schema; the caller passes
+<a href=#68 id=68 data-nosnippet>68</a>//!   `Full` and `Validate`.
+<a href=#69 id=69 data-nosnippet>69</a>//!
+<a href=#70 id=70 data-nosnippet>70</a>//! Because: `Rest WorkbenchBundle` bundles the whole compiled workbench with
+<a href=#71 id=71 data-nosnippet>71</a>//! Rolldown on every bundled `Maintain Build`, while the published bundle is a
+<a href=#72 id=72 data-nosnippet>72</a>//! pure function of the request (which already carries a content cache key and
+<a href=#73 id=73 data-nosnippet>73</a>//! compiled-tree source digest) and the Rest binary.
+<a href=#74 id=74 data-nosnippet>74</a>
+<a href=#75 id=75 data-nosnippet>75</a></span><span class="kw">pub mod </span>Fingerprint;
+<a href=#76 id=76 data-nosnippet>76</a>
+<a href=#77 id=77 data-nosnippet>77</a><span class="kw">pub mod </span>Marker;
+<a href=#78 id=78 data-nosnippet>78</a>
+<a href=#79 id=79 data-nosnippet>79</a><span class="kw">pub mod </span>Outputs;
+<a href=#80 id=80 data-nosnippet>80</a>
+<a href=#81 id=81 data-nosnippet>81</a><span class="kw">pub mod </span>Run;
+<a href=#82 id=82 data-nosnippet>82</a>
+<a href=#83 id=83 data-nosnippet>83</a><span class="attr">#[cfg(test)]
+<a href=#84 id=84 data-nosnippet>84</a></span><span class="kw">mod </span>Tests {
+<a href=#85 id=85 data-nosnippet>85</a>	<span class="macro">include!</span>(<span class="string">"Cache/Tests.rs"</span>);
+<a href=#86 id=86 data-nosnippet>86</a>}
 </code></pre></div></section></main></body></html>

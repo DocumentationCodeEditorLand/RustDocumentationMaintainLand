@@ -77,8 +77,9 @@
 <a href=#77 id=77 data-nosnippet>77</a>
 <a href=#78 id=78 data-nosnippet>78</a>	<span class="kw">let </span>Serve = Rest_Tree.join(<span class="string">"serve.js"</span>);
 <a href=#79 id=79 data-nosnippet>79</a>
-<a href=#80 id=80 data-nosnippet>80</a>	std::fs::write(<span class="kw-2">&amp;</span>Serve, Render(<span class="kw-2">&amp;</span>Name))<span class="question-mark">?</span>;
-<a href=#81 id=81 data-nosnippet>81</a>
-<a href=#82 id=82 data-nosnippet>82</a>	<span class="prelude-val">Ok</span>(Serve)
-<a href=#83 id=83 data-nosnippet>83</a>}
+<a href=#80 id=80 data-nosnippet>80</a>	Hosted::File::WriteChanged::Fn(<span class="kw-2">&amp;</span>Serve, <span class="kw-2">&amp;</span>Render(<span class="kw-2">&amp;</span>Name))
+<a href=#81 id=81 data-nosnippet>81</a>		.map_err(std::io::Error::other)<span class="question-mark">?</span>;
+<a href=#82 id=82 data-nosnippet>82</a>
+<a href=#83 id=83 data-nosnippet>83</a>	<span class="prelude-val">Ok</span>(Serve)
+<a href=#84 id=84 data-nosnippet>84</a>}
 </code></pre></div></section></main></body></html>

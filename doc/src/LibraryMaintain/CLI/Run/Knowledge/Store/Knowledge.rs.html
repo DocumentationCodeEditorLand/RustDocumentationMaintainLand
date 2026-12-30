@@ -26,7 +26,7 @@
 <a href=#26 id=26 data-nosnippet>26</a>	<span class="kw">if </span>Show {
 <a href=#27 id=27 data-nosnippet>27</a>		<span class="kw">let </span>(Count, Keys) =
 <a href=#28 id=28 data-nosnippet>28</a>			<span class="kw">crate</span>::Knowledge::Ingest::Show::Fn(std::path::Path::new(<span class="kw-2">&amp;</span>Store))
-<a href=#29 id=29 data-nosnippet>29</a>				.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Knowledge)<span class="question-mark">?</span>;
+<a href=#29 id=29 data-nosnippet>29</a>				.map_err(::Generator::Runtime::Error::Enum::Knowledge)<span class="question-mark">?</span>;
 <a href=#30 id=30 data-nosnippet>30</a>
 <a href=#31 id=31 data-nosnippet>31</a>		<span class="macro">println!</span>(<span class="string">"store {} holds {} service record(s)"</span>, Store, Count);
 <a href=#32 id=32 data-nosnippet>32</a>
@@ -38,7 +38,7 @@
 <a href=#38 id=38 data-nosnippet>38</a>	}
 <a href=#39 id=39 data-nosnippet>39</a>
 <a href=#40 id=40 data-nosnippet>40</a>	<span class="kw">let </span>Ingest = Ingest.ok_or_else(|| {
-<a href=#41 id=41 data-nosnippet>41</a>		<span class="kw">crate</span>::Runtime::Error::Enum::Refused(String::from(
+<a href=#41 id=41 data-nosnippet>41</a>		::Generator::Runtime::Error::Enum::Refused(String::from(
 <a href=#42 id=42 data-nosnippet>42</a>			<span class="string">"Knowledge needs --Ingest &lt;facts.json&gt; or --Show"</span>,
 <a href=#43 id=43 data-nosnippet>43</a>		))
 <a href=#44 id=44 data-nosnippet>44</a>	})<span class="question-mark">?</span>;
@@ -49,12 +49,13 @@
 <a href=#49 id=49 data-nosnippet>49</a>			std::path::Path::new(<span class="kw-2">&amp;</span>Store),
 <a href=#50 id=50 data-nosnippet>50</a>			std::path::Path::new(<span class="kw-2">&amp;</span>Ingest),
 <a href=#51 id=51 data-nosnippet>51</a>		)
-<a href=#52 id=52 data-nosnippet>52</a>		.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Knowledge)<span class="question-mark">?</span>,
+<a href=#52 id=52 data-nosnippet>52</a>		.map_err(::Generator::Runtime::Error::Enum::Knowledge)<span class="question-mark">?</span>,
 <a href=#53 id=53 data-nosnippet>53</a>		Store
 <a href=#54 id=54 data-nosnippet>54</a>	);
 <a href=#55 id=55 data-nosnippet>55</a>
 <a href=#56 id=56 data-nosnippet>56</a>	<span class="prelude-val">Ok</span>(())
 <a href=#57 id=57 data-nosnippet>57</a>}
 <a href=#58 id=58 data-nosnippet>58</a>
-<a href=#59 id=59 data-nosnippet>59</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{Error::Result::Type, Root};
+<a href=#59 id=59 data-nosnippet>59</a><span class="kw">use </span>::Generator::Runtime::Error::Result::Type;
+<a href=#60 id=60 data-nosnippet>60</a><span class="kw">use </span>::Runtime::Root;
 </code></pre></div></section></main></body></html>

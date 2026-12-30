@@ -30,7 +30,7 @@
 <a href=#30 id=30 data-nosnippet>30</a>		Enum::Refused(<span class="macro">format!</span>(<span class="string">"No working directory: {}"</span>, Cause))
 <a href=#31 id=31 data-nosnippet>31</a>	})<span class="question-mark">?</span>;
 <a href=#32 id=32 data-nosnippet>32</a>
-<a href=#33 id=33 data-nosnippet>33</a>	<span class="kw">let </span>LandRoot = <span class="kw">crate</span>::Runtime::Root::Fn::Fn()<span class="question-mark">?</span>;
+<a href=#33 id=33 data-nosnippet>33</a>	<span class="kw">let </span>LandRoot = ::Runtime::Root::Fn::Fn()<span class="question-mark">?</span>;
 <a href=#34 id=34 data-nosnippet>34</a>
 <a href=#35 id=35 data-nosnippet>35</a>	<span class="comment">// Publish the same provider-owned Increment and define globals `Build`
 <a href=#36 id=36 data-nosnippet>36</a>	// gives its children, so the dev command and the Sky/Cocoon it starts
@@ -142,7 +142,7 @@
 <a href=#142 id=142 data-nosnippet>142</a>
 <a href=#143 id=143 data-nosnippet>143</a>	<span class="kw">let </span>Code = <span class="kw">match </span>Generation {
 <a href=#144 id=144 data-nosnippet>144</a>		<span class="prelude-val">Some</span>(Generation) =&gt; {
-<a href=#145 id=145 data-nosnippet>145</a>			<span class="kw">let </span>Policy = <span class="kw">crate</span>::Runtime::Command::Supervise::Policy::Fn();
+<a href=#145 id=145 data-nosnippet>145</a>			<span class="kw">let </span>Policy = ::Runtime::Command::Supervise::Policy::Fn();
 <a href=#146 id=146 data-nosnippet>146</a>
 <a href=#147 id=147 data-nosnippet>147</a>			Stream::Supervised(
 <a href=#148 id=148 data-nosnippet>148</a>				ShellCommand.as_str(),
@@ -186,14 +186,12 @@
 <a href=#186 id=186 data-nosnippet>186</a><span class="kw">use </span>std::{collections::HashMap, path::PathBuf};
 <a href=#187 id=187 data-nosnippet>187</a>
 <a href=#188 id=188 data-nosnippet>188</a><span class="kw">use </span>colored::Colorize;
-<a href=#189 id=189 data-nosnippet>189</a>
-<a href=#190 id=190 data-nosnippet>190</a><span class="kw">use crate</span>::{
-<a href=#191 id=191 data-nosnippet>191</a>	CLI::Run::Contract::{Argument::Struct, Verb::Enum <span class="kw">as </span>Verb},
-<a href=#192 id=192 data-nosnippet>192</a>	Configuration,
-<a href=#193 id=193 data-nosnippet>193</a>	Configuration::Profile::Struct <span class="kw">as </span>Profile,
-<a href=#194 id=194 data-nosnippet>194</a>	Runtime::{
-<a href=#195 id=195 data-nosnippet>195</a>		Command::Stream,
-<a href=#196 id=196 data-nosnippet>196</a>		Error::{Enum, Result::Type},
-<a href=#197 id=197 data-nosnippet>197</a>	},
-<a href=#198 id=198 data-nosnippet>198</a>};
+<a href=#189 id=189 data-nosnippet>189</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#190 id=190 data-nosnippet>190</a><span class="kw">use </span>::Runtime::Command::Stream;
+<a href=#191 id=191 data-nosnippet>191</a>
+<a href=#192 id=192 data-nosnippet>192</a><span class="kw">use crate</span>::{
+<a href=#193 id=193 data-nosnippet>193</a>	CLI::Run::Contract::{Argument::Struct, Verb::Enum <span class="kw">as </span>Verb},
+<a href=#194 id=194 data-nosnippet>194</a>	Configuration,
+<a href=#195 id=195 data-nosnippet>195</a>	Configuration::Profile::Struct <span class="kw">as </span>Profile,
+<a href=#196 id=196 data-nosnippet>196</a>};
 </code></pre></div></section></main></body></html>

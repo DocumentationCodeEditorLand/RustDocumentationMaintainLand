@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Gate::Check::Surface::Build_Environment_Read_Check: ratchet runtime reads of build/profile env keys and raw environment reads"><title>LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../../../../../" data-static-root-path="../../../../../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Build_Environment_Read_Check</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Build_<wbr>Environment_<wbr>Read_<wbr>Check</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#gatechecksurfacebuild_environment_read_check-ratchet-runtime-reads-of-buildprofile-env-keys-and-raw-environment-reads" title="Gate::Check::Surface::Build_Environment_Read_Check: ratchet runtime reads of build/profile env keys and raw environment reads">Gate::Check::Surface::Build_Environment_Read_Check: ratchet runtime reads of build/profile env keys and raw environment reads</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Library<wbr>Maintain::<wbr>Gate::<wbr>Check::<wbr>Surface::<wbr>Checks</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../../../index.html">LibraryMaintain</a>::<wbr><a href="../../../../index.html">Gate</a>::<wbr><a href="../../../index.html">Check</a>::<wbr><a href="../../index.html">Surface</a>::<wbr><a href="../index.html">Checks</a></div><h1>Module <span>Build_<wbr>Environment_<wbr>Read_<wbr>Check</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../../../src/LibraryMaintain/Gate/Check/Surface/Build_Environment_Read_Check.rs.html#1-897">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="gatechecksurfacebuild_environment_read_check-ratchet-runtime-reads-of-buildprofile-env-keys-and-raw-environment-reads"><a class="doc-anchor" href="#gatechecksurfacebuild_environment_read_check-ratchet-runtime-reads-of-buildprofile-env-keys-and-raw-environment-reads">§</a>Gate::Check::Surface::Build_Environment_Read_Check: ratchet runtime reads of build/profile env keys and raw environment reads</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
+<ul>
+<li>The one raw-environment-read ratchet owner. It owns two complementary
+ratchets over first-party sources:
+<ul>
+<li>the per-<code>(Path, Key)</code> exact <code>ALLOW</code> ratchet below for runtime reads of
+build/profile keys in authored Rust (<code>Fn</code>/<code>Check</code>; currently empty
+because every such read goes through <code>Hosted::Environment::Read</code>), and</li>
+<li>the per-area total <code>BASELINE</code> ratchet (<code>Raw_Read_Scan</code>) for every raw
+Rust <code>env::var(</code>/<code>env::var_os(</code>/<code>env::vars(</code>/<code>env::vars_os(</code> and
+TypeScript <code>process.env</code> read outside <code>OWNER_FILES</code> and the marker-table
+<code>NON_READ_FILES</code>, one entry per <code>Element/&lt;Name&gt;</code> or <code>Substrate/&lt;Name&gt;</code>
+area with its recorded hit count and the reason the area is not migrated
+yet. A hit beyond the recorded count is a finding; a count below the
+baseline is a stale-baseline notice so the baseline is lowered.
+Shrinking the baseline is progress; migrating an area deletes its row.
+Do not add rows to hide new raw reads.
+<code>Validate::Check::Environment_Registry::Run</code> maps <code>Raw_Read_Scan</code> into
+its <code>Validate::Report</code> rows; the scan, <code>OWNER_FILES</code>, token lists, ignore
+directories and <code>BASELINE</code> live here only.</li>
+</ul>
+</li>
+<li><code>Fn() -&gt; Result&lt;(), String&gt;</code>: scans authored, non-test, non-generated Rust
+sources under <code>Element/*</code> and <code>Substrate/*</code> for runtime <code>env::var</code> /
+<code>env::var_os</code> reads of build/profile keys (<code>Product*</code>, <code>Tier*</code>, and the
+explicit <code>BUILD_KEYS</code> list) and fails when a read is not in <code>ALLOW</code> with
+its exact expected count and a justification, or when an allowlist row is
+stale (count changed or file gone).</li>
+<li><code>Check(Root) -&gt; Vec&lt;String&gt;</code>: the pure scanner behind <code>Fn</code>, returning
+sorted findings; empty means the tree matches the ratchet.</li>
+<li><code>Is_Build_Key(Key) -&gt; bool</code>: the one classification predicate: exact
+build/profile keys plus the <code>Tier*</code> (capability tiers) and <code>Product*</code>
+(product identity) families.</li>
+<li>A Mountain read of one of these keys must go through
+<code>LandFixTier::Resolve(Key)</code> (runtime override first for dev, then the
+generated <code>Configuration/Generated/Rest/Environment.rs</code> snapshot of the
+resolved profile/overlay env, then the caller’s default) or a compile-time
+const / <code>option_env!</code> baked by <code>Configuration/Build.rs</code>. A raw
+<code>std::env::var</code> ignores the resolved env whenever the packaged binary is
+launched without re-exporting the build variables.</li>
+<li>Legitimate runtime CLI/configuration reads (Rest/Maintain build CLIs,
+secrets, HOME/PATH, server port/data dir, debug switches) stay runtime and
+are allowlisted per <code>(Path, Key)</code> with their count and reason; the ratchet
+fails in both directions so the allowlist cannot silently rot.</li>
+</ul>
+<h3 id="limits"><a class="doc-anchor" href="#limits">§</a>Limits</h3>
+<ul>
+<li>Static literal-key scan only: <code>env::vars()</code> whole-env snapshots, keys held
+in a loop variable (for example Common’s define resolver) and
+macro-generated calls are not matched here.</li>
+<li>Comments (<code>//</code> lines) are ignored; test modules/directories, generated
+trees, build scripts and the build-script exchange/harness crates are
+excluded (see the directory/file filters and path checks in <code>Visit</code>).</li>
+<li>This check only ratchets reads; it does not prove the generated
+<code>Environment.rs</code> table is fresh for a given build (the build script owns
+regeneration and <code>cargo:rerun-if-env-changed</code> watching).</li>
+<li>The <code>BASELINE</code> scan is line-oriented (<code>Hosted::Boundary::Scan</code>), not an
+AST: a token inside a string literal on a code line is reported, and <code>//</code>
+inside a string literal truncates that line. Block comments are not
+stripped. Scanned roots are <code>Substrate</code> and <code>Element</code>; <code>Generated</code>,
+<code>Test</code>, <code>Target</code>, <code>node_modules</code>, <code>Documentation</code>, <code>dist</code>, <code>Fixtures</code>,
+<code>vendor</code>, <code>Harness</code> and <code>TestHarness</code> directories are skipped.
+Compile-time <code>env!</code>/<code>option_env!</code> and <code>import.meta.env</code> defines are not
+raw process reads and are not reported.</li>
+<li>Paths excluded by the root Cargo workspace (<code>[workspace] exclude</code>, for
+example retained research assets) are skipped by both scans.</li>
+</ul>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Raw_Read_Report.html" title="struct LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check::Raw_Read_Report">Raw_<wbr>Read_<wbr>Report</a></dt><dd>Result of the per-area all-raw-read baseline scan.</dd><dt><a class="struct" href="struct.Row.html" title="struct LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check::Row">Row</a></dt><dd>One justified runtime read: <code>Path</code> relative to the Land root with <code>/</code>
+separators, the literal env <code>Key</code>, the exact expected <code>Count</code> in that file,
+and why the read must stay runtime.</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt><a class="constant" href="constant.ALLOW.html" title="constant LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check::ALLOW">ALLOW</a></dt><dd>Every remaining runtime read of a build/profile key in authored runtime
+sources, with its justification. The ratchet requires the actual count to
+equal <code>Count</code> exactly: a new read fails, and removing a read requires
+tightening this table. Empty: every runtime read of a build/profile key now
+goes through <code>Hosted::Environment::Read</code>; a new raw read fails the ratchet.</dd><dt><a class="constant" href="constant.BASELINE.html" title="constant LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check::BASELINE">BASELINE</a></dt><dd>Legacy raw-read areas, each paired with its recorded hit count and the
+reason it is not yet migrated to <code>Hosted::Environment::Read</code>/generated
+accessors.</dd><dt><a class="constant" href="constant.BUILD_KEYS.html" title="constant LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check::BUILD_KEYS">BUILD_<wbr>KEYS</a></dt><dd>Exact build/profile keys that are not covered by the <code>Tier*</code> / <code>Product*</code>
+family prefixes.</dd><dt><a class="constant" href="constant.NON_READ_FILES.html" title="constant LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check::NON_READ_FILES">NON_<wbr>READ_<wbr>FILES</a></dt><dd>Source files that name raw-read tokens as scanner markers or ratchet tables
+without reading the process environment; skipped by the raw-read scan.</dd><dt><a class="constant" href="constant.OWNER_FILES.html" title="constant LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check::OWNER_FILES">OWNER_<wbr>FILES</a></dt><dd>The only files allowed to read the process environment directly.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Check.html" title="fn LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check::Check">Check</a></dt><dd>Pure scanner: returns the sorted findings for <code>Root</code> (empty means the tree
+matches <code>ALLOW</code> exactly).</dd><dt><a class="fn" href="fn.Fn.html" title="fn LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check::Fn">Fn</a></dt><dd>Run the ratchet against the Land tree found from the current working
+directory.</dd><dt><a class="fn" href="fn.Is_Build_Key.html" title="fn LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check::Is_Build_Key">Is_<wbr>Build_<wbr>Key</a></dt><dd>Whether <code>Key</code> is a build/profile key whose runtime read must be baked or
+allowlisted.</dd><dt><a class="fn" href="fn.Raw_Read_Scan.html" title="fn LibraryMaintain::Gate::Check::Surface::Checks::Build_Environment_Read_Check::Raw_Read_Scan">Raw_<wbr>Read_<wbr>Scan</a></dt><dd>Scan every first-party Rust/TypeScript source for raw environment reads and
+compare per-area counts against <code>BASELINE</code>.</dd></dl></section></div></main></body></html>

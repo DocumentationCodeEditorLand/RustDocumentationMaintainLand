@@ -8,7 +8,7 @@
 <li><code>Run(&amp;[Store::Workflow::Step::Type], &amp;Context) -&gt; (Vec&lt;Store::Workflow::Step::Type&gt;, Result&lt;(), String&gt;)</code>: folds the plan
 through <code>Store::Workflow::Procedure::Advance::Fn</code> in order, marking <code>Ran</code>
 on <code>Ok</code> and <code>Refused</code> plus a stop on <code>Err</code>.</li>
-<li><code>CLI(&amp;str, bool) -&gt; Result&lt;(), crate::Runtime::Error::Enum&gt;</code>: the
+<li><code>CLI(&amp;str, bool) -&gt; Result&lt;(), ::Generator::Runtime::Error::Enum&gt;</code>: the
 <code>Maintain Substitute --Service &lt;ID@Module&gt; [--DryRun]</code> entry point.</li>
 <li><code>MUST</code> a dry run print the plan and change nothing.</li>
 <li><code>MUST</code> stop on the first refusal so later steps never claim to have run.</li>

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Directory","Found","Git_Locations","Present","Program"]};

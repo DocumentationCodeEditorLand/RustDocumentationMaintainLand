@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["CAPABILITIES","FEATURES","Owner_Manifests","REPORT_ORDER","Reactor_Not_Umbrella","Reactor_Umbrella_Members","TIER_FEATURES"],"fn":["Capabilities","Features","Find_Capability","Find_Feature","Find_Feature_Of","Read_Manifests","Tier_Feature_Of","Tier_Feature_Rows"],"struct":["TierFeatureRow"]};

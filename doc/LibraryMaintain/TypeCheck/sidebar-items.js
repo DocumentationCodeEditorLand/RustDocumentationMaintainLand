@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Counts","Fn","Gate","Is_Script","Text"],"struct":["Diagnostic","Report"]};

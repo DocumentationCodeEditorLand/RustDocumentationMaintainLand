@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Cargo_Features","Env_Pairs","Features","Summary"]};
+window.SIDEBAR_ITEMS = {"mod":["Cargo_Features","Environment_Pairs","Features","Summary"]};

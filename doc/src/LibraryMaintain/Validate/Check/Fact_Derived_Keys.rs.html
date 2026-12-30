@@ -12,7 +12,7 @@
 <a href=#12 id=12 data-nosnippet>12</a>//!     Counts }`
 <a href=#13 id=13 data-nosnippet>13</a>//! - This validator does not re-derive protocol methods or `Route.rs` channels
 <a href=#14 id=14 data-nosnippet>14</a>//!   itself. It calls the owning Rust API
-<a href=#15 id=15 data-nosnippet>15</a>//!   `crate::Derive::FactKeys::Check::At::Fn(&amp;Root)` — which recomputes both
+<a href=#15 id=15 data-nosnippet>15</a>//!   `::Derive::FactKeys::Check::At::Fn(&amp;Root)` — which recomputes both
 <a href=#16 id=16 data-nosnippet>16</a>//!   artifacts through `Compute::Fn` and compares the committed `Keys.rs` and
 <a href=#17 id=17 data-nosnippet>17</a>//!   certificate text (including their input/output digests, sorted/unique
 <a href=#18 id=18 data-nosnippet>18</a>//!   first-appearance `LanguageFeatureChannels` and counts) — and maps a
@@ -74,7 +74,7 @@
 <a href=#74 id=74 data-nosnippet>74</a>	<span class="comment">// Freshness, certificate digests, SCM method parity and language-channel
 <a href=#75 id=75 data-nosnippet>75</a>	// parity are all owned by the FactKeys derivation machine. One call, one
 <a href=#76 id=76 data-nosnippet>76</a>	// finding; no second derivation here.
-<a href=#77 id=77 data-nosnippet>77</a>	</span><span class="kw">match </span><span class="kw">crate</span>::Derive::FactKeys::Check::At::Fn(<span class="kw-2">&amp;</span>Root) {
+<a href=#77 id=77 data-nosnippet>77</a>	</span><span class="kw">match </span>::Derive::FactKeys::Check::At::Fn(<span class="kw-2">&amp;</span>Root) {
 <a href=#78 id=78 data-nosnippet>78</a>		<span class="prelude-val">Ok</span>(()) =&gt; Report.Pass(
 <a href=#79 id=79 data-nosnippet>79</a>			<span class="string">"Keys.rs and Keys.certificate.json equal a fresh derivation from parsed VS Code facts and Route.rs match arms"</span>,
 <a href=#80 id=80 data-nosnippet>80</a>

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["Kind"],"fn":["Coverage","Coverage_From","Fn","Fn_From","Gate"],"struct":["Coverage","Finding"]};
+window.SIDEBAR_ITEMS = {"enum":["Kind"],"fn":["Coverage","Coverage_From","Fn","Fn_From","Fn_From_With","Fn_With","Gate"],"struct":["Coverage","Finding"]};

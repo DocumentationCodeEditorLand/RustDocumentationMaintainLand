@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["All","Contract","Emit","Reconcile","Run","Show","Table","Verb"]};
+window.SIDEBAR_ITEMS = {"mod":["All","Reconcile","Run","Verb"]};

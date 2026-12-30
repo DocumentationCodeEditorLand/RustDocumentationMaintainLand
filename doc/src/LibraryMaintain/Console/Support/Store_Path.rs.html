@@ -16,7 +16,7 @@
 <a href=#16 id=16 data-nosnippet>16</a>		<span class="prelude-val">Some</span>(Each) =&gt; <span class="prelude-val">Ok</span>(PathBuf::from(Each)),
 <a href=#17 id=17 data-nosnippet>17</a>
 <a href=#18 id=18 data-nosnippet>18</a>		<span class="prelude-val">None </span>=&gt; {
-<a href=#19 id=19 data-nosnippet>19</a>			<span class="kw">let </span>LandRoot = <span class="kw">crate</span>::Runtime::Root::Fn::Fn()
+<a href=#19 id=19 data-nosnippet>19</a>			<span class="kw">let </span>LandRoot = ::Runtime::Root::Fn::Fn()
 <a href=#20 id=20 data-nosnippet>20</a>				.map_err(|<span class="kw">_</span>| String::from(<span class="string">"resolve the Land root"</span>))<span class="question-mark">?</span>;
 <a href=#21 id=21 data-nosnippet>21</a>
 <a href=#22 id=22 data-nosnippet>22</a>			<span class="prelude-val">Ok</span>(LandRoot.join(Common::Profile::Layout::Build::StoreFile::Const))

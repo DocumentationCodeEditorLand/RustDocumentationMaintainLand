@@ -710,422 +710,524 @@
 <a href=#710 id=710 data-nosnippet>710</a>		<span class="string">"/// Schema tag of the generated extension manifest NLS bundle table.\n"</span>,
 <a href=#711 id=711 data-nosnippet>711</a>	);
 <a href=#712 id=712 data-nosnippet>712</a>
-<a href=#713 id=713 data-nosnippet>713</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#714 id=714 data-nosnippet>714</a>		<span class="string">"pub const SCHEMA:&amp;str = {};\n\n"</span>,
-<a href=#715 id=715 data-nosnippet>715</a>		Rust_String(PACKAGE_SCHEMA)
-<a href=#716 id=716 data-nosnippet>716</a>	));
-<a href=#717 id=717 data-nosnippet>717</a>
-<a href=#718 id=718 data-nosnippet>718</a>	Out.push_str(<span class="string">"/// SHA-256 of the canonical typed rows.\n"</span>);
-<a href=#719 id=719 data-nosnippet>719</a>
-<a href=#720 id=720 data-nosnippet>720</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#721 id=721 data-nosnippet>721</a>		<span class="string">"pub const DIGEST:&amp;str = {};\n\n"</span>,
-<a href=#722 id=722 data-nosnippet>722</a>		Rust_String(<span class="kw-2">&amp;</span>Derived.Digest)
-<a href=#723 id=723 data-nosnippet>723</a>	));
-<a href=#724 id=724 data-nosnippet>724</a>
-<a href=#725 id=725 data-nosnippet>725</a>	Out.push_str(
-<a href=#726 id=726 data-nosnippet>726</a>		<span class="string">"/// Number of extensions with a pinned manifest NLS bundle.\n"</span>,
-<a href=#727 id=727 data-nosnippet>727</a>	);
-<a href=#728 id=728 data-nosnippet>728</a>
-<a href=#729 id=729 data-nosnippet>729</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#730 id=730 data-nosnippet>730</a>		<span class="string">"pub const EXTENSION_COUNT:usize = {Extensions};\n\n"
-<a href=#731 id=731 data-nosnippet>731</a>	</span>));
+<a href=#713 id=713 data-nosnippet>713</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#714 id=714 data-nosnippet>714</a>		Out,
+<a href=#715 id=715 data-nosnippet>715</a>		<span class="string">"pub const SCHEMA:&amp;str = {};\n\n"</span>,
+<a href=#716 id=716 data-nosnippet>716</a>		Rust_String(PACKAGE_SCHEMA)
+<a href=#717 id=717 data-nosnippet>717</a>	);
+<a href=#718 id=718 data-nosnippet>718</a>
+<a href=#719 id=719 data-nosnippet>719</a>	Out.push_str(<span class="string">"/// SHA-256 of the canonical typed rows.\n"</span>);
+<a href=#720 id=720 data-nosnippet>720</a>
+<a href=#721 id=721 data-nosnippet>721</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#722 id=722 data-nosnippet>722</a>		Out,
+<a href=#723 id=723 data-nosnippet>723</a>		<span class="string">"pub const DIGEST:&amp;str = {};\n\n"</span>,
+<a href=#724 id=724 data-nosnippet>724</a>		Rust_String(<span class="kw-2">&amp;</span>Derived.Digest)
+<a href=#725 id=725 data-nosnippet>725</a>	);
+<a href=#726 id=726 data-nosnippet>726</a>
+<a href=#727 id=727 data-nosnippet>727</a>	Out.push_str(
+<a href=#728 id=728 data-nosnippet>728</a>		<span class="string">"/// Number of extensions with a pinned manifest NLS bundle.\n"</span>,
+<a href=#729 id=729 data-nosnippet>729</a>	);
+<a href=#730 id=730 data-nosnippet>730</a>
+<a href=#731 id=731 data-nosnippet>731</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(Out, <span class="string">"pub const EXTENSION_COUNT:usize = {Extensions};\n\n"</span>);
 <a href=#732 id=732 data-nosnippet>732</a>
 <a href=#733 id=733 data-nosnippet>733</a>	Out.push_str(
 <a href=#734 id=734 data-nosnippet>734</a>		<span class="string">"/// Number of pinned extension bundles (extension x locale).\n"</span>,
 <a href=#735 id=735 data-nosnippet>735</a>	);
 <a href=#736 id=736 data-nosnippet>736</a>
-<a href=#737 id=737 data-nosnippet>737</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"pub const BUNDLE_COUNT:usize = {Bundles};\n\n"</span>));
+<a href=#737 id=737 data-nosnippet>737</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(Out, <span class="string">"pub const BUNDLE_COUNT:usize = {Bundles};\n\n"</span>);
 <a href=#738 id=738 data-nosnippet>738</a>
 <a href=#739 id=739 data-nosnippet>739</a>	Out.push_str(<span class="string">"/// Number of pinned extension manifest NLS messages.\n"</span>);
 <a href=#740 id=740 data-nosnippet>740</a>
-<a href=#741 id=741 data-nosnippet>741</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#742 id=742 data-nosnippet>742</a>		<span class="string">"pub const KEY_COUNT:usize = {};\n\n"</span>,
-<a href=#743 id=743 data-nosnippet>743</a>		Derived.Packages.len()
-<a href=#744 id=744 data-nosnippet>744</a>	));
-<a href=#745 id=745 data-nosnippet>745</a>
-<a href=#746 id=746 data-nosnippet>746</a>	Out.push_str(
-<a href=#747 id=747 data-nosnippet>747</a>		<span class="string">"/// Number of distinct message keys across the pinned extension bundles.\n"</span>,
-<a href=#748 id=748 data-nosnippet>748</a>	);
-<a href=#749 id=749 data-nosnippet>749</a>
-<a href=#750 id=750 data-nosnippet>750</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#751 id=751 data-nosnippet>751</a>		<span class="string">"pub const MESSAGE_KEY_COUNT:usize = {};\n\n"</span>,
-<a href=#752 id=752 data-nosnippet>752</a>		Message_Keys.len()
-<a href=#753 id=753 data-nosnippet>753</a>	));
-<a href=#754 id=754 data-nosnippet>754</a>
-<a href=#755 id=755 data-nosnippet>755</a>	Out.push_str(
-<a href=#756 id=756 data-nosnippet>756</a>		<span class="string">"/// One upstream extension manifest NLS message.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct Row {\n\tpub Extension:&amp;'static str,\n\tpub Locale:&amp;'static str,\n\tpub Key:&amp;'static str,\n\tpub Message:&amp;'static str,\n\tpub Comment:&amp;'static str,\n}\n\n"</span>,
-<a href=#757 id=757 data-nosnippet>757</a>	);
-<a href=#758 id=758 data-nosnippet>758</a>
-<a href=#759 id=759 data-nosnippet>759</a>	Out.push_str(
-<a href=#760 id=760 data-nosnippet>760</a>		<span class="string">"/// Every upstream extension manifest NLS message, sorted by extension, locale and key.\n"</span>,
-<a href=#761 id=761 data-nosnippet>761</a>	);
+<a href=#741 id=741 data-nosnippet>741</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#742 id=742 data-nosnippet>742</a>		Out,
+<a href=#743 id=743 data-nosnippet>743</a>		<span class="string">"pub const KEY_COUNT:usize = {};\n\n"</span>,
+<a href=#744 id=744 data-nosnippet>744</a>		Derived.Packages.len()
+<a href=#745 id=745 data-nosnippet>745</a>	);
+<a href=#746 id=746 data-nosnippet>746</a>
+<a href=#747 id=747 data-nosnippet>747</a>	Out.push_str(
+<a href=#748 id=748 data-nosnippet>748</a>		<span class="string">"/// Number of distinct message keys across the pinned extension bundles.\n"</span>,
+<a href=#749 id=749 data-nosnippet>749</a>	);
+<a href=#750 id=750 data-nosnippet>750</a>
+<a href=#751 id=751 data-nosnippet>751</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#752 id=752 data-nosnippet>752</a>		Out,
+<a href=#753 id=753 data-nosnippet>753</a>		<span class="string">"pub const MESSAGE_KEY_COUNT:usize = {};\n\n"</span>,
+<a href=#754 id=754 data-nosnippet>754</a>		Message_Keys.len()
+<a href=#755 id=755 data-nosnippet>755</a>	);
+<a href=#756 id=756 data-nosnippet>756</a>
+<a href=#757 id=757 data-nosnippet>757</a>	Out.push_str(
+<a href=#758 id=758 data-nosnippet>758</a>		<span class="string">"/// One upstream extension manifest NLS message.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct Row {\n\tpub Extension:&amp;'static str,\n\tpub Locale:&amp;'static str,\n\tpub Key:&amp;'static str,\n\tpub Message:&amp;'static str,\n\tpub Comment:&amp;'static str,\n}\n\n"</span>,
+<a href=#759 id=759 data-nosnippet>759</a>	);
+<a href=#760 id=760 data-nosnippet>760</a>
+<a href=#761 id=761 data-nosnippet>761</a>	<span class="kw">let </span><span class="kw-2">mut </span>Strings:Vec&lt;String&gt; = <span class="macro">vec!</span>[String::new()];
 <a href=#762 id=762 data-nosnippet>762</a>
-<a href=#763 id=763 data-nosnippet>763</a>	Out.push_str(<span class="string">"pub const ROWS:&amp;[Row] = &amp;[\n"</span>);
+<a href=#763 id=763 data-nosnippet>763</a>	<span class="kw">let </span><span class="kw-2">mut </span>Seen:BTreeMap&lt;String, u16&gt; = BTreeMap::new();
 <a href=#764 id=764 data-nosnippet>764</a>
-<a href=#765 id=765 data-nosnippet>765</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Packages {
-<a href=#766 id=766 data-nosnippet>766</a>		Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#767 id=767 data-nosnippet>767</a>			<span class="string">"\tRow {{ Extension:{}, Locale:{}, Key:{}, Message:{}, Comment:{} }},\n"</span>,
-<a href=#768 id=768 data-nosnippet>768</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Extension),
-<a href=#769 id=769 data-nosnippet>769</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Locale),
-<a href=#770 id=770 data-nosnippet>770</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Key),
-<a href=#771 id=771 data-nosnippet>771</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Message),
-<a href=#772 id=772 data-nosnippet>772</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Comment),
-<a href=#773 id=773 data-nosnippet>773</a>		));
-<a href=#774 id=774 data-nosnippet>774</a>	}
-<a href=#775 id=775 data-nosnippet>775</a>
-<a href=#776 id=776 data-nosnippet>776</a>	Out.push_str(<span class="string">"];\n\n"</span>);
-<a href=#777 id=777 data-nosnippet>777</a>
-<a href=#778 id=778 data-nosnippet>778</a>	Out.push_str(
-<a href=#779 id=779 data-nosnippet>779</a>		<span class="string">"/// One validated extension manifest NLS message key.\n#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]\npub struct Message_Key(pub &amp;'static str);\n\nimpl Message_Key {\n\t/// The key text.\n\tpub fn As_Str(self) -&gt; &amp;'static str { self.0 }\n}\n\n"</span>,
-<a href=#780 id=780 data-nosnippet>780</a>	);
+<a href=#765 id=765 data-nosnippet>765</a>	Seen.insert(String::new(), <span class="number">0</span>);
+<a href=#766 id=766 data-nosnippet>766</a>
+<a href=#767 id=767 data-nosnippet>767</a>	<span class="kw">let </span><span class="kw-2">mut </span>Extension:Vec&lt;u16&gt; = Vec::with_capacity(Derived.Packages.len());
+<a href=#768 id=768 data-nosnippet>768</a>
+<a href=#769 id=769 data-nosnippet>769</a>	<span class="kw">let </span><span class="kw-2">mut </span>Locale:Vec&lt;u16&gt; = Vec::with_capacity(Derived.Packages.len());
+<a href=#770 id=770 data-nosnippet>770</a>
+<a href=#771 id=771 data-nosnippet>771</a>	<span class="kw">let </span><span class="kw-2">mut </span>Key:Vec&lt;u16&gt; = Vec::with_capacity(Derived.Packages.len());
+<a href=#772 id=772 data-nosnippet>772</a>
+<a href=#773 id=773 data-nosnippet>773</a>	<span class="kw">let </span><span class="kw-2">mut </span>Message:Vec&lt;u16&gt; = Vec::with_capacity(Derived.Packages.len());
+<a href=#774 id=774 data-nosnippet>774</a>
+<a href=#775 id=775 data-nosnippet>775</a>	<span class="kw">let </span><span class="kw-2">mut </span>Comment:Vec&lt;u16&gt; = Vec::with_capacity(Derived.Packages.len());
+<a href=#776 id=776 data-nosnippet>776</a>
+<a href=#777 id=777 data-nosnippet>777</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Packages {
+<a href=#778 id=778 data-nosnippet>778</a>		Extension.push(Intern(<span class="kw-2">&amp;</span>Row.Extension, <span class="kw-2">&amp;mut </span>Strings, <span class="kw-2">&amp;mut </span>Seen));
+<a href=#779 id=779 data-nosnippet>779</a>
+<a href=#780 id=780 data-nosnippet>780</a>		Locale.push(Intern(<span class="kw-2">&amp;</span>Row.Locale, <span class="kw-2">&amp;mut </span>Strings, <span class="kw-2">&amp;mut </span>Seen));
 <a href=#781 id=781 data-nosnippet>781</a>
-<a href=#782 id=782 data-nosnippet>782</a>	Out.push_str(
-<a href=#783 id=783 data-nosnippet>783</a>		<span class="string">"/// Every distinct message key across the pinned extension bundles, sorted.\npub const MESSAGE_KEYS:&amp;[&amp;str] = &amp;[\n"</span>,
-<a href=#784 id=784 data-nosnippet>784</a>	);
+<a href=#782 id=782 data-nosnippet>782</a>		Key.push(Intern(<span class="kw-2">&amp;</span>Row.Key, <span class="kw-2">&amp;mut </span>Strings, <span class="kw-2">&amp;mut </span>Seen));
+<a href=#783 id=783 data-nosnippet>783</a>
+<a href=#784 id=784 data-nosnippet>784</a>		Message.push(Intern(<span class="kw-2">&amp;</span>Row.Message, <span class="kw-2">&amp;mut </span>Strings, <span class="kw-2">&amp;mut </span>Seen));
 <a href=#785 id=785 data-nosnippet>785</a>
-<a href=#786 id=786 data-nosnippet>786</a>	<span class="kw">for </span>Key <span class="kw">in </span><span class="kw-2">&amp;</span>Message_Keys {
-<a href=#787 id=787 data-nosnippet>787</a>		Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"\t{},\n"</span>, Rust_String(Key)));
-<a href=#788 id=788 data-nosnippet>788</a>	}
-<a href=#789 id=789 data-nosnippet>789</a>
-<a href=#790 id=790 data-nosnippet>790</a>	Out.push_str(<span class="string">"];\n\n"</span>);
-<a href=#791 id=791 data-nosnippet>791</a>
-<a href=#792 id=792 data-nosnippet>792</a>	Out.push_str(
-<a href=#793 id=793 data-nosnippet>793</a>		<span class="string">"/// The typed key for one key text, or `None` when no pinned bundle uses it.\npub fn Find_Message_Key(Text:&amp;str) -&gt; Option&lt;Message_Key&gt; {\n\tmatch MESSAGE_KEYS.binary_search(&amp;Text) {\n\t\tOk(Index) =&gt; Some(Message_Key(MESSAGE_KEYS[Index])),\n\n\t\tErr(_) =&gt; None,\n\t}\n}\n\n"</span>,
-<a href=#794 id=794 data-nosnippet>794</a>	);
+<a href=#786 id=786 data-nosnippet>786</a>		Comment.push(Intern(<span class="kw-2">&amp;</span>Row.Comment, <span class="kw-2">&amp;mut </span>Strings, <span class="kw-2">&amp;mut </span>Seen));
+<a href=#787 id=787 data-nosnippet>787</a>	}
+<a href=#788 id=788 data-nosnippet>788</a>
+<a href=#789 id=789 data-nosnippet>789</a>	Out.push_str(<span class="string">"/// The shared NLS string pool; index 0 is the empty string.\nconst STRINGS:&amp;[&amp;str] = &amp;[\n"</span>);
+<a href=#790 id=790 data-nosnippet>790</a>
+<a href=#791 id=791 data-nosnippet>791</a>	<span class="kw">let </span>Pool:Vec&lt;String&gt; =
+<a href=#792 id=792 data-nosnippet>792</a>		Strings.iter().map(|Value| Rust_String(Value)).collect();
+<a href=#793 id=793 data-nosnippet>793</a>
+<a href=#794 id=794 data-nosnippet>794</a>	Push_Packed(<span class="kw-2">&amp;mut </span>Out, <span class="kw-2">&amp;</span>Pool);
 <a href=#795 id=795 data-nosnippet>795</a>
-<a href=#796 id=796 data-nosnippet>796</a>	Out.push_str(
-<a href=#797 id=797 data-nosnippet>797</a>		<span class="string">"/// The default-locale message for one extension directory and typed key.\npub fn Find_Default_Message(Extension:&amp;str, Key: Message_Key) -&gt; Option&lt;&amp;'static str&gt; {\n\tROWS\n\t\t.iter()\n\t\t.find(|Each| Each.Extension == Extension &amp;&amp; Each.Locale == \"default\" &amp;&amp; Each.Key == Key.0)\n\t\t.map(|Each| Each.Message)\n}\n\n"</span>,
-<a href=#798 id=798 data-nosnippet>798</a>	);
-<a href=#799 id=799 data-nosnippet>799</a>
-<a href=#800 id=800 data-nosnippet>800</a>	Out.push_str(
-<a href=#801 id=801 data-nosnippet>801</a>		<span class="string">"/// The message for one extension directory, locale (or `default`) and typed key.\npub fn Find_Package_Message(Extension:&amp;str, Locale:&amp;str, Key: Message_Key) -&gt; Option&lt;&amp;'static str&gt; {\n\tROWS\n\t\t.iter()\n\t\t.find(|Each| Each.Extension == Extension &amp;&amp; Each.Locale == Locale &amp;&amp; Each.Key == Key.0)\n\t\t.map(|Each| Each.Message)\n}\n"</span>,
-<a href=#802 id=802 data-nosnippet>802</a>	);
-<a href=#803 id=803 data-nosnippet>803</a>
-<a href=#804 id=804 data-nosnippet>804</a>	Out
-<a href=#805 id=805 data-nosnippet>805</a>}
-<a href=#806 id=806 data-nosnippet>806</a>
-<a href=#807 id=807 data-nosnippet>807</a><span class="doccomment">/// Render the Rust locale registry projection.
-<a href=#808 id=808 data-nosnippet>808</a></span><span class="kw">pub fn </span>Render_Rust_Locales(Derived:<span class="kw-2">&amp;</span>Output) -&gt; String {
-<a href=#809 id=809 data-nosnippet>809</a>	<span class="kw">let </span><span class="kw-2">mut </span>Out = Preamble(
-<a href=#810 id=810 data-nosnippet>810</a>		<span class="kw-2">&amp;</span>Derived.Digest,
-<a href=#811 id=811 data-nosnippet>811</a>		<span class="string">"Dependency/Microsoft/Dependency/Editor/build/lib/i18n.ts + Element/Common/Configuration/Source/Workbench/Localization/LocaleLabels.rs"</span>,
-<a href=#812 id=812 data-nosnippet>812</a>		LOCALE_SCHEMA,
-<a href=#813 id=813 data-nosnippet>813</a>	);
+<a href=#796 id=796 data-nosnippet>796</a>	Out.push_str(<span class="string">"];\n\n"</span>);
+<a href=#797 id=797 data-nosnippet>797</a>
+<a href=#798 id=798 data-nosnippet>798</a>	<span class="kw">for </span>(Name, Values) <span class="kw">in </span>[
+<a href=#799 id=799 data-nosnippet>799</a>		(<span class="string">"EXTENSION"</span>, <span class="kw-2">&amp;</span>Extension),
+<a href=#800 id=800 data-nosnippet>800</a>		(<span class="string">"LOCALE"</span>, <span class="kw-2">&amp;</span>Locale),
+<a href=#801 id=801 data-nosnippet>801</a>		(<span class="string">"KEY"</span>, <span class="kw-2">&amp;</span>Key),
+<a href=#802 id=802 data-nosnippet>802</a>		(<span class="string">"MESSAGE"</span>, <span class="kw-2">&amp;</span>Message),
+<a href=#803 id=803 data-nosnippet>803</a>		(<span class="string">"COMMENT"</span>, <span class="kw-2">&amp;</span>Comment),
+<a href=#804 id=804 data-nosnippet>804</a>	] {
+<a href=#805 id=805 data-nosnippet>805</a>		<span class="kw">let </span>Tokens:Vec&lt;String&gt; =
+<a href=#806 id=806 data-nosnippet>806</a>			Values.iter().map(|Value| Value.to_string()).collect();
+<a href=#807 id=807 data-nosnippet>807</a>
+<a href=#808 id=808 data-nosnippet>808</a>		<span class="kw">let _ </span>= <span class="macro">write!</span>(Out, <span class="string">"const {Name}:&amp;[u16] = &amp;[\n"</span>);
+<a href=#809 id=809 data-nosnippet>809</a>
+<a href=#810 id=810 data-nosnippet>810</a>		Push_Packed(<span class="kw-2">&amp;mut </span>Out, <span class="kw-2">&amp;</span>Tokens);
+<a href=#811 id=811 data-nosnippet>811</a>
+<a href=#812 id=812 data-nosnippet>812</a>		Out.push_str(<span class="string">"];\n\n"</span>);
+<a href=#813 id=813 data-nosnippet>813</a>	}
 <a href=#814 id=814 data-nosnippet>814</a>
-<a href=#815 id=815 data-nosnippet>815</a>	Out.push_str(<span class="string">"/// Schema tag of the generated locale registry.\n"</span>);
+<a href=#815 id=815 data-nosnippet>815</a>	Out.push_str(<span class="string">"const fn Text(Pool:&amp;[&amp;'static str], Column:&amp;[u16], Index:usize) -&gt; &amp;'static str {\n\tPool[Column[Index] as usize]\n}\n\n"</span>);
 <a href=#816 id=816 data-nosnippet>816</a>
-<a href=#817 id=817 data-nosnippet>817</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#818 id=818 data-nosnippet>818</a>		<span class="string">"pub const SCHEMA:&amp;str = {};\n\n"</span>,
-<a href=#819 id=819 data-nosnippet>819</a>		Rust_String(LOCALE_SCHEMA)
-<a href=#820 id=820 data-nosnippet>820</a>	));
-<a href=#821 id=821 data-nosnippet>821</a>
-<a href=#822 id=822 data-nosnippet>822</a>	Out.push_str(<span class="string">"/// SHA-256 of the canonical typed rows.\n"</span>);
-<a href=#823 id=823 data-nosnippet>823</a>
-<a href=#824 id=824 data-nosnippet>824</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#825 id=825 data-nosnippet>825</a>		<span class="string">"pub const DIGEST:&amp;str = {};\n\n"</span>,
-<a href=#826 id=826 data-nosnippet>826</a>		Rust_String(<span class="kw-2">&amp;</span>Derived.Digest)
-<a href=#827 id=827 data-nosnippet>827</a>	));
+<a href=#817 id=817 data-nosnippet>817</a>	Out.push_str(<span class="string">"const fn Build_Rows() -&gt; [Row; KEY_COUNT] {\n\tlet mut Rows: [Row; KEY_COUNT] = [Row {\n\t\tExtension: \"\",\n\t\tLocale: \"\",\n\t\tKey: \"\",\n\t\tMessage: \"\",\n\t\tComment: \"\",\n\t}; KEY_COUNT];\n\n\tlet mut Index = 0usize;\n\n\twhile Index &lt; KEY_COUNT {\n\t\tRows[Index] = Row {\n\t\t\tExtension: Text(STRINGS, EXTENSION, Index),\n\t\t\tLocale: Text(STRINGS, LOCALE, Index),\n\t\t\tKey: Text(STRINGS, KEY, Index),\n\t\t\tMessage: Text(STRINGS, MESSAGE, Index),\n\t\t\tComment: Text(STRINGS, COMMENT, Index),\n\t\t};\n\n\t\tIndex += 1;\n\t}\n\n\tRows\n}\n\n"</span>);
+<a href=#818 id=818 data-nosnippet>818</a>
+<a href=#819 id=819 data-nosnippet>819</a>	Out.push_str(<span class="string">"/// Every upstream extension manifest NLS message, sorted by extension, locale and key.\npub const ROWS:&amp;[Row] = &amp;Build_Rows();\n\n"</span>);
+<a href=#820 id=820 data-nosnippet>820</a>
+<a href=#821 id=821 data-nosnippet>821</a>	Out.push_str(
+<a href=#822 id=822 data-nosnippet>822</a>		<span class="string">"/// One validated extension manifest NLS message key.\n#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]\npub struct Message_Key(pub &amp;'static str);\n\nimpl Message_Key {\n\t/// The key text.\n\tpub fn As_Str(self) -&gt; &amp;'static str { self.0 }\n}\n\n"</span>,
+<a href=#823 id=823 data-nosnippet>823</a>	);
+<a href=#824 id=824 data-nosnippet>824</a>
+<a href=#825 id=825 data-nosnippet>825</a>	Out.push_str(
+<a href=#826 id=826 data-nosnippet>826</a>		<span class="string">"/// Every distinct message key across the pinned extension bundles, sorted.\npub const MESSAGE_KEYS:&amp;[&amp;str] = &amp;[\n"</span>,
+<a href=#827 id=827 data-nosnippet>827</a>	);
 <a href=#828 id=828 data-nosnippet>828</a>
-<a href=#829 id=829 data-nosnippet>829</a>	Out.push_str(<span class="string">"/// Number of upstream build locale rows.\n"</span>);
-<a href=#830 id=830 data-nosnippet>830</a>
-<a href=#831 id=831 data-nosnippet>831</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#832 id=832 data-nosnippet>832</a>		<span class="string">"pub const UPSTREAM_LOCALE_COUNT:usize = {};\n\n"</span>,
-<a href=#833 id=833 data-nosnippet>833</a>		Derived.Locales.len()
-<a href=#834 id=834 data-nosnippet>834</a>	));
-<a href=#835 id=835 data-nosnippet>835</a>
-<a href=#836 id=836 data-nosnippet>836</a>	Out.push_str(<span class="string">"/// Number of authored locale display-label aliases.\n"</span>);
-<a href=#837 id=837 data-nosnippet>837</a>
-<a href=#838 id=838 data-nosnippet>838</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#839 id=839 data-nosnippet>839</a>		<span class="string">"pub const LABEL_COUNT:usize = {};\n\n"</span>,
-<a href=#840 id=840 data-nosnippet>840</a>		Derived.Labels.len()
-<a href=#841 id=841 data-nosnippet>841</a>	));
+<a href=#829 id=829 data-nosnippet>829</a>	<span class="kw">for </span>Key <span class="kw">in </span><span class="kw-2">&amp;</span>Message_Keys {
+<a href=#830 id=830 data-nosnippet>830</a>		<span class="kw">let _ </span>= <span class="macro">write!</span>(Out, <span class="string">"\t{},\n"</span>, Rust_String(Key));
+<a href=#831 id=831 data-nosnippet>831</a>	}
+<a href=#832 id=832 data-nosnippet>832</a>
+<a href=#833 id=833 data-nosnippet>833</a>	Out.push_str(<span class="string">"];\n\n"</span>);
+<a href=#834 id=834 data-nosnippet>834</a>
+<a href=#835 id=835 data-nosnippet>835</a>	Out.push_str(
+<a href=#836 id=836 data-nosnippet>836</a>		<span class="string">"/// The typed key for one key text, or `None` when no pinned bundle uses it.\npub fn Find_Message_Key(Text:&amp;str) -&gt; Option&lt;Message_Key&gt; {\n\tmatch MESSAGE_KEYS.binary_search(&amp;Text) {\n\t\tOk(Index) =&gt; Some(Message_Key(MESSAGE_KEYS[Index])),\n\n\t\tErr(_) =&gt; None,\n\t}\n}\n\n"</span>,
+<a href=#837 id=837 data-nosnippet>837</a>	);
+<a href=#838 id=838 data-nosnippet>838</a>
+<a href=#839 id=839 data-nosnippet>839</a>	Out.push_str(
+<a href=#840 id=840 data-nosnippet>840</a>		<span class="string">"/// The default-locale message for one extension directory and typed key.\npub fn Find_Default_Message(Extension:&amp;str, Key: Message_Key) -&gt; Option&lt;&amp;'static str&gt; {\n\tROWS\n\t\t.iter()\n\t\t.find(|Each| Each.Extension == Extension &amp;&amp; Each.Locale == \"default\" &amp;&amp; Each.Key == Key.0)\n\t\t.map(|Each| Each.Message)\n}\n\n"</span>,
+<a href=#841 id=841 data-nosnippet>841</a>	);
 <a href=#842 id=842 data-nosnippet>842</a>
 <a href=#843 id=843 data-nosnippet>843</a>	Out.push_str(
-<a href=#844 id=844 data-nosnippet>844</a>		<span class="string">"/// One upstream build locale row from `build/lib/i18n.ts`.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct Upstream_Locale {\n\tpub ID:&amp;'static str,\n\tpub Folder:&amp;'static str,\n\tpub Translation:&amp;'static str,\n\tpub Default:bool,\n}\n\n"</span>,
+<a href=#844 id=844 data-nosnippet>844</a>		<span class="string">"/// The message for one extension directory, locale (or `default`) and typed key.\npub fn Find_Package_Message(Extension:&amp;str, Locale:&amp;str, Key: Message_Key) -&gt; Option&lt;&amp;'static str&gt; {\n\tROWS\n\t\t.iter()\n\t\t.find(|Each| Each.Extension == Extension &amp;&amp; Each.Locale == Locale &amp;&amp; Each.Key == Key.0)\n\t\t.map(|Each| Each.Message)\n}\n"</span>,
 <a href=#845 id=845 data-nosnippet>845</a>	);
 <a href=#846 id=846 data-nosnippet>846</a>
-<a href=#847 id=847 data-nosnippet>847</a>	Out.push_str(<span class="string">"/// Upstream build locale rows in source order.\n"</span>);
-<a href=#848 id=848 data-nosnippet>848</a>
-<a href=#849 id=849 data-nosnippet>849</a>	Out.push_str(<span class="string">"pub const UPSTREAM_LOCALES:&amp;[Upstream_Locale] = &amp;[\n"</span>);
-<a href=#850 id=850 data-nosnippet>850</a>
-<a href=#851 id=851 data-nosnippet>851</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Locales {
-<a href=#852 id=852 data-nosnippet>852</a>		Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#853 id=853 data-nosnippet>853</a>			<span class="string">"\tUpstream_Locale {{ ID:{}, Folder:{}, Translation:{}, Default:{} }},\n"</span>,
-<a href=#854 id=854 data-nosnippet>854</a>			Rust_String(<span class="kw-2">&amp;</span>Row.ID),
-<a href=#855 id=855 data-nosnippet>855</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Folder),
-<a href=#856 id=856 data-nosnippet>856</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Translation),
-<a href=#857 id=857 data-nosnippet>857</a>			<span class="kw">match </span>Row.Default {
-<a href=#858 id=858 data-nosnippet>858</a>				<span class="bool-val">true </span>=&gt; <span class="string">"true"</span>,
+<a href=#847 id=847 data-nosnippet>847</a>	Out
+<a href=#848 id=848 data-nosnippet>848</a>}
+<a href=#849 id=849 data-nosnippet>849</a>
+<a href=#850 id=850 data-nosnippet>850</a><span class="doccomment">/// Render the Rust locale registry projection.
+<a href=#851 id=851 data-nosnippet>851</a></span><span class="kw">pub fn </span>Render_Rust_Locales(Derived:<span class="kw-2">&amp;</span>Output) -&gt; String {
+<a href=#852 id=852 data-nosnippet>852</a>	<span class="kw">let </span><span class="kw-2">mut </span>Out = Preamble(
+<a href=#853 id=853 data-nosnippet>853</a>		<span class="kw-2">&amp;</span>Derived.Digest,
+<a href=#854 id=854 data-nosnippet>854</a>		<span class="string">"Dependency/Microsoft/Dependency/Editor/build/lib/i18n.ts + Element/Common/Configuration/Source/Workbench/Localization/LocaleLabels.rs"</span>,
+<a href=#855 id=855 data-nosnippet>855</a>		LOCALE_SCHEMA,
+<a href=#856 id=856 data-nosnippet>856</a>	);
+<a href=#857 id=857 data-nosnippet>857</a>
+<a href=#858 id=858 data-nosnippet>858</a>	Out.push_str(<span class="string">"/// Schema tag of the generated locale registry.\n"</span>);
 <a href=#859 id=859 data-nosnippet>859</a>
-<a href=#860 id=860 data-nosnippet>860</a>				<span class="bool-val">false </span>=&gt; <span class="string">"false"</span>,
-<a href=#861 id=861 data-nosnippet>861</a>			},
-<a href=#862 id=862 data-nosnippet>862</a>		));
-<a href=#863 id=863 data-nosnippet>863</a>	}
-<a href=#864 id=864 data-nosnippet>864</a>
-<a href=#865 id=865 data-nosnippet>865</a>	Out.push_str(<span class="string">"];\n\n"</span>);
-<a href=#866 id=866 data-nosnippet>866</a>
-<a href=#867 id=867 data-nosnippet>867</a>	Out.push_str(
-<a href=#868 id=868 data-nosnippet>868</a>		<span class="string">"/// One authored locale display-label alias.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct Locale_Label {\n\tpub Alias:&amp;'static str,\n\tpub Label:&amp;'static str,\n}\n\n"</span>,
-<a href=#869 id=869 data-nosnippet>869</a>	);
-<a href=#870 id=870 data-nosnippet>870</a>
-<a href=#871 id=871 data-nosnippet>871</a>	Out.push_str(<span class="string">"/// Authored locale display-label rows, sorted by alias.\n"</span>);
-<a href=#872 id=872 data-nosnippet>872</a>
-<a href=#873 id=873 data-nosnippet>873</a>	Out.push_str(<span class="string">"pub const LOCALE_LABELS:&amp;[Locale_Label] = &amp;[\n"</span>);
-<a href=#874 id=874 data-nosnippet>874</a>
-<a href=#875 id=875 data-nosnippet>875</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Labels {
-<a href=#876 id=876 data-nosnippet>876</a>		Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#877 id=877 data-nosnippet>877</a>			<span class="string">"\tLocale_Label {{ Alias:{}, Label:{} }},\n"</span>,
-<a href=#878 id=878 data-nosnippet>878</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Alias),
-<a href=#879 id=879 data-nosnippet>879</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Label),
-<a href=#880 id=880 data-nosnippet>880</a>		));
-<a href=#881 id=881 data-nosnippet>881</a>	}
-<a href=#882 id=882 data-nosnippet>882</a>
-<a href=#883 id=883 data-nosnippet>883</a>	Out.push_str(<span class="string">"];\n\n"</span>);
-<a href=#884 id=884 data-nosnippet>884</a>
-<a href=#885 id=885 data-nosnippet>885</a>	Out.push_str(
-<a href=#886 id=886 data-nosnippet>886</a>		<span class="string">"/// The upstream build locale row for one id, case-insensitive.\npub fn Find_Upstream_Locale(ID:&amp;str) -&gt; Option&lt;&amp;'static Upstream_Locale&gt; {\n\tUPSTREAM_LOCALES\n\t\t.iter()\n\t\t.find(|Each| Each.ID.eq_ignore_ascii_case(ID))\n}\n\n"</span>,
-<a href=#887 id=887 data-nosnippet>887</a>	);
-<a href=#888 id=888 data-nosnippet>888</a>
-<a href=#889 id=889 data-nosnippet>889</a>	Out.push_str(
-<a href=#890 id=890 data-nosnippet>890</a>		<span class="string">"/// The display label for one locale identifier alias, case-insensitive.\npub fn Find_Locale_Label(ID:&amp;str) -&gt; Option&lt;&amp;'static str&gt; {\n\tLOCALE_LABELS\n\t\t.iter()\n\t\t.find(|Each| Each.Alias.eq_ignore_ascii_case(ID))\n\t\t.map(|Each| Each.Label)\n}\n"</span>,
-<a href=#891 id=891 data-nosnippet>891</a>	);
-<a href=#892 id=892 data-nosnippet>892</a>
-<a href=#893 id=893 data-nosnippet>893</a>	Out
-<a href=#894 id=894 data-nosnippet>894</a>}
+<a href=#860 id=860 data-nosnippet>860</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#861 id=861 data-nosnippet>861</a>		Out,
+<a href=#862 id=862 data-nosnippet>862</a>		<span class="string">"pub const SCHEMA:&amp;str = {};\n\n"</span>,
+<a href=#863 id=863 data-nosnippet>863</a>		Rust_String(LOCALE_SCHEMA)
+<a href=#864 id=864 data-nosnippet>864</a>	);
+<a href=#865 id=865 data-nosnippet>865</a>
+<a href=#866 id=866 data-nosnippet>866</a>	Out.push_str(<span class="string">"/// SHA-256 of the canonical typed rows.\n"</span>);
+<a href=#867 id=867 data-nosnippet>867</a>
+<a href=#868 id=868 data-nosnippet>868</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#869 id=869 data-nosnippet>869</a>		Out,
+<a href=#870 id=870 data-nosnippet>870</a>		<span class="string">"pub const DIGEST:&amp;str = {};\n\n"</span>,
+<a href=#871 id=871 data-nosnippet>871</a>		Rust_String(<span class="kw-2">&amp;</span>Derived.Digest)
+<a href=#872 id=872 data-nosnippet>872</a>	);
+<a href=#873 id=873 data-nosnippet>873</a>
+<a href=#874 id=874 data-nosnippet>874</a>	Out.push_str(<span class="string">"/// Number of upstream build locale rows.\n"</span>);
+<a href=#875 id=875 data-nosnippet>875</a>
+<a href=#876 id=876 data-nosnippet>876</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#877 id=877 data-nosnippet>877</a>		Out,
+<a href=#878 id=878 data-nosnippet>878</a>		<span class="string">"pub const UPSTREAM_LOCALE_COUNT:usize = {};\n\n"</span>,
+<a href=#879 id=879 data-nosnippet>879</a>		Derived.Locales.len()
+<a href=#880 id=880 data-nosnippet>880</a>	);
+<a href=#881 id=881 data-nosnippet>881</a>
+<a href=#882 id=882 data-nosnippet>882</a>	Out.push_str(<span class="string">"/// Number of authored locale display-label aliases.\n"</span>);
+<a href=#883 id=883 data-nosnippet>883</a>
+<a href=#884 id=884 data-nosnippet>884</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#885 id=885 data-nosnippet>885</a>		Out,
+<a href=#886 id=886 data-nosnippet>886</a>		<span class="string">"pub const LABEL_COUNT:usize = {};\n\n"</span>,
+<a href=#887 id=887 data-nosnippet>887</a>		Derived.Labels.len()
+<a href=#888 id=888 data-nosnippet>888</a>	);
+<a href=#889 id=889 data-nosnippet>889</a>
+<a href=#890 id=890 data-nosnippet>890</a>	Out.push_str(
+<a href=#891 id=891 data-nosnippet>891</a>		<span class="string">"/// One upstream build locale row from `build/lib/i18n.ts`.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct Upstream_Locale {\n\tpub ID:&amp;'static str,\n\tpub Folder:&amp;'static str,\n\tpub Translation:&amp;'static str,\n\tpub Default:bool,\n}\n\n"</span>,
+<a href=#892 id=892 data-nosnippet>892</a>	);
+<a href=#893 id=893 data-nosnippet>893</a>
+<a href=#894 id=894 data-nosnippet>894</a>	Out.push_str(<span class="string">"/// Upstream build locale rows in source order.\n"</span>);
 <a href=#895 id=895 data-nosnippet>895</a>
-<a href=#896 id=896 data-nosnippet>896</a><span class="doccomment">/// Render the TypeScript extension manifest NLS bundle projection.
-<a href=#897 id=897 data-nosnippet>897</a></span><span class="kw">pub fn </span>Render_TypeScript_Package_Bundles(Derived:<span class="kw-2">&amp;</span>Output) -&gt; String {
-<a href=#898 id=898 data-nosnippet>898</a>	<span class="kw">let </span>(Extensions, Bundles) = Bundle_Counts(<span class="kw-2">&amp;</span>Derived.Packages);
-<a href=#899 id=899 data-nosnippet>899</a>
-<a href=#900 id=900 data-nosnippet>900</a>	<span class="kw">let </span>Message_Keys = Distinct_Message_Keys(<span class="kw-2">&amp;</span>Derived.Packages);
-<a href=#901 id=901 data-nosnippet>901</a>
-<a href=#902 id=902 data-nosnippet>902</a>	<span class="kw">let </span><span class="kw-2">mut </span>Out = Preamble(
-<a href=#903 id=903 data-nosnippet>903</a>		<span class="kw-2">&amp;</span>Derived.Digest,
-<a href=#904 id=904 data-nosnippet>904</a>		<span class="string">"Dependency/Microsoft/Dependency/Editor/extensions/*/package.nls*.json"</span>,
-<a href=#905 id=905 data-nosnippet>905</a>		PACKAGE_SCHEMA,
-<a href=#906 id=906 data-nosnippet>906</a>	);
+<a href=#896 id=896 data-nosnippet>896</a>	Out.push_str(<span class="string">"pub const UPSTREAM_LOCALES:&amp;[Upstream_Locale] = &amp;[\n"</span>);
+<a href=#897 id=897 data-nosnippet>897</a>
+<a href=#898 id=898 data-nosnippet>898</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Locales {
+<a href=#899 id=899 data-nosnippet>899</a>		<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#900 id=900 data-nosnippet>900</a>			Out,
+<a href=#901 id=901 data-nosnippet>901</a>			<span class="string">"\tUpstream_Locale {{ ID:{}, Folder:{}, Translation:{}, Default:{} }},\n"</span>,
+<a href=#902 id=902 data-nosnippet>902</a>			Rust_String(<span class="kw-2">&amp;</span>Row.ID),
+<a href=#903 id=903 data-nosnippet>903</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Folder),
+<a href=#904 id=904 data-nosnippet>904</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Translation),
+<a href=#905 id=905 data-nosnippet>905</a>			<span class="kw">match </span>Row.Default {
+<a href=#906 id=906 data-nosnippet>906</a>				<span class="bool-val">true </span>=&gt; <span class="string">"true"</span>,
 <a href=#907 id=907 data-nosnippet>907</a>
-<a href=#908 id=908 data-nosnippet>908</a>	Out.push_str(
-<a href=#909 id=909 data-nosnippet>909</a>		<span class="string">"/** Schema tag of the generated extension manifest NLS bundle table. */\n"</span>,
-<a href=#910 id=910 data-nosnippet>910</a>	);
-<a href=#911 id=911 data-nosnippet>911</a>
-<a href=#912 id=912 data-nosnippet>912</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#913 id=913 data-nosnippet>913</a>		<span class="string">"export const PACKAGE_NLS_SCHEMA: string = {};\n\n"</span>,
-<a href=#914 id=914 data-nosnippet>914</a>		TypeScript_String(PACKAGE_SCHEMA)
-<a href=#915 id=915 data-nosnippet>915</a>	));
-<a href=#916 id=916 data-nosnippet>916</a>
-<a href=#917 id=917 data-nosnippet>917</a>	Out.push_str(<span class="string">"/** SHA-256 of the canonical typed rows. */\n"</span>);
+<a href=#908 id=908 data-nosnippet>908</a>				<span class="bool-val">false </span>=&gt; <span class="string">"false"</span>,
+<a href=#909 id=909 data-nosnippet>909</a>			},
+<a href=#910 id=910 data-nosnippet>910</a>		);
+<a href=#911 id=911 data-nosnippet>911</a>	}
+<a href=#912 id=912 data-nosnippet>912</a>
+<a href=#913 id=913 data-nosnippet>913</a>	Out.push_str(<span class="string">"];\n\n"</span>);
+<a href=#914 id=914 data-nosnippet>914</a>
+<a href=#915 id=915 data-nosnippet>915</a>	Out.push_str(
+<a href=#916 id=916 data-nosnippet>916</a>		<span class="string">"/// One authored locale display-label alias.\n#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub struct Locale_Label {\n\tpub Alias:&amp;'static str,\n\tpub Label:&amp;'static str,\n}\n\n"</span>,
+<a href=#917 id=917 data-nosnippet>917</a>	);
 <a href=#918 id=918 data-nosnippet>918</a>
-<a href=#919 id=919 data-nosnippet>919</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#920 id=920 data-nosnippet>920</a>		<span class="string">"export const PACKAGE_NLS_DIGEST: string = {};\n\n"</span>,
-<a href=#921 id=921 data-nosnippet>921</a>		TypeScript_String(<span class="kw-2">&amp;</span>Derived.Digest)
-<a href=#922 id=922 data-nosnippet>922</a>	));
-<a href=#923 id=923 data-nosnippet>923</a>
-<a href=#924 id=924 data-nosnippet>924</a>	Out.push_str(
-<a href=#925 id=925 data-nosnippet>925</a>		<span class="string">"/** Number of extensions with a pinned manifest NLS bundle. */\n"</span>,
-<a href=#926 id=926 data-nosnippet>926</a>	);
-<a href=#927 id=927 data-nosnippet>927</a>
-<a href=#928 id=928 data-nosnippet>928</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#929 id=929 data-nosnippet>929</a>		<span class="string">"export const PACKAGE_NLS_EXTENSION_COUNT: number = {Extensions};\n\n"
-<a href=#930 id=930 data-nosnippet>930</a>	</span>));
+<a href=#919 id=919 data-nosnippet>919</a>	Out.push_str(<span class="string">"/// Authored locale display-label rows, sorted by alias.\n"</span>);
+<a href=#920 id=920 data-nosnippet>920</a>
+<a href=#921 id=921 data-nosnippet>921</a>	Out.push_str(<span class="string">"pub const LOCALE_LABELS:&amp;[Locale_Label] = &amp;[\n"</span>);
+<a href=#922 id=922 data-nosnippet>922</a>
+<a href=#923 id=923 data-nosnippet>923</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Labels {
+<a href=#924 id=924 data-nosnippet>924</a>		<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#925 id=925 data-nosnippet>925</a>			Out,
+<a href=#926 id=926 data-nosnippet>926</a>			<span class="string">"\tLocale_Label {{ Alias:{}, Label:{} }},\n"</span>,
+<a href=#927 id=927 data-nosnippet>927</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Alias),
+<a href=#928 id=928 data-nosnippet>928</a>			Rust_String(<span class="kw-2">&amp;</span>Row.Label),
+<a href=#929 id=929 data-nosnippet>929</a>		);
+<a href=#930 id=930 data-nosnippet>930</a>	}
 <a href=#931 id=931 data-nosnippet>931</a>
-<a href=#932 id=932 data-nosnippet>932</a>	Out.push_str(
-<a href=#933 id=933 data-nosnippet>933</a>		<span class="string">"/** Number of pinned extension bundles (extension x locale). */\n"</span>,
-<a href=#934 id=934 data-nosnippet>934</a>	);
-<a href=#935 id=935 data-nosnippet>935</a>
-<a href=#936 id=936 data-nosnippet>936</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#937 id=937 data-nosnippet>937</a>		<span class="string">"export const PACKAGE_NLS_BUNDLE_COUNT: number = {Bundles};\n\n"
-<a href=#938 id=938 data-nosnippet>938</a>	</span>));
-<a href=#939 id=939 data-nosnippet>939</a>
-<a href=#940 id=940 data-nosnippet>940</a>	Out.push_str(<span class="string">"/** Number of pinned extension manifest NLS messages. */\n"</span>);
+<a href=#932 id=932 data-nosnippet>932</a>	Out.push_str(<span class="string">"];\n\n"</span>);
+<a href=#933 id=933 data-nosnippet>933</a>
+<a href=#934 id=934 data-nosnippet>934</a>	Out.push_str(
+<a href=#935 id=935 data-nosnippet>935</a>		<span class="string">"/// The upstream build locale row for one id, case-insensitive.\npub fn Find_Upstream_Locale(ID:&amp;str) -&gt; Option&lt;&amp;'static Upstream_Locale&gt; {\n\tUPSTREAM_LOCALES\n\t\t.iter()\n\t\t.find(|Each| Each.ID.eq_ignore_ascii_case(ID))\n}\n\n"</span>,
+<a href=#936 id=936 data-nosnippet>936</a>	);
+<a href=#937 id=937 data-nosnippet>937</a>
+<a href=#938 id=938 data-nosnippet>938</a>	Out.push_str(
+<a href=#939 id=939 data-nosnippet>939</a>		<span class="string">"/// The display label for one locale identifier alias, case-insensitive.\npub fn Find_Locale_Label(ID:&amp;str) -&gt; Option&lt;&amp;'static str&gt; {\n\tLOCALE_LABELS\n\t\t.iter()\n\t\t.find(|Each| Each.Alias.eq_ignore_ascii_case(ID))\n\t\t.map(|Each| Each.Label)\n}\n"</span>,
+<a href=#940 id=940 data-nosnippet>940</a>	);
 <a href=#941 id=941 data-nosnippet>941</a>
-<a href=#942 id=942 data-nosnippet>942</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#943 id=943 data-nosnippet>943</a>		<span class="string">"export const PACKAGE_NLS_KEY_COUNT: number = {};\n\n"</span>,
-<a href=#944 id=944 data-nosnippet>944</a>		Derived.Packages.len()
-<a href=#945 id=945 data-nosnippet>945</a>	));
-<a href=#946 id=946 data-nosnippet>946</a>
-<a href=#947 id=947 data-nosnippet>947</a>	Out.push_str(
-<a href=#948 id=948 data-nosnippet>948</a>		<span class="string">"/** Number of distinct message keys across the pinned extension bundles. */\n"</span>,
-<a href=#949 id=949 data-nosnippet>949</a>	);
+<a href=#942 id=942 data-nosnippet>942</a>	Out
+<a href=#943 id=943 data-nosnippet>943</a>}
+<a href=#944 id=944 data-nosnippet>944</a>
+<a href=#945 id=945 data-nosnippet>945</a><span class="doccomment">/// Render the TypeScript extension manifest NLS bundle projection.
+<a href=#946 id=946 data-nosnippet>946</a></span><span class="kw">pub fn </span>Render_TypeScript_Package_Bundles(Derived:<span class="kw-2">&amp;</span>Output) -&gt; String {
+<a href=#947 id=947 data-nosnippet>947</a>	<span class="kw">let </span>(Extensions, Bundles) = Bundle_Counts(<span class="kw-2">&amp;</span>Derived.Packages);
+<a href=#948 id=948 data-nosnippet>948</a>
+<a href=#949 id=949 data-nosnippet>949</a>	<span class="kw">let </span>Message_Keys = Distinct_Message_Keys(<span class="kw-2">&amp;</span>Derived.Packages);
 <a href=#950 id=950 data-nosnippet>950</a>
-<a href=#951 id=951 data-nosnippet>951</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#952 id=952 data-nosnippet>952</a>		<span class="string">"export const PACKAGE_NLS_MESSAGE_KEY_COUNT: number = {};\n\n"</span>,
-<a href=#953 id=953 data-nosnippet>953</a>		Message_Keys.len()
-<a href=#954 id=954 data-nosnippet>954</a>	));
-<a href=#955 id=955 data-nosnippet>955</a>
-<a href=#956 id=956 data-nosnippet>956</a>	Out.push_str(
-<a href=#957 id=957 data-nosnippet>957</a>		<span class="string">"/** One upstream extension manifest NLS message. */\nexport type PackageNLSRow = {\n\treadonly Extension: string;\n\treadonly Locale: string;\n\treadonly Key: string;\n\treadonly Message: string;\n\treadonly Comment: string;\n};\n\n"</span>,
-<a href=#958 id=958 data-nosnippet>958</a>	);
-<a href=#959 id=959 data-nosnippet>959</a>
-<a href=#960 id=960 data-nosnippet>960</a>	Out.push_str(
-<a href=#961 id=961 data-nosnippet>961</a>		<span class="string">"/** Every upstream extension manifest NLS message, sorted by extension, locale and key. */\n"</span>,
-<a href=#962 id=962 data-nosnippet>962</a>	);
-<a href=#963 id=963 data-nosnippet>963</a>
-<a href=#964 id=964 data-nosnippet>964</a>	Out.push_str(
-<a href=#965 id=965 data-nosnippet>965</a>		<span class="string">"export const PACKAGE_NLS_ROWS: readonly PackageNLSRow[] = [\n"</span>,
-<a href=#966 id=966 data-nosnippet>966</a>	);
-<a href=#967 id=967 data-nosnippet>967</a>
-<a href=#968 id=968 data-nosnippet>968</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Packages {
-<a href=#969 id=969 data-nosnippet>969</a>		Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#970 id=970 data-nosnippet>970</a>			<span class="string">"\t{{ Extension: {}, Locale: {}, Key: {}, Message: {}, Comment: {} }},\n"</span>,
-<a href=#971 id=971 data-nosnippet>971</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Extension),
-<a href=#972 id=972 data-nosnippet>972</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Locale),
-<a href=#973 id=973 data-nosnippet>973</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Key),
-<a href=#974 id=974 data-nosnippet>974</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Message),
-<a href=#975 id=975 data-nosnippet>975</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Comment),
-<a href=#976 id=976 data-nosnippet>976</a>		));
-<a href=#977 id=977 data-nosnippet>977</a>	}
+<a href=#951 id=951 data-nosnippet>951</a>	<span class="kw">let </span><span class="kw-2">mut </span>Out = Preamble(
+<a href=#952 id=952 data-nosnippet>952</a>		<span class="kw-2">&amp;</span>Derived.Digest,
+<a href=#953 id=953 data-nosnippet>953</a>		<span class="string">"Dependency/Microsoft/Dependency/Editor/extensions/*/package.nls*.json"</span>,
+<a href=#954 id=954 data-nosnippet>954</a>		PACKAGE_SCHEMA,
+<a href=#955 id=955 data-nosnippet>955</a>	);
+<a href=#956 id=956 data-nosnippet>956</a>
+<a href=#957 id=957 data-nosnippet>957</a>	Out.push_str(
+<a href=#958 id=958 data-nosnippet>958</a>		<span class="string">"/** Schema tag of the generated extension manifest NLS bundle table. */\n"</span>,
+<a href=#959 id=959 data-nosnippet>959</a>	);
+<a href=#960 id=960 data-nosnippet>960</a>
+<a href=#961 id=961 data-nosnippet>961</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#962 id=962 data-nosnippet>962</a>		Out,
+<a href=#963 id=963 data-nosnippet>963</a>		<span class="string">"export const PACKAGE_NLS_SCHEMA: string = {};\n\n"</span>,
+<a href=#964 id=964 data-nosnippet>964</a>		TypeScript_String(PACKAGE_SCHEMA)
+<a href=#965 id=965 data-nosnippet>965</a>	);
+<a href=#966 id=966 data-nosnippet>966</a>
+<a href=#967 id=967 data-nosnippet>967</a>	Out.push_str(<span class="string">"/** SHA-256 of the canonical typed rows. */\n"</span>);
+<a href=#968 id=968 data-nosnippet>968</a>
+<a href=#969 id=969 data-nosnippet>969</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#970 id=970 data-nosnippet>970</a>		Out,
+<a href=#971 id=971 data-nosnippet>971</a>		<span class="string">"export const PACKAGE_NLS_DIGEST: string = {};\n\n"</span>,
+<a href=#972 id=972 data-nosnippet>972</a>		TypeScript_String(<span class="kw-2">&amp;</span>Derived.Digest)
+<a href=#973 id=973 data-nosnippet>973</a>	);
+<a href=#974 id=974 data-nosnippet>974</a>
+<a href=#975 id=975 data-nosnippet>975</a>	Out.push_str(
+<a href=#976 id=976 data-nosnippet>976</a>		<span class="string">"/** Number of extensions with a pinned manifest NLS bundle. */\n"</span>,
+<a href=#977 id=977 data-nosnippet>977</a>	);
 <a href=#978 id=978 data-nosnippet>978</a>
-<a href=#979 id=979 data-nosnippet>979</a>	Out.push_str(<span class="string">"];\n\n"</span>);
-<a href=#980 id=980 data-nosnippet>980</a>
-<a href=#981 id=981 data-nosnippet>981</a>	Out.push_str(
-<a href=#982 id=982 data-nosnippet>982</a>		<span class="string">"/** One validated extension manifest NLS message key. */\nexport type PackageNLSKey =\n"</span>,
-<a href=#983 id=983 data-nosnippet>983</a>	);
-<a href=#984 id=984 data-nosnippet>984</a>
-<a href=#985 id=985 data-nosnippet>985</a>	<span class="kw">let </span>Last_Key = Message_Keys.len().saturating_sub(<span class="number">1</span>);
-<a href=#986 id=986 data-nosnippet>986</a>
-<a href=#987 id=987 data-nosnippet>987</a>	<span class="kw">for </span>(Index, Key) <span class="kw">in </span>Message_Keys.iter().enumerate() {
-<a href=#988 id=988 data-nosnippet>988</a>		<span class="kw">let </span>Terminator = <span class="kw">match </span>Index == Last_Key {
-<a href=#989 id=989 data-nosnippet>989</a>			<span class="bool-val">true </span>=&gt; <span class="string">";"</span>,
-<a href=#990 id=990 data-nosnippet>990</a>
-<a href=#991 id=991 data-nosnippet>991</a>			<span class="bool-val">false </span>=&gt; <span class="string">""</span>,
-<a href=#992 id=992 data-nosnippet>992</a>		};
-<a href=#993 id=993 data-nosnippet>993</a>
-<a href=#994 id=994 data-nosnippet>994</a>		Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"\t| {}{Terminator}\n"</span>, TypeScript_String(Key)));
-<a href=#995 id=995 data-nosnippet>995</a>	}
-<a href=#996 id=996 data-nosnippet>996</a>
-<a href=#997 id=997 data-nosnippet>997</a>	Out.push(<span class="string">'\n'</span>);
-<a href=#998 id=998 data-nosnippet>998</a>
-<a href=#999 id=999 data-nosnippet>999</a>	Out.push_str(
-<a href=#1000 id=1000 data-nosnippet>1000</a>		<span class="string">"/** Every distinct message key across the pinned extension bundles, sorted. */\nexport const PACKAGE_NLS_KEYS: readonly PackageNLSKey[] = [\n"</span>,
-<a href=#1001 id=1001 data-nosnippet>1001</a>	);
-<a href=#1002 id=1002 data-nosnippet>1002</a>
-<a href=#1003 id=1003 data-nosnippet>1003</a>	<span class="kw">for </span>Key <span class="kw">in </span><span class="kw-2">&amp;</span>Message_Keys {
-<a href=#1004 id=1004 data-nosnippet>1004</a>		Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"\t{},\n"</span>, TypeScript_String(Key)));
-<a href=#1005 id=1005 data-nosnippet>1005</a>	}
-<a href=#1006 id=1006 data-nosnippet>1006</a>
-<a href=#1007 id=1007 data-nosnippet>1007</a>	Out.push_str(<span class="string">"];\n\n"</span>);
-<a href=#1008 id=1008 data-nosnippet>1008</a>
-<a href=#1009 id=1009 data-nosnippet>1009</a>	Out.push_str(
-<a href=#1010 id=1010 data-nosnippet>1010</a>		<span class="string">"/** The typed key for one key text, or `undefined` when no pinned bundle uses it. */\nexport function FindPackageNLSKey(Text: string): PackageNLSKey | undefined {\n\treturn PACKAGE_NLS_KEYS.find((Key) =&gt; Key === Text);\n}\n\n"</span>,
-<a href=#1011 id=1011 data-nosnippet>1011</a>	);
-<a href=#1012 id=1012 data-nosnippet>1012</a>
-<a href=#1013 id=1013 data-nosnippet>1013</a>	Out.push_str(
-<a href=#1014 id=1014 data-nosnippet>1014</a>		<span class="string">"/** The default-locale message for one extension directory and typed key. */\nexport function FindDefaultPackageMessage(\n\tExtension: string,\n\tKey: PackageNLSKey,\n): string | undefined {\n\treturn PACKAGE_NLS_ROWS.find(\n\t\t(Row) =&gt;\n\t\t\tRow.Extension === Extension &amp;&amp;\n\t\t\tRow.Locale === \"default\" &amp;&amp;\n\t\t\tRow.Key === Key,\n\t)?.Message;\n}\n\n"</span>,
-<a href=#1015 id=1015 data-nosnippet>1015</a>	);
+<a href=#979 id=979 data-nosnippet>979</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#980 id=980 data-nosnippet>980</a>		Out,
+<a href=#981 id=981 data-nosnippet>981</a>		<span class="string">"export const PACKAGE_NLS_EXTENSION_COUNT: number = {Extensions};\n\n"
+<a href=#982 id=982 data-nosnippet>982</a>	</span>);
+<a href=#983 id=983 data-nosnippet>983</a>
+<a href=#984 id=984 data-nosnippet>984</a>	Out.push_str(
+<a href=#985 id=985 data-nosnippet>985</a>		<span class="string">"/** Number of pinned extension bundles (extension x locale). */\n"</span>,
+<a href=#986 id=986 data-nosnippet>986</a>	);
+<a href=#987 id=987 data-nosnippet>987</a>
+<a href=#988 id=988 data-nosnippet>988</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#989 id=989 data-nosnippet>989</a>		Out,
+<a href=#990 id=990 data-nosnippet>990</a>		<span class="string">"export const PACKAGE_NLS_BUNDLE_COUNT: number = {Bundles};\n\n"
+<a href=#991 id=991 data-nosnippet>991</a>	</span>);
+<a href=#992 id=992 data-nosnippet>992</a>
+<a href=#993 id=993 data-nosnippet>993</a>	Out.push_str(<span class="string">"/** Number of pinned extension manifest NLS messages. */\n"</span>);
+<a href=#994 id=994 data-nosnippet>994</a>
+<a href=#995 id=995 data-nosnippet>995</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#996 id=996 data-nosnippet>996</a>		Out,
+<a href=#997 id=997 data-nosnippet>997</a>		<span class="string">"export const PACKAGE_NLS_KEY_COUNT: number = {};\n\n"</span>,
+<a href=#998 id=998 data-nosnippet>998</a>		Derived.Packages.len()
+<a href=#999 id=999 data-nosnippet>999</a>	);
+<a href=#1000 id=1000 data-nosnippet>1000</a>
+<a href=#1001 id=1001 data-nosnippet>1001</a>	Out.push_str(
+<a href=#1002 id=1002 data-nosnippet>1002</a>		<span class="string">"/** Number of distinct message keys across the pinned extension bundles. */\n"</span>,
+<a href=#1003 id=1003 data-nosnippet>1003</a>	);
+<a href=#1004 id=1004 data-nosnippet>1004</a>
+<a href=#1005 id=1005 data-nosnippet>1005</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#1006 id=1006 data-nosnippet>1006</a>		Out,
+<a href=#1007 id=1007 data-nosnippet>1007</a>		<span class="string">"export const PACKAGE_NLS_MESSAGE_KEY_COUNT: number = {};\n\n"</span>,
+<a href=#1008 id=1008 data-nosnippet>1008</a>		Message_Keys.len()
+<a href=#1009 id=1009 data-nosnippet>1009</a>	);
+<a href=#1010 id=1010 data-nosnippet>1010</a>
+<a href=#1011 id=1011 data-nosnippet>1011</a>	Out.push_str(
+<a href=#1012 id=1012 data-nosnippet>1012</a>		<span class="string">"/** One upstream extension manifest NLS message. */\nexport type PackageNLSRow = {\n\treadonly Extension: string;\n\treadonly Locale: string;\n\treadonly Key: string;\n\treadonly Message: string;\n\treadonly Comment: string;\n};\n\n"</span>,
+<a href=#1013 id=1013 data-nosnippet>1013</a>	);
+<a href=#1014 id=1014 data-nosnippet>1014</a>
+<a href=#1015 id=1015 data-nosnippet>1015</a>	Out.push_str(<span class="string">"type PackageNLSRowValues = readonly [\n\tExtension: string,\n\tLocale: string,\n\tKey: string,\n\tMessage: string,\n\tComment: string,\n];\n\n"</span>);
 <a href=#1016 id=1016 data-nosnippet>1016</a>
 <a href=#1017 id=1017 data-nosnippet>1017</a>	Out.push_str(
-<a href=#1018 id=1018 data-nosnippet>1018</a>		<span class="string">"/** The message for one extension directory, locale (or `default`) and typed key. */\nexport function FindPackageMessage(\n\tExtension: string,\n\tLocale: string,\n\tKey: PackageNLSKey,\n): string | undefined {\n\treturn PACKAGE_NLS_ROWS.find(\n\t\t(Row) =&gt;\n\t\t\tRow.Extension === Extension &amp;&amp;\n\t\t\tRow.Locale === Locale &amp;&amp;\n\t\t\tRow.Key === Key,\n\t)?.Message;\n}\n"</span>,
+<a href=#1018 id=1018 data-nosnippet>1018</a>		<span class="string">"const PackageNLSRowValues: readonly PackageNLSRowValues[] = [\n"</span>,
 <a href=#1019 id=1019 data-nosnippet>1019</a>	);
 <a href=#1020 id=1020 data-nosnippet>1020</a>
-<a href=#1021 id=1021 data-nosnippet>1021</a>	Out
-<a href=#1022 id=1022 data-nosnippet>1022</a>}
-<a href=#1023 id=1023 data-nosnippet>1023</a>
-<a href=#1024 id=1024 data-nosnippet>1024</a><span class="doccomment">/// Render the TypeScript locale registry projection.
-<a href=#1025 id=1025 data-nosnippet>1025</a></span><span class="kw">pub fn </span>Render_TypeScript_Locales(Derived:<span class="kw-2">&amp;</span>Output) -&gt; String {
-<a href=#1026 id=1026 data-nosnippet>1026</a>	<span class="kw">let </span><span class="kw-2">mut </span>Out = Preamble(
-<a href=#1027 id=1027 data-nosnippet>1027</a>		<span class="kw-2">&amp;</span>Derived.Digest,
-<a href=#1028 id=1028 data-nosnippet>1028</a>		<span class="string">"Dependency/Microsoft/Dependency/Editor/build/lib/i18n.ts + Element/Common/Configuration/Source/Workbench/Localization/LocaleLabels.rs"</span>,
-<a href=#1029 id=1029 data-nosnippet>1029</a>		LOCALE_SCHEMA,
-<a href=#1030 id=1030 data-nosnippet>1030</a>	);
-<a href=#1031 id=1031 data-nosnippet>1031</a>
-<a href=#1032 id=1032 data-nosnippet>1032</a>	Out.push_str(<span class="string">"/** Schema tag of the generated locale registry. */\n"</span>);
-<a href=#1033 id=1033 data-nosnippet>1033</a>
-<a href=#1034 id=1034 data-nosnippet>1034</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#1035 id=1035 data-nosnippet>1035</a>		<span class="string">"export const NLS_LOCALE_SCHEMA: string = {};\n\n"</span>,
-<a href=#1036 id=1036 data-nosnippet>1036</a>		TypeScript_String(LOCALE_SCHEMA)
-<a href=#1037 id=1037 data-nosnippet>1037</a>	));
-<a href=#1038 id=1038 data-nosnippet>1038</a>
-<a href=#1039 id=1039 data-nosnippet>1039</a>	Out.push_str(<span class="string">"/** SHA-256 of the canonical typed rows. */\n"</span>);
+<a href=#1021 id=1021 data-nosnippet>1021</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Packages {
+<a href=#1022 id=1022 data-nosnippet>1022</a>		<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#1023 id=1023 data-nosnippet>1023</a>			Out,
+<a href=#1024 id=1024 data-nosnippet>1024</a>			<span class="string">"\t[{}, {}, {}, {}, {}],\n"</span>,
+<a href=#1025 id=1025 data-nosnippet>1025</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Extension),
+<a href=#1026 id=1026 data-nosnippet>1026</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Locale),
+<a href=#1027 id=1027 data-nosnippet>1027</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Key),
+<a href=#1028 id=1028 data-nosnippet>1028</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Message),
+<a href=#1029 id=1029 data-nosnippet>1029</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Comment),
+<a href=#1030 id=1030 data-nosnippet>1030</a>		);
+<a href=#1031 id=1031 data-nosnippet>1031</a>	}
+<a href=#1032 id=1032 data-nosnippet>1032</a>
+<a href=#1033 id=1033 data-nosnippet>1033</a>	Out.push_str(<span class="string">"];\n\n"</span>);
+<a href=#1034 id=1034 data-nosnippet>1034</a>
+<a href=#1035 id=1035 data-nosnippet>1035</a>	Out.push_str(<span class="string">"const DecodePackageNLSRow = (Values: PackageNLSRowValues): PackageNLSRow =&gt; {\n\tconst [Extension, Locale, Key, Message, Comment] = Values;\n\n\treturn { Extension, Locale, Key, Message, Comment };\n};\n\n"</span>);
+<a href=#1036 id=1036 data-nosnippet>1036</a>
+<a href=#1037 id=1037 data-nosnippet>1037</a>	Out.push_str(
+<a href=#1038 id=1038 data-nosnippet>1038</a>		<span class="string">"/** Every upstream extension manifest NLS message, sorted by extension, locale and key. */\nexport const PACKAGE_NLS_ROWS: readonly PackageNLSRow[] = PackageNLSRowValues.map(DecodePackageNLSRow);\n\n"</span>,
+<a href=#1039 id=1039 data-nosnippet>1039</a>	);
 <a href=#1040 id=1040 data-nosnippet>1040</a>
-<a href=#1041 id=1041 data-nosnippet>1041</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#1042 id=1042 data-nosnippet>1042</a>		<span class="string">"export const NLS_LOCALE_DIGEST: string = {};\n\n"</span>,
-<a href=#1043 id=1043 data-nosnippet>1043</a>		TypeScript_String(<span class="kw-2">&amp;</span>Derived.Digest)
-<a href=#1044 id=1044 data-nosnippet>1044</a>	));
-<a href=#1045 id=1045 data-nosnippet>1045</a>
-<a href=#1046 id=1046 data-nosnippet>1046</a>	Out.push_str(<span class="string">"/** Number of upstream build locale rows. */\n"</span>);
-<a href=#1047 id=1047 data-nosnippet>1047</a>
-<a href=#1048 id=1048 data-nosnippet>1048</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#1049 id=1049 data-nosnippet>1049</a>		<span class="string">"export const NLS_UPSTREAM_LOCALE_COUNT: number = {};\n\n"</span>,
-<a href=#1050 id=1050 data-nosnippet>1050</a>		Derived.Locales.len()
-<a href=#1051 id=1051 data-nosnippet>1051</a>	));
-<a href=#1052 id=1052 data-nosnippet>1052</a>
-<a href=#1053 id=1053 data-nosnippet>1053</a>	Out.push_str(<span class="string">"/** Number of authored locale display-label aliases. */\n"</span>);
+<a href=#1041 id=1041 data-nosnippet>1041</a>	Out.push_str(
+<a href=#1042 id=1042 data-nosnippet>1042</a>		<span class="string">"/** Every distinct message key across the pinned extension bundles, sorted. */\nexport const PACKAGE_NLS_KEYS = [\n"</span>,
+<a href=#1043 id=1043 data-nosnippet>1043</a>	);
+<a href=#1044 id=1044 data-nosnippet>1044</a>
+<a href=#1045 id=1045 data-nosnippet>1045</a>	<span class="kw">for </span>Key <span class="kw">in </span><span class="kw-2">&amp;</span>Message_Keys {
+<a href=#1046 id=1046 data-nosnippet>1046</a>		<span class="kw">let _ </span>= <span class="macro">write!</span>(Out, <span class="string">"\t{},\n"</span>, TypeScript_String(Key));
+<a href=#1047 id=1047 data-nosnippet>1047</a>	}
+<a href=#1048 id=1048 data-nosnippet>1048</a>
+<a href=#1049 id=1049 data-nosnippet>1049</a>	Out.push_str(<span class="string">"] as const;\n\n"</span>);
+<a href=#1050 id=1050 data-nosnippet>1050</a>
+<a href=#1051 id=1051 data-nosnippet>1051</a>	Out.push_str(
+<a href=#1052 id=1052 data-nosnippet>1052</a>		<span class="string">"/** One validated extension manifest NLS message key. */\nexport type PackageNLSKey = (typeof PACKAGE_NLS_KEYS)[number];\n\n"</span>,
+<a href=#1053 id=1053 data-nosnippet>1053</a>	);
 <a href=#1054 id=1054 data-nosnippet>1054</a>
-<a href=#1055 id=1055 data-nosnippet>1055</a>	Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#1056 id=1056 data-nosnippet>1056</a>		<span class="string">"export const NLS_LOCALE_LABEL_COUNT: number = {};\n\n"</span>,
-<a href=#1057 id=1057 data-nosnippet>1057</a>		Derived.Labels.len()
-<a href=#1058 id=1058 data-nosnippet>1058</a>	));
-<a href=#1059 id=1059 data-nosnippet>1059</a>
-<a href=#1060 id=1060 data-nosnippet>1060</a>	Out.push_str(
-<a href=#1061 id=1061 data-nosnippet>1061</a>		<span class="string">"/** One upstream build locale row from `build/lib/i18n.ts`. */\nexport type UpstreamLocale = {\n\treadonly ID: string;\n\treadonly Folder: string;\n\treadonly Translation: string;\n\treadonly Default: boolean;\n};\n\n"</span>,
-<a href=#1062 id=1062 data-nosnippet>1062</a>	);
-<a href=#1063 id=1063 data-nosnippet>1063</a>
-<a href=#1064 id=1064 data-nosnippet>1064</a>	Out.push_str(<span class="string">"/** Upstream build locale rows in source order. */\n"</span>);
-<a href=#1065 id=1065 data-nosnippet>1065</a>
-<a href=#1066 id=1066 data-nosnippet>1066</a>	Out.push_str(
-<a href=#1067 id=1067 data-nosnippet>1067</a>		<span class="string">"export const NLS_UPSTREAM_LOCALES: readonly UpstreamLocale[] = [\n"</span>,
-<a href=#1068 id=1068 data-nosnippet>1068</a>	);
+<a href=#1055 id=1055 data-nosnippet>1055</a>	Out.push_str(
+<a href=#1056 id=1056 data-nosnippet>1056</a>		<span class="string">"/** The typed key for one key text, or `undefined` when no pinned bundle uses it. */\nexport function FindPackageNLSKey(Text: string): PackageNLSKey | undefined {\n\treturn PACKAGE_NLS_KEYS.find((Key) =&gt; Key === Text);\n}\n\n"</span>,
+<a href=#1057 id=1057 data-nosnippet>1057</a>	);
+<a href=#1058 id=1058 data-nosnippet>1058</a>
+<a href=#1059 id=1059 data-nosnippet>1059</a>	Out.push_str(
+<a href=#1060 id=1060 data-nosnippet>1060</a>		<span class="string">"/** The default-locale message for one extension directory and typed key. */\nexport function FindDefaultPackageMessage(\n\tExtension: string,\n\tKey: PackageNLSKey,\n): string | undefined {\n\treturn PACKAGE_NLS_ROWS.find(\n\t\t(Row) =&gt;\n\t\t\tRow.Extension === Extension &amp;&amp;\n\t\t\tRow.Locale === \"default\" &amp;&amp;\n\t\t\tRow.Key === Key,\n\t)?.Message;\n}\n\n"</span>,
+<a href=#1061 id=1061 data-nosnippet>1061</a>	);
+<a href=#1062 id=1062 data-nosnippet>1062</a>
+<a href=#1063 id=1063 data-nosnippet>1063</a>	Out.push_str(
+<a href=#1064 id=1064 data-nosnippet>1064</a>		<span class="string">"/** The message for one extension directory, locale (or `default`) and typed key. */\nexport function FindPackageMessage(\n\tExtension: string,\n\tLocale: string,\n\tKey: PackageNLSKey,\n): string | undefined {\n\treturn PACKAGE_NLS_ROWS.find(\n\t\t(Row) =&gt;\n\t\t\tRow.Extension === Extension &amp;&amp;\n\t\t\tRow.Locale === Locale &amp;&amp;\n\t\t\tRow.Key === Key,\n\t)?.Message;\n}\n"</span>,
+<a href=#1065 id=1065 data-nosnippet>1065</a>	);
+<a href=#1066 id=1066 data-nosnippet>1066</a>
+<a href=#1067 id=1067 data-nosnippet>1067</a>	Out
+<a href=#1068 id=1068 data-nosnippet>1068</a>}
 <a href=#1069 id=1069 data-nosnippet>1069</a>
-<a href=#1070 id=1070 data-nosnippet>1070</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Locales {
-<a href=#1071 id=1071 data-nosnippet>1071</a>		Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#1072 id=1072 data-nosnippet>1072</a>			<span class="string">"\t{{ ID: {}, Folder: {}, Translation: {}, Default: {} }},\n"</span>,
-<a href=#1073 id=1073 data-nosnippet>1073</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.ID),
-<a href=#1074 id=1074 data-nosnippet>1074</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Folder),
-<a href=#1075 id=1075 data-nosnippet>1075</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Translation),
-<a href=#1076 id=1076 data-nosnippet>1076</a>			<span class="kw">match </span>Row.Default {
-<a href=#1077 id=1077 data-nosnippet>1077</a>				<span class="bool-val">true </span>=&gt; <span class="string">"true"</span>,
-<a href=#1078 id=1078 data-nosnippet>1078</a>
-<a href=#1079 id=1079 data-nosnippet>1079</a>				<span class="bool-val">false </span>=&gt; <span class="string">"false"</span>,
-<a href=#1080 id=1080 data-nosnippet>1080</a>			},
-<a href=#1081 id=1081 data-nosnippet>1081</a>		));
-<a href=#1082 id=1082 data-nosnippet>1082</a>	}
-<a href=#1083 id=1083 data-nosnippet>1083</a>
-<a href=#1084 id=1084 data-nosnippet>1084</a>	Out.push_str(<span class="string">"];\n\n"</span>);
+<a href=#1070 id=1070 data-nosnippet>1070</a><span class="doccomment">/// Render the TypeScript locale registry projection.
+<a href=#1071 id=1071 data-nosnippet>1071</a></span><span class="kw">pub fn </span>Render_TypeScript_Locales(Derived:<span class="kw-2">&amp;</span>Output) -&gt; String {
+<a href=#1072 id=1072 data-nosnippet>1072</a>	<span class="kw">let </span><span class="kw-2">mut </span>Out = Preamble(
+<a href=#1073 id=1073 data-nosnippet>1073</a>		<span class="kw-2">&amp;</span>Derived.Digest,
+<a href=#1074 id=1074 data-nosnippet>1074</a>		<span class="string">"Dependency/Microsoft/Dependency/Editor/build/lib/i18n.ts + Element/Common/Configuration/Source/Workbench/Localization/LocaleLabels.rs"</span>,
+<a href=#1075 id=1075 data-nosnippet>1075</a>		LOCALE_SCHEMA,
+<a href=#1076 id=1076 data-nosnippet>1076</a>	);
+<a href=#1077 id=1077 data-nosnippet>1077</a>
+<a href=#1078 id=1078 data-nosnippet>1078</a>	Out.push_str(<span class="string">"/** Schema tag of the generated locale registry. */\n"</span>);
+<a href=#1079 id=1079 data-nosnippet>1079</a>
+<a href=#1080 id=1080 data-nosnippet>1080</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#1081 id=1081 data-nosnippet>1081</a>		Out,
+<a href=#1082 id=1082 data-nosnippet>1082</a>		<span class="string">"export const NLS_LOCALE_SCHEMA: string = {};\n\n"</span>,
+<a href=#1083 id=1083 data-nosnippet>1083</a>		TypeScript_String(LOCALE_SCHEMA)
+<a href=#1084 id=1084 data-nosnippet>1084</a>	);
 <a href=#1085 id=1085 data-nosnippet>1085</a>
-<a href=#1086 id=1086 data-nosnippet>1086</a>	Out.push_str(
-<a href=#1087 id=1087 data-nosnippet>1087</a>		<span class="string">"/** One authored locale display-label alias. */\nexport type LocaleLabel = {\n\treadonly Alias: string;\n\treadonly Label: string;\n};\n\n"</span>,
-<a href=#1088 id=1088 data-nosnippet>1088</a>	);
-<a href=#1089 id=1089 data-nosnippet>1089</a>
-<a href=#1090 id=1090 data-nosnippet>1090</a>	Out.push_str(
-<a href=#1091 id=1091 data-nosnippet>1091</a>		<span class="string">"/** Authored locale display-label rows, sorted by alias. */\n"</span>,
+<a href=#1086 id=1086 data-nosnippet>1086</a>	Out.push_str(<span class="string">"/** SHA-256 of the canonical typed rows. */\n"</span>);
+<a href=#1087 id=1087 data-nosnippet>1087</a>
+<a href=#1088 id=1088 data-nosnippet>1088</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#1089 id=1089 data-nosnippet>1089</a>		Out,
+<a href=#1090 id=1090 data-nosnippet>1090</a>		<span class="string">"export const NLS_LOCALE_DIGEST: string = {};\n\n"</span>,
+<a href=#1091 id=1091 data-nosnippet>1091</a>		TypeScript_String(<span class="kw-2">&amp;</span>Derived.Digest)
 <a href=#1092 id=1092 data-nosnippet>1092</a>	);
 <a href=#1093 id=1093 data-nosnippet>1093</a>
-<a href=#1094 id=1094 data-nosnippet>1094</a>	Out.push_str(
-<a href=#1095 id=1095 data-nosnippet>1095</a>		<span class="string">"export const NLS_LOCALE_LABELS: readonly LocaleLabel[] = [\n"</span>,
-<a href=#1096 id=1096 data-nosnippet>1096</a>	);
-<a href=#1097 id=1097 data-nosnippet>1097</a>
-<a href=#1098 id=1098 data-nosnippet>1098</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Labels {
-<a href=#1099 id=1099 data-nosnippet>1099</a>		Out.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(
-<a href=#1100 id=1100 data-nosnippet>1100</a>			<span class="string">"\t{{ Alias: {}, Label: {} }},\n"</span>,
-<a href=#1101 id=1101 data-nosnippet>1101</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Alias),
-<a href=#1102 id=1102 data-nosnippet>1102</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Label),
-<a href=#1103 id=1103 data-nosnippet>1103</a>		));
-<a href=#1104 id=1104 data-nosnippet>1104</a>	}
-<a href=#1105 id=1105 data-nosnippet>1105</a>
-<a href=#1106 id=1106 data-nosnippet>1106</a>	Out.push_str(<span class="string">"];\n\n"</span>);
-<a href=#1107 id=1107 data-nosnippet>1107</a>
-<a href=#1108 id=1108 data-nosnippet>1108</a>	Out.push_str(
-<a href=#1109 id=1109 data-nosnippet>1109</a>		<span class="string">"/** The upstream build locale row for one id, case-insensitive. */\nexport function FindUpstreamLocale(ID: string): UpstreamLocale | undefined {\n\tconst Normalized = ID.toLowerCase();\n\treturn NLS_UPSTREAM_LOCALES.find(\n\t\t(Row) =&gt; Row.ID.toLowerCase() === Normalized,\n\t);\n}\n\n"</span>,
-<a href=#1110 id=1110 data-nosnippet>1110</a>	);
-<a href=#1111 id=1111 data-nosnippet>1111</a>
-<a href=#1112 id=1112 data-nosnippet>1112</a>	Out.push_str(
-<a href=#1113 id=1113 data-nosnippet>1113</a>		<span class="string">"/** The display label for one locale identifier alias, case-insensitive. */\nexport function FindLocaleLabel(ID: string): string | undefined {\n\tconst Normalized = ID.toLowerCase();\n\treturn NLS_LOCALE_LABELS.find(\n\t\t(Row) =&gt; Row.Alias.toLowerCase() === Normalized,\n\t)?.Label;\n}\n"</span>,
-<a href=#1114 id=1114 data-nosnippet>1114</a>	);
+<a href=#1094 id=1094 data-nosnippet>1094</a>	Out.push_str(<span class="string">"/** Number of upstream build locale rows. */\n"</span>);
+<a href=#1095 id=1095 data-nosnippet>1095</a>
+<a href=#1096 id=1096 data-nosnippet>1096</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#1097 id=1097 data-nosnippet>1097</a>		Out,
+<a href=#1098 id=1098 data-nosnippet>1098</a>		<span class="string">"export const NLS_UPSTREAM_LOCALE_COUNT: number = {};\n\n"</span>,
+<a href=#1099 id=1099 data-nosnippet>1099</a>		Derived.Locales.len()
+<a href=#1100 id=1100 data-nosnippet>1100</a>	);
+<a href=#1101 id=1101 data-nosnippet>1101</a>
+<a href=#1102 id=1102 data-nosnippet>1102</a>	Out.push_str(<span class="string">"/** Number of authored locale display-label aliases. */\n"</span>);
+<a href=#1103 id=1103 data-nosnippet>1103</a>
+<a href=#1104 id=1104 data-nosnippet>1104</a>	<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#1105 id=1105 data-nosnippet>1105</a>		Out,
+<a href=#1106 id=1106 data-nosnippet>1106</a>		<span class="string">"export const NLS_LOCALE_LABEL_COUNT: number = {};\n\n"</span>,
+<a href=#1107 id=1107 data-nosnippet>1107</a>		Derived.Labels.len()
+<a href=#1108 id=1108 data-nosnippet>1108</a>	);
+<a href=#1109 id=1109 data-nosnippet>1109</a>
+<a href=#1110 id=1110 data-nosnippet>1110</a>	Out.push_str(
+<a href=#1111 id=1111 data-nosnippet>1111</a>		<span class="string">"/** One upstream build locale row from `build/lib/i18n.ts`. */\nexport type UpstreamLocale = {\n\treadonly ID: string;\n\treadonly Folder: string;\n\treadonly Translation: string;\n\treadonly Default: boolean;\n};\n\n"</span>,
+<a href=#1112 id=1112 data-nosnippet>1112</a>	);
+<a href=#1113 id=1113 data-nosnippet>1113</a>
+<a href=#1114 id=1114 data-nosnippet>1114</a>	Out.push_str(<span class="string">"/** Upstream build locale rows in source order. */\n"</span>);
 <a href=#1115 id=1115 data-nosnippet>1115</a>
-<a href=#1116 id=1116 data-nosnippet>1116</a>	Out
-<a href=#1117 id=1117 data-nosnippet>1117</a>}
-<a href=#1118 id=1118 data-nosnippet>1118</a>
-<a href=#1119 id=1119 data-nosnippet>1119</a><span class="kw">use </span>Syntactic::TypeScript::{
-<a href=#1120 id=1120 data-nosnippet>1120</a>	Oxc::Ast::ast::{
-<a href=#1121 id=1121 data-nosnippet>1121</a>		ArrayExpressionElement,
-<a href=#1122 id=1122 data-nosnippet>1122</a>		BindingPattern,
-<a href=#1123 id=1123 data-nosnippet>1123</a>		Expression,
-<a href=#1124 id=1124 data-nosnippet>1124</a>		ObjectPropertyKind,
-<a href=#1125 id=1125 data-nosnippet>1125</a>		PropertyKey,
-<a href=#1126 id=1126 data-nosnippet>1126</a>		VariableDeclarator,
-<a href=#1127 id=1127 data-nosnippet>1127</a>	},
-<a href=#1128 id=1128 data-nosnippet>1128</a>	Traverse::Visit,
-<a href=#1129 id=1129 data-nosnippet>1129</a>};
-<a href=#1130 id=1130 data-nosnippet>1130</a><span class="kw">use </span>Common::Localization::LocaleLabels::LOCALE_LABELS;
+<a href=#1116 id=1116 data-nosnippet>1116</a>	Out.push_str(
+<a href=#1117 id=1117 data-nosnippet>1117</a>		<span class="string">"export const NLS_UPSTREAM_LOCALES: readonly UpstreamLocale[] = [\n"</span>,
+<a href=#1118 id=1118 data-nosnippet>1118</a>	);
+<a href=#1119 id=1119 data-nosnippet>1119</a>
+<a href=#1120 id=1120 data-nosnippet>1120</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Locales {
+<a href=#1121 id=1121 data-nosnippet>1121</a>		<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#1122 id=1122 data-nosnippet>1122</a>			Out,
+<a href=#1123 id=1123 data-nosnippet>1123</a>			<span class="string">"\t{{ ID: {}, Folder: {}, Translation: {}, Default: {} }},\n"</span>,
+<a href=#1124 id=1124 data-nosnippet>1124</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.ID),
+<a href=#1125 id=1125 data-nosnippet>1125</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Folder),
+<a href=#1126 id=1126 data-nosnippet>1126</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Translation),
+<a href=#1127 id=1127 data-nosnippet>1127</a>			<span class="kw">match </span>Row.Default {
+<a href=#1128 id=1128 data-nosnippet>1128</a>				<span class="bool-val">true </span>=&gt; <span class="string">"true"</span>,
+<a href=#1129 id=1129 data-nosnippet>1129</a>
+<a href=#1130 id=1130 data-nosnippet>1130</a>				<span class="bool-val">false </span>=&gt; <span class="string">"false"</span>,
+<a href=#1131 id=1131 data-nosnippet>1131</a>			},
+<a href=#1132 id=1132 data-nosnippet>1132</a>		);
+<a href=#1133 id=1133 data-nosnippet>1133</a>	}
+<a href=#1134 id=1134 data-nosnippet>1134</a>
+<a href=#1135 id=1135 data-nosnippet>1135</a>	Out.push_str(<span class="string">"];\n\n"</span>);
+<a href=#1136 id=1136 data-nosnippet>1136</a>
+<a href=#1137 id=1137 data-nosnippet>1137</a>	Out.push_str(
+<a href=#1138 id=1138 data-nosnippet>1138</a>		<span class="string">"/** One authored locale display-label alias. */\nexport type LocaleLabel = {\n\treadonly Alias: string;\n\treadonly Label: string;\n};\n\n"</span>,
+<a href=#1139 id=1139 data-nosnippet>1139</a>	);
+<a href=#1140 id=1140 data-nosnippet>1140</a>
+<a href=#1141 id=1141 data-nosnippet>1141</a>	Out.push_str(
+<a href=#1142 id=1142 data-nosnippet>1142</a>		<span class="string">"/** Authored locale display-label rows, sorted by alias. */\n"</span>,
+<a href=#1143 id=1143 data-nosnippet>1143</a>	);
+<a href=#1144 id=1144 data-nosnippet>1144</a>
+<a href=#1145 id=1145 data-nosnippet>1145</a>	Out.push_str(
+<a href=#1146 id=1146 data-nosnippet>1146</a>		<span class="string">"export const NLS_LOCALE_LABELS: readonly LocaleLabel[] = [\n"</span>,
+<a href=#1147 id=1147 data-nosnippet>1147</a>	);
+<a href=#1148 id=1148 data-nosnippet>1148</a>
+<a href=#1149 id=1149 data-nosnippet>1149</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Derived.Labels {
+<a href=#1150 id=1150 data-nosnippet>1150</a>		<span class="kw">let _ </span>= <span class="macro">write!</span>(
+<a href=#1151 id=1151 data-nosnippet>1151</a>			Out,
+<a href=#1152 id=1152 data-nosnippet>1152</a>			<span class="string">"\t{{ Alias: {}, Label: {} }},\n"</span>,
+<a href=#1153 id=1153 data-nosnippet>1153</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Alias),
+<a href=#1154 id=1154 data-nosnippet>1154</a>			TypeScript_String(<span class="kw-2">&amp;</span>Row.Label),
+<a href=#1155 id=1155 data-nosnippet>1155</a>		);
+<a href=#1156 id=1156 data-nosnippet>1156</a>	}
+<a href=#1157 id=1157 data-nosnippet>1157</a>
+<a href=#1158 id=1158 data-nosnippet>1158</a>	Out.push_str(<span class="string">"];\n\n"</span>);
+<a href=#1159 id=1159 data-nosnippet>1159</a>
+<a href=#1160 id=1160 data-nosnippet>1160</a>	Out.push_str(
+<a href=#1161 id=1161 data-nosnippet>1161</a>		<span class="string">"/** The upstream build locale row for one id, case-insensitive. */\nexport function FindUpstreamLocale(ID: string): UpstreamLocale | undefined {\n\tconst Normalized = ID.toLowerCase();\n\treturn NLS_UPSTREAM_LOCALES.find(\n\t\t(Row) =&gt; Row.ID.toLowerCase() === Normalized,\n\t);\n}\n\n"</span>,
+<a href=#1162 id=1162 data-nosnippet>1162</a>	);
+<a href=#1163 id=1163 data-nosnippet>1163</a>
+<a href=#1164 id=1164 data-nosnippet>1164</a>	Out.push_str(
+<a href=#1165 id=1165 data-nosnippet>1165</a>		<span class="string">"/** The display label for one locale identifier alias, case-insensitive. */\nexport function FindLocaleLabel(ID: string): string | undefined {\n\tconst Normalized = ID.toLowerCase();\n\treturn NLS_LOCALE_LABELS.find(\n\t\t(Row) =&gt; Row.Alias.toLowerCase() === Normalized,\n\t)?.Label;\n}\n"</span>,
+<a href=#1166 id=1166 data-nosnippet>1166</a>	);
+<a href=#1167 id=1167 data-nosnippet>1167</a>
+<a href=#1168 id=1168 data-nosnippet>1168</a>	Out
+<a href=#1169 id=1169 data-nosnippet>1169</a>}
+<a href=#1170 id=1170 data-nosnippet>1170</a>
+<a href=#1171 id=1171 data-nosnippet>1171</a><span class="doccomment">/// Intern one string into the shared NLS pool and return its `u16` index.
+<a href=#1172 id=1172 data-nosnippet>1172</a></span><span class="kw">fn </span>Intern(
+<a href=#1173 id=1173 data-nosnippet>1173</a>	Value:<span class="kw-2">&amp;</span>str,
+<a href=#1174 id=1174 data-nosnippet>1174</a>
+<a href=#1175 id=1175 data-nosnippet>1175</a>	Strings:<span class="kw-2">&amp;mut </span>Vec&lt;String&gt;,
+<a href=#1176 id=1176 data-nosnippet>1176</a>
+<a href=#1177 id=1177 data-nosnippet>1177</a>	Seen:<span class="kw-2">&amp;mut </span>BTreeMap&lt;String, u16&gt;,
+<a href=#1178 id=1178 data-nosnippet>1178</a>) -&gt; u16 {
+<a href=#1179 id=1179 data-nosnippet>1179</a>	<span class="kw">if let </span><span class="prelude-val">Some</span>(Index) = Seen.get(Value) {
+<a href=#1180 id=1180 data-nosnippet>1180</a>		<span class="kw">return </span><span class="kw-2">*</span>Index;
+<a href=#1181 id=1181 data-nosnippet>1181</a>	}
+<a href=#1182 id=1182 data-nosnippet>1182</a>
+<a href=#1183 id=1183 data-nosnippet>1183</a>	<span class="kw">let </span>Index = u16::try_from(Strings.len()).unwrap_or_else(|<span class="kw">_</span>| {
+<a href=#1184 id=1184 data-nosnippet>1184</a>		<span class="macro">panic!</span>(<span class="string">"NLS package bundle string pool exceeds u16::MAX entries"</span>)
+<a href=#1185 id=1185 data-nosnippet>1185</a>	});
+<a href=#1186 id=1186 data-nosnippet>1186</a>
+<a href=#1187 id=1187 data-nosnippet>1187</a>	Strings.push(Value.to_string());
+<a href=#1188 id=1188 data-nosnippet>1188</a>
+<a href=#1189 id=1189 data-nosnippet>1189</a>	Seen.insert(Value.to_string(), Index);
+<a href=#1190 id=1190 data-nosnippet>1190</a>
+<a href=#1191 id=1191 data-nosnippet>1191</a>	Index
+<a href=#1192 id=1192 data-nosnippet>1192</a>}
+<a href=#1193 id=1193 data-nosnippet>1193</a>
+<a href=#1194 id=1194 data-nosnippet>1194</a><span class="doccomment">/// Append greedily packed tokens, one line per ~100 columns.
+<a href=#1195 id=1195 data-nosnippet>1195</a></span><span class="kw">fn </span>Push_Packed(Out:<span class="kw-2">&amp;mut </span>String, Tokens:<span class="kw-2">&amp;</span>[String]) {
+<a href=#1196 id=1196 data-nosnippet>1196</a>	<span class="kw">let </span><span class="kw-2">mut </span>Line = String::from(<span class="string">"\t"</span>);
+<a href=#1197 id=1197 data-nosnippet>1197</a>
+<a href=#1198 id=1198 data-nosnippet>1198</a>	<span class="kw">for </span>Token <span class="kw">in </span>Tokens {
+<a href=#1199 id=1199 data-nosnippet>1199</a>		<span class="kw">if </span>Line.len() &gt; <span class="number">1 </span>&amp;&amp; Line.len() + Token.len() + <span class="number">2 </span>&gt; <span class="number">100 </span>{
+<a href=#1200 id=1200 data-nosnippet>1200</a>			Out.push_str(<span class="kw-2">&amp;</span>Line);
+<a href=#1201 id=1201 data-nosnippet>1201</a>
+<a href=#1202 id=1202 data-nosnippet>1202</a>			Out.push(<span class="string">'\n'</span>);
+<a href=#1203 id=1203 data-nosnippet>1203</a>
+<a href=#1204 id=1204 data-nosnippet>1204</a>			Line = String::from(<span class="string">"\t"</span>);
+<a href=#1205 id=1205 data-nosnippet>1205</a>		}
+<a href=#1206 id=1206 data-nosnippet>1206</a>
+<a href=#1207 id=1207 data-nosnippet>1207</a>		Line.push_str(Token);
+<a href=#1208 id=1208 data-nosnippet>1208</a>
+<a href=#1209 id=1209 data-nosnippet>1209</a>		Line.push_str(<span class="string">", "</span>);
+<a href=#1210 id=1210 data-nosnippet>1210</a>	}
+<a href=#1211 id=1211 data-nosnippet>1211</a>
+<a href=#1212 id=1212 data-nosnippet>1212</a>	<span class="kw">if </span>Line.len() &gt; <span class="number">1 </span>{
+<a href=#1213 id=1213 data-nosnippet>1213</a>		Out.push_str(<span class="kw-2">&amp;</span>Line);
+<a href=#1214 id=1214 data-nosnippet>1214</a>
+<a href=#1215 id=1215 data-nosnippet>1215</a>		Out.push(<span class="string">'\n'</span>);
+<a href=#1216 id=1216 data-nosnippet>1216</a>	}
+<a href=#1217 id=1217 data-nosnippet>1217</a>}
+<a href=#1218 id=1218 data-nosnippet>1218</a>
+<a href=#1219 id=1219 data-nosnippet>1219</a><span class="kw">use </span>std::{collections::BTreeMap, fmt::Write <span class="kw">as _</span>};
+<a href=#1220 id=1220 data-nosnippet>1220</a>
+<a href=#1221 id=1221 data-nosnippet>1221</a><span class="kw">use </span>Syntactic::TypeScript::{
+<a href=#1222 id=1222 data-nosnippet>1222</a>	Oxc::Ast::ast::{
+<a href=#1223 id=1223 data-nosnippet>1223</a>		ArrayExpressionElement,
+<a href=#1224 id=1224 data-nosnippet>1224</a>		BindingPattern,
+<a href=#1225 id=1225 data-nosnippet>1225</a>		Expression,
+<a href=#1226 id=1226 data-nosnippet>1226</a>		ObjectPropertyKind,
+<a href=#1227 id=1227 data-nosnippet>1227</a>		PropertyKey,
+<a href=#1228 id=1228 data-nosnippet>1228</a>		VariableDeclarator,
+<a href=#1229 id=1229 data-nosnippet>1229</a>	},
+<a href=#1230 id=1230 data-nosnippet>1230</a>	Traverse::Visit,
+<a href=#1231 id=1231 data-nosnippet>1231</a>};
+<a href=#1232 id=1232 data-nosnippet>1232</a><span class="kw">use </span>Common::Localization::LocaleLabels::LOCALE_LABELS;
 </code></pre></div></section></main></body></html>

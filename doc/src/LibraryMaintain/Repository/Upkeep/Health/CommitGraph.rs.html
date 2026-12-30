@@ -32,7 +32,7 @@
 <a href=#32 id=32 data-nosnippet>32</a>		<span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="string">"would run git commit-graph write --reachable"</span>.to_string());
 <a href=#33 id=33 data-nosnippet>33</a>	}
 <a href=#34 id=34 data-nosnippet>34</a>
-<a href=#35 id=35 data-nosnippet>35</a>	<span class="kw">let </span>Done = <span class="kw">crate</span>::Runtime::Command::Run::Fn(
+<a href=#35 id=35 data-nosnippet>35</a>	<span class="kw">let </span>Done = ::Runtime::Command::Run::Fn(
 <a href=#36 id=36 data-nosnippet>36</a>		<span class="string">"git"</span>,
 <a href=#37 id=37 data-nosnippet>37</a>		<span class="kw-2">&amp;</span>[<span class="string">"commit-graph"</span>, <span class="string">"write"</span>, <span class="string">"--reachable"</span>, <span class="string">"--changed-paths"</span>],
 <a href=#38 id=38 data-nosnippet>38</a>		<span class="kw-2">&amp;</span>Target.Path,
@@ -44,5 +44,5 @@
 <a href=#44 id=44 data-nosnippet>44</a>	))
 <a href=#45 id=45 data-nosnippet>45</a>}
 <a href=#46 id=46 data-nosnippet>46</a>
-<a href=#47 id=47 data-nosnippet>47</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::Error::Result::Type;
+<a href=#47 id=47 data-nosnippet>47</a><span class="kw">use </span>::Generator::Runtime::Error::Result::Type;
 </code></pre></div></section></main></body></html>

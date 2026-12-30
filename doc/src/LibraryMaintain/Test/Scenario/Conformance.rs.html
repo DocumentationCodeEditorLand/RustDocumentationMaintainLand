@@ -130,7 +130,7 @@
 <a href=#130 id=130 data-nosnippet>130</a>	/// distinct provider ids/roots, handles, DOM provider rows and DOM handle
 <a href=#131 id=131 data-nosnippet>131</a>	/// ids all agree on one provider.
 <a href=#132 id=132 data-nosnippet>132</a>	</span><span class="attr">#[serde(rename = <span class="string">"scm-provider-once"</span>)]
-<a href=#133 id=133 data-nosnippet>133</a>	</span>ScmProviderOnce {
+<a href=#133 id=133 data-nosnippet>133</a>	</span>SCMProviderOnce {
 <a href=#134 id=134 data-nosnippet>134</a>		<span class="doccomment">/// Optional stable invariant identifier.
 <a href=#135 id=135 data-nosnippet>135</a>		</span><span class="attr">#[serde(rename = <span class="string">"id"</span>, default)]
 <a href=#136 id=136 data-nosnippet>136</a>		</span>ID:<span class="prelude-ty">Option</span>&lt;String&gt;,
@@ -143,7 +143,7 @@
 <a href=#143 id=143 data-nosnippet>143</a>	<span class="doccomment">/// Exact SCM DOM row multiset (`basename|untracked|staged|modified`) versus
 <a href=#144 id=144 data-nosnippet>144</a>	/// the real Git porcelain observation.
 <a href=#145 id=145 data-nosnippet>145</a>	</span><span class="attr">#[serde(rename = <span class="string">"scm-rows-match-git"</span>)]
-<a href=#146 id=146 data-nosnippet>146</a>	</span>ScmRowsMatchGit {
+<a href=#146 id=146 data-nosnippet>146</a>	</span>SCMRowsMatchGit {
 <a href=#147 id=147 data-nosnippet>147</a>		<span class="doccomment">/// Optional stable invariant identifier.
 <a href=#148 id=148 data-nosnippet>148</a>		</span><span class="attr">#[serde(rename = <span class="string">"id"</span>, default)]
 <a href=#149 id=149 data-nosnippet>149</a>		</span>ID:<span class="prelude-ty">Option</span>&lt;String&gt;,
@@ -438,9 +438,9 @@
 <a href=#438 id=438 data-nosnippet>438</a>
 <a href=#439 id=439 data-nosnippet>439</a>			<span class="self">Self</span>::DomIDsUnique { .. } =&gt; <span class="string">"dom-ids-unique"</span>,
 <a href=#440 id=440 data-nosnippet>440</a>
-<a href=#441 id=441 data-nosnippet>441</a>			<span class="self">Self</span>::ScmProviderOnce { .. } =&gt; <span class="string">"scm-provider-once"</span>,
+<a href=#441 id=441 data-nosnippet>441</a>			<span class="self">Self</span>::SCMProviderOnce { .. } =&gt; <span class="string">"scm-provider-once"</span>,
 <a href=#442 id=442 data-nosnippet>442</a>
-<a href=#443 id=443 data-nosnippet>443</a>			<span class="self">Self</span>::ScmRowsMatchGit { .. } =&gt; <span class="string">"scm-rows-match-git"</span>,
+<a href=#443 id=443 data-nosnippet>443</a>			<span class="self">Self</span>::SCMRowsMatchGit { .. } =&gt; <span class="string">"scm-rows-match-git"</span>,
 <a href=#444 id=444 data-nosnippet>444</a>
 <a href=#445 id=445 data-nosnippet>445</a>			<span class="self">Self</span>::GitActionRoundTrip { .. } =&gt; <span class="string">"git-action-round-trip"</span>,
 <a href=#446 id=446 data-nosnippet>446</a>
@@ -472,8 +472,8 @@
 <a href=#472 id=472 data-nosnippet>472</a>			<span class="self">Self</span>::StatusItemOnce { ID, .. }
 <a href=#473 id=473 data-nosnippet>473</a>			| <span class="self">Self</span>::StatusbarDuplicatesAbsent { ID, .. }
 <a href=#474 id=474 data-nosnippet>474</a>			| <span class="self">Self</span>::DomIDsUnique { ID, .. }
-<a href=#475 id=475 data-nosnippet>475</a>			| <span class="self">Self</span>::ScmProviderOnce { ID, .. }
-<a href=#476 id=476 data-nosnippet>476</a>			| <span class="self">Self</span>::ScmRowsMatchGit { ID, .. }
+<a href=#475 id=475 data-nosnippet>475</a>			| <span class="self">Self</span>::SCMProviderOnce { ID, .. }
+<a href=#476 id=476 data-nosnippet>476</a>			| <span class="self">Self</span>::SCMRowsMatchGit { ID, .. }
 <a href=#477 id=477 data-nosnippet>477</a>			| <span class="self">Self</span>::GitActionRoundTrip { ID, .. }
 <a href=#478 id=478 data-nosnippet>478</a>			| <span class="self">Self</span>::EditOnce { ID, .. }
 <a href=#479 id=479 data-nosnippet>479</a>			| <span class="self">Self</span>::FormatOnce { ID, .. }
@@ -499,12 +499,12 @@
 <a href=#499 id=499 data-nosnippet>499</a>
 <a href=#500 id=500 data-nosnippet>500</a>			<span class="self">Self</span>::StatusbarDuplicatesAbsent { Observation, .. }
 <a href=#501 id=501 data-nosnippet>501</a>			| <span class="self">Self</span>::DomIDsUnique { Observation, .. }
-<a href=#502 id=502 data-nosnippet>502</a>			| <span class="self">Self</span>::ScmProviderOnce { Observation, .. }
+<a href=#502 id=502 data-nosnippet>502</a>			| <span class="self">Self</span>::SCMProviderOnce { Observation, .. }
 <a href=#503 id=503 data-nosnippet>503</a>			| <span class="self">Self</span>::LanguageProvidersUnique { Observation, .. } =&gt; {
 <a href=#504 id=504 data-nosnippet>504</a>				Require_Text(<span class="self">self</span>.Kind(), <span class="string">"observation"</span>, Observation)
 <a href=#505 id=505 data-nosnippet>505</a>			},
 <a href=#506 id=506 data-nosnippet>506</a>
-<a href=#507 id=507 data-nosnippet>507</a>			<span class="self">Self</span>::ScmRowsMatchGit { Observation, Git_Observation, .. } =&gt; {
+<a href=#507 id=507 data-nosnippet>507</a>			<span class="self">Self</span>::SCMRowsMatchGit { Observation, Git_Observation, .. } =&gt; {
 <a href=#508 id=508 data-nosnippet>508</a>				Require_Text(<span class="string">"scm-rows-match-git"</span>, <span class="string">"observation"</span>, Observation)<span class="question-mark">?</span>;
 <a href=#509 id=509 data-nosnippet>509</a>
 <a href=#510 id=510 data-nosnippet>510</a>				Require_Text(
@@ -785,7 +785,7 @@
 <a href=#785 id=785 data-nosnippet>785</a>
 <a href=#786 id=786 data-nosnippet>786</a>	<span class="kw">for </span>Item <span class="kw">in </span><span class="kw-2">&amp;</span>Outcome.Results {
 <a href=#787 id=787 data-nosnippet>787</a>		<span class="kw">if </span>!Item.Pass {
-<a href=#788 id=788 data-nosnippet>788</a>			Text.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"; {} failed: {}"</span>, Item.ID, Item.Message));
+<a href=#788 id=788 data-nosnippet>788</a>			<span class="kw">let _ </span>= <span class="macro">write!</span>(Text, <span class="string">"; {} failed: {}"</span>, Item.ID, Item.Message);
 <a href=#789 id=789 data-nosnippet>789</a>		}
 <a href=#790 id=790 data-nosnippet>790</a>	}
 <a href=#791 id=791 data-nosnippet>791</a>
@@ -829,12 +829,12 @@
 <a href=#829 id=829 data-nosnippet>829</a>			Evaluate_Dom_IDs(Observations, Observation)
 <a href=#830 id=830 data-nosnippet>830</a>		},
 <a href=#831 id=831 data-nosnippet>831</a>
-<a href=#832 id=832 data-nosnippet>832</a>		Invariant::ScmProviderOnce { Observation, .. } =&gt; {
-<a href=#833 id=833 data-nosnippet>833</a>			Evaluate_Scm_Provider_Once(Observations, Observation)
+<a href=#832 id=832 data-nosnippet>832</a>		Invariant::SCMProviderOnce { Observation, .. } =&gt; {
+<a href=#833 id=833 data-nosnippet>833</a>			Evaluate_SCM_Provider_Once(Observations, Observation)
 <a href=#834 id=834 data-nosnippet>834</a>		},
 <a href=#835 id=835 data-nosnippet>835</a>
-<a href=#836 id=836 data-nosnippet>836</a>		Invariant::ScmRowsMatchGit { Observation, Git_Observation, .. } =&gt; {
-<a href=#837 id=837 data-nosnippet>837</a>			Evaluate_Scm_Rows_Match_Git(
+<a href=#836 id=836 data-nosnippet>836</a>		Invariant::SCMRowsMatchGit { Observation, Git_Observation, .. } =&gt; {
+<a href=#837 id=837 data-nosnippet>837</a>			Evaluate_SCM_Rows_Match_Git(
 <a href=#838 id=838 data-nosnippet>838</a>				Observations,
 <a href=#839 id=839 data-nosnippet>839</a>				Observation,
 <a href=#840 id=840 data-nosnippet>840</a>				Git_Observation,
@@ -1001,19 +1001,19 @@
 <a href=#1001 id=1001 data-nosnippet>1001</a>		.iter()
 <a href=#1002 id=1002 data-nosnippet>1002</a>		.copied()
 <a href=#1003 id=1003 data-nosnippet>1003</a>		.filter(|Entry| {
-<a href=#1004 id=1004 data-nosnippet>1004</a>			<span class="kw">let </span>Id = Text_At(Entry, <span class="string">"id"</span>);
+<a href=#1004 id=1004 data-nosnippet>1004</a>			<span class="kw">let </span>ID = Text_At(Entry, <span class="string">"id"</span>);
 <a href=#1005 id=1005 data-nosnippet>1005</a>
-<a href=#1006 id=1006 data-nosnippet>1006</a>			Id == Item_ID || Id.ends_with(<span class="kw-2">&amp;</span>Suffix)
+<a href=#1006 id=1006 data-nosnippet>1006</a>			ID == Item_ID || ID.ends_with(<span class="kw-2">&amp;</span>Suffix)
 <a href=#1007 id=1007 data-nosnippet>1007</a>		})
 <a href=#1008 id=1008 data-nosnippet>1008</a>		.collect();
 <a href=#1009 id=1009 data-nosnippet>1009</a>
-<a href=#1010 id=1010 data-nosnippet>1010</a>	<span class="kw">let </span>Ids:Vec&lt;String&gt; = Entries
+<a href=#1010 id=1010 data-nosnippet>1010</a>	<span class="kw">let </span>IDs:Vec&lt;String&gt; = Entries
 <a href=#1011 id=1011 data-nosnippet>1011</a>		.iter()
 <a href=#1012 id=1012 data-nosnippet>1012</a>		.map(|Entry| Text_At(Entry, <span class="string">"id"</span>))
-<a href=#1013 id=1013 data-nosnippet>1013</a>		.filter(|Id| !Id.is_empty())
+<a href=#1013 id=1013 data-nosnippet>1013</a>		.filter(|ID| !ID.is_empty())
 <a href=#1014 id=1014 data-nosnippet>1014</a>		.collect();
 <a href=#1015 id=1015 data-nosnippet>1015</a>
-<a href=#1016 id=1016 data-nosnippet>1016</a>	<span class="kw">let </span>Duplicate_IDs = Duplicate_Values(<span class="kw-2">&amp;</span>Ids);
+<a href=#1016 id=1016 data-nosnippet>1016</a>	<span class="kw">let </span>Duplicate_IDs = Duplicate_Values(<span class="kw-2">&amp;</span>IDs);
 <a href=#1017 id=1017 data-nosnippet>1017</a>
 <a href=#1018 id=1018 data-nosnippet>1018</a>	<span class="kw">let </span><span class="kw-2">mut </span>Problems:Vec&lt;String&gt; = Vec::new();
 <a href=#1019 id=1019 data-nosnippet>1019</a>
@@ -1134,7 +1134,7 @@
 <a href=#1134 id=1134 data-nosnippet>1134</a>
 <a href=#1135 id=1135 data-nosnippet>1135</a>	<span class="kw">let </span><span class="kw-2">mut </span>Texts:Vec&lt;String&gt; = Vec::new();
 <a href=#1136 id=1136 data-nosnippet>1136</a>
-<a href=#1137 id=1137 data-nosnippet>1137</a>	<span class="kw">let </span><span class="kw-2">mut </span>Ids:Vec&lt;String&gt; = Vec::new();
+<a href=#1137 id=1137 data-nosnippet>1137</a>	<span class="kw">let </span><span class="kw-2">mut </span>IDs:Vec&lt;String&gt; = Vec::new();
 <a href=#1138 id=1138 data-nosnippet>1138</a>
 <a href=#1139 id=1139 data-nosnippet>1139</a>	<span class="kw">for </span>Entry <span class="kw">in </span><span class="kw-2">&amp;</span>Entries {
 <a href=#1140 id=1140 data-nosnippet>1140</a>		<span class="kw">let </span>Normalized =
@@ -1150,7 +1150,7 @@
 <a href=#1150 id=1150 data-nosnippet>1150</a>
 <a href=#1151 id=1151 data-nosnippet>1151</a>		Texts.push(Normalize_Whitespace(<span class="kw-2">&amp;</span>Text_At(Entry, <span class="string">"text"</span>)));
 <a href=#1152 id=1152 data-nosnippet>1152</a>
-<a href=#1153 id=1153 data-nosnippet>1153</a>		Ids.push(Text_At(Entry, <span class="string">"id"</span>));
+<a href=#1153 id=1153 data-nosnippet>1153</a>		IDs.push(Text_At(Entry, <span class="string">"id"</span>));
 <a href=#1154 id=1154 data-nosnippet>1154</a>	}
 <a href=#1155 id=1155 data-nosnippet>1155</a>
 <a href=#1156 id=1156 data-nosnippet>1156</a>	<span class="kw">let </span>Duplicate_Aria = Duplicate_Values(<span class="kw-2">&amp;</span>Aria);
@@ -1159,7 +1159,7 @@
 <a href=#1159 id=1159 data-nosnippet>1159</a>
 <a href=#1160 id=1160 data-nosnippet>1160</a>	<span class="kw">let </span>Duplicate_Texts = Duplicate_Values(<span class="kw-2">&amp;</span>Texts);
 <a href=#1161 id=1161 data-nosnippet>1161</a>
-<a href=#1162 id=1162 data-nosnippet>1162</a>	<span class="kw">let </span>Duplicate_IDs = Duplicate_Values(<span class="kw-2">&amp;</span>Ids);
+<a href=#1162 id=1162 data-nosnippet>1162</a>	<span class="kw">let </span>Duplicate_IDs = Duplicate_Values(<span class="kw-2">&amp;</span>IDs);
 <a href=#1163 id=1163 data-nosnippet>1163</a>
 <a href=#1164 id=1164 data-nosnippet>1164</a>	<span class="kw">let </span><span class="kw-2">mut </span>Problems:Vec&lt;String&gt; = Vec::new();
 <a href=#1165 id=1165 data-nosnippet>1165</a>
@@ -1211,12 +1211,12 @@
 <a href=#1211 id=1211 data-nosnippet>1211</a>
 <a href=#1212 id=1212 data-nosnippet>1212</a>	<span class="kw">let </span>Root = Bool_At(Observed, <span class="string">"rootPresent"</span>).unwrap_or(<span class="bool-val">false</span>);
 <a href=#1213 id=1213 data-nosnippet>1213</a>
-<a href=#1214 id=1214 data-nosnippet>1214</a>	<span class="kw">let </span>Ids:Vec&lt;String&gt; = Array_At(Observed, <span class="string">"ids"</span>)
+<a href=#1214 id=1214 data-nosnippet>1214</a>	<span class="kw">let </span>IDs:Vec&lt;String&gt; = Array_At(Observed, <span class="string">"ids"</span>)
 <a href=#1215 id=1215 data-nosnippet>1215</a>		.iter()
 <a href=#1216 id=1216 data-nosnippet>1216</a>		.map(|Item| Item.as_str().unwrap_or(<span class="string">""</span>).to_string())
 <a href=#1217 id=1217 data-nosnippet>1217</a>		.collect();
 <a href=#1218 id=1218 data-nosnippet>1218</a>
-<a href=#1219 id=1219 data-nosnippet>1219</a>	<span class="kw">let </span>Duplicates = Duplicate_Values(<span class="kw-2">&amp;</span>Ids);
+<a href=#1219 id=1219 data-nosnippet>1219</a>	<span class="kw">let </span>Duplicates = Duplicate_Values(<span class="kw-2">&amp;</span>IDs);
 <a href=#1220 id=1220 data-nosnippet>1220</a>
 <a href=#1221 id=1221 data-nosnippet>1221</a>	<span class="kw">let </span><span class="kw-2">mut </span>Problems:Vec&lt;String&gt; = Vec::new();
 <a href=#1222 id=1222 data-nosnippet>1222</a>
@@ -1224,7 +1224,7 @@
 <a href=#1224 id=1224 data-nosnippet>1224</a>		Problems.push(String::from(<span class="string">"workbench root missing"</span>));
 <a href=#1225 id=1225 data-nosnippet>1225</a>	}
 <a href=#1226 id=1226 data-nosnippet>1226</a>
-<a href=#1227 id=1227 data-nosnippet>1227</a>	<span class="kw">if </span>Ids.is_empty() {
+<a href=#1227 id=1227 data-nosnippet>1227</a>	<span class="kw">if </span>IDs.is_empty() {
 <a href=#1228 id=1228 data-nosnippet>1228</a>		Problems.push(String::from(<span class="string">"no DOM ids observed"</span>));
 <a href=#1229 id=1229 data-nosnippet>1229</a>	}
 <a href=#1230 id=1230 data-nosnippet>1230</a>
@@ -1235,8 +1235,8 @@
 <a href=#1235 id=1235 data-nosnippet>1235</a>	Finalize(
 <a href=#1236 id=1236 data-nosnippet>1236</a>		Expected,
 <a href=#1237 id=1237 data-nosnippet>1237</a>		<span class="macro">json!</span>({
-<a href=#1238 id=1238 data-nosnippet>1238</a>			<span class="string">"count"</span>: Ids.len(),
-<a href=#1239 id=1239 data-nosnippet>1239</a>			<span class="string">"distinct"</span>: Distinct_Count(<span class="kw-2">&amp;</span>Ids),
+<a href=#1238 id=1238 data-nosnippet>1238</a>			<span class="string">"count"</span>: IDs.len(),
+<a href=#1239 id=1239 data-nosnippet>1239</a>			<span class="string">"distinct"</span>: Distinct_Count(<span class="kw-2">&amp;</span>IDs),
 <a href=#1240 id=1240 data-nosnippet>1240</a>			<span class="string">"duplicates"</span>: Duplicates,
 <a href=#1241 id=1241 data-nosnippet>1241</a>			<span class="string">"rootPresent"</span>: Root,
 <a href=#1242 id=1242 data-nosnippet>1242</a>		}),
@@ -1244,7 +1244,7 @@
 <a href=#1244 id=1244 data-nosnippet>1244</a>	)
 <a href=#1245 id=1245 data-nosnippet>1245</a>}
 <a href=#1246 id=1246 data-nosnippet>1246</a>
-<a href=#1247 id=1247 data-nosnippet>1247</a><span class="kw">fn </span>Evaluate_Scm_Provider_Once(
+<a href=#1247 id=1247 data-nosnippet>1247</a><span class="kw">fn </span>Evaluate_SCM_Provider_Once(
 <a href=#1248 id=1248 data-nosnippet>1248</a>	Observations:<span class="kw-2">&amp;</span>BTreeMap&lt;String, Value&gt;,
 <a href=#1249 id=1249 data-nosnippet>1249</a>
 <a href=#1250 id=1250 data-nosnippet>1250</a>	Observation:<span class="kw-2">&amp;</span>str,
@@ -1267,13 +1267,13 @@
 <a href=#1267 id=1267 data-nosnippet>1267</a>
 <a href=#1268 id=1268 data-nosnippet>1268</a>	<span class="kw">let </span>Repositories = Array_At(Observed, <span class="string">"repositories"</span>);
 <a href=#1269 id=1269 data-nosnippet>1269</a>
-<a href=#1270 id=1270 data-nosnippet>1270</a>	<span class="kw">let </span>Provider_Ids:Vec&lt;String&gt; = Repositories
+<a href=#1270 id=1270 data-nosnippet>1270</a>	<span class="kw">let </span>Provider_IDs:Vec&lt;String&gt; = Repositories
 <a href=#1271 id=1271 data-nosnippet>1271</a>		.iter()
 <a href=#1272 id=1272 data-nosnippet>1272</a>		.map(|Repository| Text_At(Repository, <span class="string">"id"</span>))
 <a href=#1273 id=1273 data-nosnippet>1273</a>		.filter(|Value| !Value.is_empty())
 <a href=#1274 id=1274 data-nosnippet>1274</a>		.collect();
 <a href=#1275 id=1275 data-nosnippet>1275</a>
-<a href=#1276 id=1276 data-nosnippet>1276</a>	<span class="kw">let </span>Root_Uris:Vec&lt;String&gt; = Repositories
+<a href=#1276 id=1276 data-nosnippet>1276</a>	<span class="kw">let </span>Root_URIs:Vec&lt;String&gt; = Repositories
 <a href=#1277 id=1277 data-nosnippet>1277</a>		.iter()
 <a href=#1278 id=1278 data-nosnippet>1278</a>		.map(|Repository| Normalize_Path(<span class="kw-2">&amp;</span>Text_At(Repository, <span class="string">"rootURI"</span>)))
 <a href=#1279 id=1279 data-nosnippet>1279</a>		.filter(|Value| !Value.is_empty())
@@ -1321,17 +1321,17 @@
 <a href=#1321 id=1321 data-nosnippet>1321</a>			.push(<span class="macro">format!</span>(<span class="string">"repositories={} (expected 1)"</span>, Repositories.len()));
 <a href=#1322 id=1322 data-nosnippet>1322</a>	}
 <a href=#1323 id=1323 data-nosnippet>1323</a>
-<a href=#1324 id=1324 data-nosnippet>1324</a>	<span class="kw">if </span>Provider_Ids.len() != <span class="number">1 </span>|| Distinct_Count(<span class="kw-2">&amp;</span>Provider_Ids) != <span class="number">1 </span>{
+<a href=#1324 id=1324 data-nosnippet>1324</a>	<span class="kw">if </span>Provider_IDs.len() != <span class="number">1 </span>|| Distinct_Count(<span class="kw-2">&amp;</span>Provider_IDs) != <span class="number">1 </span>{
 <a href=#1325 id=1325 data-nosnippet>1325</a>		Problems.push(<span class="macro">format!</span>(
 <a href=#1326 id=1326 data-nosnippet>1326</a>			<span class="string">"distinct provider ids={} ({})"</span>,
-<a href=#1327 id=1327 data-nosnippet>1327</a>			Distinct_Count(<span class="kw-2">&amp;</span>Provider_Ids),
-<a href=#1328 id=1328 data-nosnippet>1328</a>			Provider_Ids.join(<span class="string">", "</span>)
+<a href=#1327 id=1327 data-nosnippet>1327</a>			Distinct_Count(<span class="kw-2">&amp;</span>Provider_IDs),
+<a href=#1328 id=1328 data-nosnippet>1328</a>			Provider_IDs.join(<span class="string">", "</span>)
 <a href=#1329 id=1329 data-nosnippet>1329</a>		));
 <a href=#1330 id=1330 data-nosnippet>1330</a>	}
 <a href=#1331 id=1331 data-nosnippet>1331</a>
-<a href=#1332 id=1332 data-nosnippet>1332</a>	<span class="kw">if </span>Root_Uris.len() != <span class="number">1 </span>|| Distinct_Count(<span class="kw-2">&amp;</span>Root_Uris) != <span class="number">1 </span>{
+<a href=#1332 id=1332 data-nosnippet>1332</a>	<span class="kw">if </span>Root_URIs.len() != <span class="number">1 </span>|| Distinct_Count(<span class="kw-2">&amp;</span>Root_URIs) != <span class="number">1 </span>{
 <a href=#1333 id=1333 data-nosnippet>1333</a>		Problems
-<a href=#1334 id=1334 data-nosnippet>1334</a>			.push(<span class="macro">format!</span>(<span class="string">"distinct root URIs={}"</span>, Distinct_Count(<span class="kw-2">&amp;</span>Root_Uris)));
+<a href=#1334 id=1334 data-nosnippet>1334</a>			.push(<span class="macro">format!</span>(<span class="string">"distinct root URIs={}"</span>, Distinct_Count(<span class="kw-2">&amp;</span>Root_URIs)));
 <a href=#1335 id=1335 data-nosnippet>1335</a>	}
 <a href=#1336 id=1336 data-nosnippet>1336</a>
 <a href=#1337 id=1337 data-nosnippet>1337</a>	<span class="kw">if </span>Handles.len() != <span class="number">1 </span>|| Distinct_Count(<span class="kw-2">&amp;</span>Handles) != <span class="number">1 </span>{
@@ -1383,16 +1383,16 @@
 <a href=#1383 id=1383 data-nosnippet>1383</a>			<span class="string">"handles"</span>: Handles,
 <a href=#1384 id=1384 data-nosnippet>1384</a>			<span class="string">"providerCount"</span>: Number_At(Observed, <span class="string">"providerCount"</span>),
 <a href=#1385 id=1385 data-nosnippet>1385</a>			<span class="string">"providerCountContextKey"</span>: Number_At(Observed, <span class="string">"providerCountContextKey"</span>),
-<a href=#1386 id=1386 data-nosnippet>1386</a>			<span class="string">"providerIds"</span>: Provider_Ids,
+<a href=#1386 id=1386 data-nosnippet>1386</a>			<span class="string">"providerIds"</span>: Provider_IDs,
 <a href=#1387 id=1387 data-nosnippet>1387</a>			<span class="string">"providerRows"</span>: Provider_Rows,
 <a href=#1388 id=1388 data-nosnippet>1388</a>			<span class="string">"repositoryCount"</span>: Number_At(Observed, <span class="string">"repositoryCount"</span>),
-<a href=#1389 id=1389 data-nosnippet>1389</a>			<span class="string">"rootUris"</span>: Root_Uris,
+<a href=#1389 id=1389 data-nosnippet>1389</a>			<span class="string">"rootUris"</span>: Root_URIs,
 <a href=#1390 id=1390 data-nosnippet>1390</a>		}),
 <a href=#1391 id=1391 data-nosnippet>1391</a>		Problems,
 <a href=#1392 id=1392 data-nosnippet>1392</a>	)
 <a href=#1393 id=1393 data-nosnippet>1393</a>}
 <a href=#1394 id=1394 data-nosnippet>1394</a>
-<a href=#1395 id=1395 data-nosnippet>1395</a><span class="kw">fn </span>Evaluate_Scm_Rows_Match_Git(
+<a href=#1395 id=1395 data-nosnippet>1395</a><span class="kw">fn </span>Evaluate_SCM_Rows_Match_Git(
 <a href=#1396 id=1396 data-nosnippet>1396</a>	Observations:<span class="kw-2">&amp;</span>BTreeMap&lt;String, Value&gt;,
 <a href=#1397 id=1397 data-nosnippet>1397</a>
 <a href=#1398 id=1398 data-nosnippet>1398</a>	Observation:<span class="kw-2">&amp;</span>str,
@@ -1441,13 +1441,13 @@
 <a href=#1441 id=1441 data-nosnippet>1441</a>
 <a href=#1442 id=1442 data-nosnippet>1442</a>	<span class="kw">let </span>Expected = <span class="macro">json!</span>({<span class="string">"rows"</span>: Expected_Rows});
 <a href=#1443 id=1443 data-nosnippet>1443</a>
-<a href=#1444 id=1444 data-nosnippet>1444</a>	<span class="kw">let </span>Scm = <span class="kw">match </span>Named_Observation(Observations, Observation) {
+<a href=#1444 id=1444 data-nosnippet>1444</a>	<span class="kw">let </span>SCM = <span class="kw">match </span>Named_Observation(Observations, Observation) {
 <a href=#1445 id=1445 data-nosnippet>1445</a>		<span class="prelude-val">Ok</span>(Value) =&gt; Value,
 <a href=#1446 id=1446 data-nosnippet>1446</a>
 <a href=#1447 id=1447 data-nosnippet>1447</a>		<span class="prelude-val">Err</span>(Message) =&gt; <span class="kw">return </span>(Expected, Value::Null, <span class="bool-val">false</span>, Message),
 <a href=#1448 id=1448 data-nosnippet>1448</a>	};
 <a href=#1449 id=1449 data-nosnippet>1449</a>
-<a href=#1450 id=1450 data-nosnippet>1450</a>	<span class="kw">let </span>Document = Scm.get(<span class="string">"document"</span>).cloned().unwrap_or(Value::Null);
+<a href=#1450 id=1450 data-nosnippet>1450</a>	<span class="kw">let </span>Document = SCM.get(<span class="string">"document"</span>).cloned().unwrap_or(Value::Null);
 <a href=#1451 id=1451 data-nosnippet>1451</a>
 <a href=#1452 id=1452 data-nosnippet>1452</a>	<span class="kw">let </span><span class="kw-2">mut </span>Actual_Rows:Vec&lt;String&gt; = Vec::new();
 <a href=#1453 id=1453 data-nosnippet>1453</a>
@@ -1468,7 +1468,7 @@
 <a href=#1468 id=1468 data-nosnippet>1468</a>		Actual_Rows.push(<span class="macro">format!</span>(
 <a href=#1469 id=1469 data-nosnippet>1469</a>			<span class="string">"{}|{}"</span>,
 <a href=#1470 id=1470 data-nosnippet>1470</a>			Name.to_lowercase(),
-<a href=#1471 id=1471 data-nosnippet>1471</a>			Scm_Row_State(Row, <span class="kw-2">&amp;</span>Name)
+<a href=#1471 id=1471 data-nosnippet>1471</a>			SCM_Row_State(Row, <span class="kw-2">&amp;</span>Name)
 <a href=#1472 id=1472 data-nosnippet>1472</a>		));
 <a href=#1473 id=1473 data-nosnippet>1473</a>	}
 <a href=#1474 id=1474 data-nosnippet>1474</a>
@@ -2219,7 +2219,7 @@
 <a href=#2219 id=2219 data-nosnippet>2219</a>
 <a href=#2220 id=2220 data-nosnippet>2220</a>	<span class="kw">let </span><span class="kw-2">mut </span>Invalid_Counters:usize = <span class="number">0</span>;
 <a href=#2221 id=2221 data-nosnippet>2221</a>
-<a href=#2222 id=2222 data-nosnippet>2222</a>	<span class="kw">let </span><span class="kw-2">mut </span>Missing_Ids:usize = <span class="number">0</span>;
+<a href=#2222 id=2222 data-nosnippet>2222</a>	<span class="kw">let </span><span class="kw-2">mut </span>Missing_IDs:usize = <span class="number">0</span>;
 <a href=#2223 id=2223 data-nosnippet>2223</a>
 <a href=#2224 id=2224 data-nosnippet>2224</a>	<span class="kw">for </span>Entry <span class="kw">in </span><span class="kw-2">&amp;</span>Entries {
 <a href=#2225 id=2225 data-nosnippet>2225</a>		<span class="kw">let </span>Kind = Text_At(Entry, <span class="string">"kind"</span>);
@@ -2228,13 +2228,13 @@
 <a href=#2228 id=2228 data-nosnippet>2228</a>			Unknown_Kinds.push(Kind.clone());
 <a href=#2229 id=2229 data-nosnippet>2229</a>		}
 <a href=#2230 id=2230 data-nosnippet>2230</a>
-<a href=#2231 id=2231 data-nosnippet>2231</a>		<span class="kw">let </span>Id = Text_At(Entry, <span class="string">"id"</span>);
+<a href=#2231 id=2231 data-nosnippet>2231</a>		<span class="kw">let </span>ID = Text_At(Entry, <span class="string">"id"</span>);
 <a href=#2232 id=2232 data-nosnippet>2232</a>
-<a href=#2233 id=2233 data-nosnippet>2233</a>		<span class="kw">if </span>Id.is_empty() {
-<a href=#2234 id=2234 data-nosnippet>2234</a>			Missing_Ids += <span class="number">1</span>;
+<a href=#2233 id=2233 data-nosnippet>2233</a>		<span class="kw">if </span>ID.is_empty() {
+<a href=#2234 id=2234 data-nosnippet>2234</a>			Missing_IDs += <span class="number">1</span>;
 <a href=#2235 id=2235 data-nosnippet>2235</a>		}
 <a href=#2236 id=2236 data-nosnippet>2236</a>
-<a href=#2237 id=2237 data-nosnippet>2237</a>		<span class="kw">let </span>Key = <span class="macro">format!</span>(<span class="string">"{Kind}|{Id}"</span>);
+<a href=#2237 id=2237 data-nosnippet>2237</a>		<span class="kw">let </span>Key = <span class="macro">format!</span>(<span class="string">"{Kind}|{ID}"</span>);
 <a href=#2238 id=2238 data-nosnippet>2238</a>
 <a href=#2239 id=2239 data-nosnippet>2239</a>		<span class="kw">match </span>Effect_Count(Entry) {
 <a href=#2240 id=2240 data-nosnippet>2240</a>			<span class="prelude-val">Some</span>(<span class="number">0</span>) | <span class="prelude-val">None </span>=&gt; {
@@ -2278,8 +2278,8 @@
 <a href=#2278 id=2278 data-nosnippet>2278</a>		</span>));
 <a href=#2279 id=2279 data-nosnippet>2279</a>	}
 <a href=#2280 id=2280 data-nosnippet>2280</a>
-<a href=#2281 id=2281 data-nosnippet>2281</a>	<span class="kw">if </span>Missing_Ids &gt; <span class="number">0 </span>{
-<a href=#2282 id=2282 data-nosnippet>2282</a>		Problems.push(<span class="macro">format!</span>(<span class="string">"{Missing_Ids} effect entry(s) have no id"</span>));
+<a href=#2281 id=2281 data-nosnippet>2281</a>	<span class="kw">if </span>Missing_IDs &gt; <span class="number">0 </span>{
+<a href=#2282 id=2282 data-nosnippet>2282</a>		Problems.push(<span class="macro">format!</span>(<span class="string">"{Missing_IDs} effect entry(s) have no id"</span>));
 <a href=#2283 id=2283 data-nosnippet>2283</a>	}
 <a href=#2284 id=2284 data-nosnippet>2284</a>
 <a href=#2285 id=2285 data-nosnippet>2285</a>	<span class="kw">if </span>!Non_Unit_Counters.is_empty() {
@@ -2302,7 +2302,7 @@
 <a href=#2302 id=2302 data-nosnippet>2302</a>			<span class="string">"duplicateTargets"</span>: Duplicates,
 <a href=#2303 id=2303 data-nosnippet>2303</a>			<span class="string">"entryCount"</span>: Entries.len(),
 <a href=#2304 id=2304 data-nosnippet>2304</a>			<span class="string">"invalidCounters"</span>: Invalid_Counters,
-<a href=#2305 id=2305 data-nosnippet>2305</a>			<span class="string">"missingIds"</span>: Missing_Ids,
+<a href=#2305 id=2305 data-nosnippet>2305</a>			<span class="string">"missingIds"</span>: Missing_IDs,
 <a href=#2306 id=2306 data-nosnippet>2306</a>			<span class="string">"nonUnitCounters"</span>: Non_Unit_Counters,
 <a href=#2307 id=2307 data-nosnippet>2307</a>			<span class="string">"unknownKinds"</span>: Unknown_Kinds,
 <a href=#2308 id=2308 data-nosnippet>2308</a>		}),
@@ -2761,7 +2761,7 @@
 <a href=#2761 id=2761 data-nosnippet>2761</a>		.collect()
 <a href=#2762 id=2762 data-nosnippet>2762</a>}
 <a href=#2763 id=2763 data-nosnippet>2763</a>
-<a href=#2764 id=2764 data-nosnippet>2764</a><span class="kw">fn </span>Scm_Row_State(Row:<span class="kw-2">&amp;</span>Value, Name:<span class="kw-2">&amp;</span>str) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str {
+<a href=#2764 id=2764 data-nosnippet>2764</a><span class="kw">fn </span>SCM_Row_State(Row:<span class="kw-2">&amp;</span>Value, Name:<span class="kw-2">&amp;</span>str) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str {
 <a href=#2765 id=2765 data-nosnippet>2765</a>	<span class="kw">let </span><span class="kw-2">mut </span>Identity = <span class="macro">format!</span>(
 <a href=#2766 id=2766 data-nosnippet>2766</a>		<span class="string">"{} {} {}"</span>,
 <a href=#2767 id=2767 data-nosnippet>2767</a>		Text_At(Row, <span class="string">"tooltip"</span>),
@@ -2903,10 +2903,13 @@
 <a href=#2903 id=2903 data-nosnippet>2903</a>	<span class="prelude-val">Ok</span>(())
 <a href=#2904 id=2904 data-nosnippet>2904</a>}
 <a href=#2905 id=2905 data-nosnippet>2905</a>
-<a href=#2906 id=2906 data-nosnippet>2906</a><span class="kw">use </span>std::collections::{BTreeMap, BTreeSet};
-<a href=#2907 id=2907 data-nosnippet>2907</a>
-<a href=#2908 id=2908 data-nosnippet>2908</a><span class="kw">use </span>serde::{Deserialize, Serialize};
-<a href=#2909 id=2909 data-nosnippet>2909</a><span class="kw">use </span>serde_json::{Value, json};
+<a href=#2906 id=2906 data-nosnippet>2906</a><span class="kw">use </span>std::{
+<a href=#2907 id=2907 data-nosnippet>2907</a>	collections::{BTreeMap, BTreeSet},
+<a href=#2908 id=2908 data-nosnippet>2908</a>	fmt::Write <span class="kw">as _</span>,
+<a href=#2909 id=2909 data-nosnippet>2909</a>};
 <a href=#2910 id=2910 data-nosnippet>2910</a>
-<a href=#2911 id=2911 data-nosnippet>2911</a><span class="kw">use </span><span class="kw">super</span>::Assertion::{Evidence, OUTCOME_SCHEMA, Outcome, Outcome_Summary};
+<a href=#2911 id=2911 data-nosnippet>2911</a><span class="kw">use </span>serde::{Deserialize, Serialize};
+<a href=#2912 id=2912 data-nosnippet>2912</a><span class="kw">use </span>serde_json::{Value, json};
+<a href=#2913 id=2913 data-nosnippet>2913</a>
+<a href=#2914 id=2914 data-nosnippet>2914</a><span class="kw">use </span><span class="kw">super</span>::Assertion::{Evidence, OUTCOME_SCHEMA, Outcome, Outcome_Summary};
 </code></pre></div></section></main></body></html>

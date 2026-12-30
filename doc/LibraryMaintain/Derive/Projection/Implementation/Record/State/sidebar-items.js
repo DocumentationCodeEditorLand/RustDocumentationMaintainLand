@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Candidate","Completed","Counts","Flight","Row","StateRow","Transition","Verification"]};

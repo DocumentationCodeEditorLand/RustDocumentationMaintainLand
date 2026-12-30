@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Emit","Helper","Join","Listen"]};

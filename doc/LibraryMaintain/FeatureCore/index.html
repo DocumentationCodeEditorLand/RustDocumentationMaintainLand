@@ -1,13 +1,14 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="FeatureCore: the one unified core of features and capabilities"><title>LibraryMaintain::FeatureCore - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-929047c3.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="LibraryMaintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (bd0fb336e 2026-12-21)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-05fad80c.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-a32527b5.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module FeatureCore</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../LibraryMaintain/index.html">Library<wbr>Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Feature<wbr>Core</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#featurecore-the-one-unified-core-of-features-and-capabilities" title="FeatureCore: the one unified core of features and capabilities">FeatureCore: the one unified core of features and capabilities</a><ul><li><a href="#contract" title="Contract">Contract</a></li><li><a href="#limits" title="Limits">Limits</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Library<wbr>Maintain</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">LibraryMaintain</a></div><h1>Module <span>Feature<wbr>Core</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/LibraryMaintain/FeatureCore.rs.html#1-68">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="featurecore-the-one-unified-core-of-features-and-capabilities"><a class="doc-anchor" href="#featurecore-the-one-unified-core-of-features-and-capabilities">§</a>FeatureCore: the one unified core of features and capabilities</h2><h3 id="contract"><a class="doc-anchor" href="#contract">§</a>Contract</h3>
 <ul>
-<li>One canonical registry (<code>Registry</code>) declares every feature and tier
-capability of every build/flavor once: stable ID, owner, domain, strategy
-(default <code>UpstreamTypeScriptShim</code>: upstream VS Code TypeScript compiled
-through Rest/Sky/Wind behind a thin shim; Rust-native only at the host
-boundary, build/control plane or measured performance paths),
-requirements, non-reactor and reactor implementations, host/transport/
-tier availability, default/opt-in policy, conformance/test hooks,
-provenance and summary.</li>
+<li>One canonical registry (<code>::FeatureCore::Registry</code> in the lower
+<code>FeatureCore</code> crate) declares every feature and tier capability of every
+build/flavor once: stable ID, owner, domain, strategy (default
+<code>UpstreamTypeScriptShim</code>: upstream VS Code TypeScript compiled through
+Rest/Sky/Wind behind a thin shim; Rust-native only at the host boundary,
+build/control plane or measured performance paths), requirements,
+non-reactor and reactor implementations, host/transport/ tier
+availability, default/opt-in policy, conformance/test hooks, provenance
+and summary.</li>
 <li><code>Resolve</code> maps every generated profile/flavor (all 96: base and
 <code>-reactor</code>, Tauri/Electron/Browser/Node, Grove/WASM/Worker, Bundled/
 Production/Shim, Rest Reactor/non-Reactor) to one <code>FeatureSnapshot</code>
@@ -25,10 +26,13 @@ the generated Mountain runtime table (<code>Generated/FeatureCore/Manifest.rs</c
 with one <code>FeatureDef</code> row per registry feature, compact per-profile
 <code>Enabled</code>/<code>Inactive</code> indices and the <code>Features(Profile)</code> /
 <code>Defines(Profile)</code> resolvers plus the typed <code>Runtime</code> capability API), the
+compact Common TypeScript capability/tier vocabulary
+(<code>Element/Common/TypeScript/Generated/FeatureCore/Capability.ts</code>), the
 generated Common TypeScript runtime capability API
-(<code>Element/Common/TypeScript/Generated/FeatureCore/Runtime.ts</code>), the Sky
-defines compatibility re-export (<code>Generated/FeatureCore/Defines.ts</code>) and
-the canonical certificate.</li>
+(<code>Element/Common/TypeScript/Generated/FeatureCore/Runtime.ts</code>, which
+re-exports the compact capability module), the Sky defines compatibility
+re-export (<code>Generated/FeatureCore/Defines.ts</code>) and the canonical
+certificate.</li>
 <li><code>Validate</code> owns the invariants and gaps: unique IDs, resolvable
 requirements, implementations, registry/manifest parity, ReactorBackend
 umbrella membership, upstream-shim default, 96-profile coverage,
@@ -40,9 +44,9 @@ hooks.</li>
 <li>The registry owns declarations; the existing profile resolver
 (<code>Template::Profiles::Resolve</code>) and Cargo manifests stay the build’s
 execution path and are checked for parity here. The compatibility adapters
-<code>Codegen::Output::Tier::Table::Capabilities</code> and
-<code>Codegen::Output::Tier::CargoFeatures</code> delegate to this core; per-flavor
+<code>::Codegen::Output::Tier::Table::Capabilities</code> and
+<code>::Codegen::Output::Tier::CargoFeatures</code> delegate to this core; per-flavor
 forks are deleted only after parity tests pass.</li>
 <li><code>Maintain.FeatureCore</code> is a <code>CheckedIn</code> derivation: regenerate with <code>cargo run -q -p Maintain -- FeatureCore</code>; never hand-edit its outputs.</li>
 </ul>
-</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Contract/index.html" title="mod LibraryMaintain::FeatureCore::Contract">Contract</a></dt><dd>FeatureCore::Contract: paths, schema tags and versions of the unified core</dd><dt><a class="mod" href="Derive/index.html" title="mod LibraryMaintain::FeatureCore::Derive">Derive</a></dt><dd>FeatureCore::Derive: derive the unified feature core and its artifacts</dd><dt><a class="mod" href="Graph/index.html" title="mod LibraryMaintain::FeatureCore::Graph">Graph</a></dt><dd>FeatureCore::Graph: the canonical feature graph as typed derived rows</dd><dt><a class="mod" href="Model/index.html" title="mod LibraryMaintain::FeatureCore::Model">Model</a></dt><dd>FeatureCore::Model: the typed feature, capability, snapshot and conformance rows</dd><dt><a class="mod" href="Registry/index.html" title="mod LibraryMaintain::FeatureCore::Registry">Registry</a></dt><dd>FeatureCore::Registry: the one canonical feature and capability registry</dd><dt><a class="mod" href="Render/index.html" title="mod LibraryMaintain::FeatureCore::Render">Render</a></dt><dd>FeatureCore::Render: deterministic Rust and TypeScript projections</dd><dt><a class="mod" href="Resolve/index.html" title="mod LibraryMaintain::FeatureCore::Resolve">Resolve</a></dt><dd>FeatureCore::Resolve: resolve every profile/flavor into one FeatureSnapshot</dd><dt><a class="mod" href="Validate/index.html" title="mod LibraryMaintain::FeatureCore::Validate">Validate</a></dt><dd>FeatureCore::Validate: invariants and gaps of the unified feature core</dd></dl></section></div></main></body></html>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Contract/index.html" title="mod LibraryMaintain::FeatureCore::Contract">Contract</a></dt><dd>FeatureCore::Contract: paths, schema tags and versions of the unified core</dd><dt><a class="mod" href="Derive/index.html" title="mod LibraryMaintain::FeatureCore::Derive">Derive</a></dt><dd>FeatureCore::Derive: derive the unified feature core and its artifacts</dd><dt><a class="mod" href="Graph/index.html" title="mod LibraryMaintain::FeatureCore::Graph">Graph</a></dt><dd>FeatureCore::Graph: the canonical feature graph as typed derived rows</dd><dt><a class="mod" href="Render/index.html" title="mod LibraryMaintain::FeatureCore::Render">Render</a></dt><dd>FeatureCore::Render: deterministic Rust and TypeScript projections</dd><dt><a class="mod" href="Resolve/index.html" title="mod LibraryMaintain::FeatureCore::Resolve">Resolve</a></dt><dd>FeatureCore::Resolve: resolve every profile/flavor into one FeatureSnapshot</dd><dt><a class="mod" href="Validate/index.html" title="mod LibraryMaintain::FeatureCore::Validate">Validate</a></dt><dd>FeatureCore::Validate: invariants and gaps of the unified feature core</dd></dl></section></div></main></body></html>

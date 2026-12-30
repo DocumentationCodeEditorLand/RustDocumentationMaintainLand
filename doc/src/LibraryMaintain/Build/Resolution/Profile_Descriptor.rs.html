@@ -119,8 +119,8 @@
 <a href=#119 id=119 data-nosnippet>119</a><span class="doccomment">/// Whether the resolved build environment names a release profile.
 <a href=#120 id=120 data-nosnippet>120</a>///
 <a href=#121 id=121 data-nosnippet>121</a>/// Reads `Profile` then `LandBundleProfile` (the generated name published by
-<a href=#122 id=122 data-nosnippet>122</a>/// `Build::Contract::Decision::Env_Pairs`) and applies [`Is_Release`]. Without
-<a href=#123 id=123 data-nosnippet>123</a>/// a profile name only `NODE_ENV=production` is release.
+<a href=#122 id=122 data-nosnippet>122</a>/// `Build::Contract::Decision::Environment_Pairs`) and applies [`Is_Release`].
+<a href=#123 id=123 data-nosnippet>123</a>/// Without a profile name only `NODE_ENV=production` is release.
 <a href=#124 id=124 data-nosnippet>124</a></span><span class="kw">pub fn </span>Environment_Is_Release(
 <a href=#125 id=125 data-nosnippet>125</a>	Environment:<span class="kw-2">&amp;</span>std::collections::HashMap&lt;String, String&gt;,
 <a href=#126 id=126 data-nosnippet>126</a>) -&gt; bool {

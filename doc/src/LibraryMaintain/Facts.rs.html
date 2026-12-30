@@ -50,25 +50,14 @@
 <a href=#50 id=50 data-nosnippet>50</a>/// the synthetic test fixture root).
 <a href=#51 id=51 data-nosnippet>51</a></span><span class="kw">pub const </span>Directory:<span class="kw-2">&amp;</span>str = <span class="string">"Element/Rest/Generated/Fact"</span>;
 <a href=#52 id=52 data-nosnippet>52</a>
-<a href=#53 id=53 data-nosnippet>53</a><span class="doccomment">/// Upstream source root relative to the Land root.
-<a href=#54 id=54 data-nosnippet>54</a></span><span class="kw">pub const </span>Upstream_Root:<span class="kw-2">&amp;</span>str = <span class="string">"Dependency/Microsoft/Dependency/Editor"</span>;
+<a href=#53 id=53 data-nosnippet>53</a><span class="doccomment">/// Upstream TypeScript source root relative to the Land root.
+<a href=#54 id=54 data-nosnippet>54</a></span><span class="kw">pub const </span>Source_Root:<span class="kw-2">&amp;</span>str = <span class="string">"Dependency/Microsoft/Dependency/Editor/src"</span>;
 <a href=#55 id=55 data-nosnippet>55</a>
-<a href=#56 id=56 data-nosnippet>56</a><span class="doccomment">/// Upstream TypeScript source root relative to the Land root.
-<a href=#57 id=57 data-nosnippet>57</a></span><span class="kw">pub const </span>Source_Root:<span class="kw-2">&amp;</span>str = <span class="string">"Dependency/Microsoft/Dependency/Editor/src"</span>;
-<a href=#58 id=58 data-nosnippet>58</a>
-<a href=#59 id=59 data-nosnippet>59</a><span class="doccomment">/// Store-backed fact tables whose rows carry `Module` + `SourceSHA256`,
-<a href=#60 id=60 data-nosnippet>60</a>/// shallow check.
-<a href=#61 id=61 data-nosnippet>61</a></span><span class="kw">pub const </span>Source_Tables:<span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span>str] =
-<a href=#62 id=62 data-nosnippet>62</a>	<span class="kw-2">&amp;</span>[<span class="string">"services"</span>, <span class="string">"commands"</span>, <span class="string">"channels"</span>, <span class="string">"conditions"</span>, <span class="string">"proxies"</span>];
-<a href=#63 id=63 data-nosnippet>63</a>
-<a href=#64 id=64 data-nosnippet>64</a><span class="doccomment">/// Store-backed fact table checked only by the deep check (large table).
-<a href=#65 id=65 data-nosnippet>65</a></span><span class="kw">pub const </span>Deep_Tables:<span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span>str] = <span class="kw-2">&amp;</span>[<span class="string">"schemas"</span>];
-<a href=#66 id=66 data-nosnippet>66</a>
-<a href=#67 id=67 data-nosnippet>67</a><span class="doccomment">/// The exact command to regenerate facts with the existing Rest generator.
-<a href=#68 id=68 data-nosnippet>68</a></span><span class="kw">pub fn </span>Regen_Instruction() -&gt; String {
-<a href=#69 id=69 data-nosnippet>69</a>	String::from(
-<a href=#70 id=70 data-nosnippet>70</a>		<span class="string">"cargo build -p Rest --bin Rest; then run `Maintain Facts` (or \
-<a href=#71 id=71 data-nosnippet>71</a>		 `Rest.exe Fact` with working directory Element/Rest)"</span>,
-<a href=#72 id=72 data-nosnippet>72</a>	)
-<a href=#73 id=73 data-nosnippet>73</a>}
+<a href=#56 id=56 data-nosnippet>56</a><span class="doccomment">/// Store-backed fact tables whose rows carry `Module` + `SourceSHA256`,
+<a href=#57 id=57 data-nosnippet>57</a>/// shallow check.
+<a href=#58 id=58 data-nosnippet>58</a></span><span class="kw">pub const </span>Source_Tables:<span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span>str] =
+<a href=#59 id=59 data-nosnippet>59</a>	<span class="kw-2">&amp;</span>[<span class="string">"services"</span>, <span class="string">"commands"</span>, <span class="string">"channels"</span>, <span class="string">"conditions"</span>, <span class="string">"proxies"</span>];
+<a href=#60 id=60 data-nosnippet>60</a>
+<a href=#61 id=61 data-nosnippet>61</a><span class="doccomment">/// Store-backed fact table checked only by the deep check (large table).
+<a href=#62 id=62 data-nosnippet>62</a></span><span class="kw">pub const </span>Deep_Tables:<span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span>str] = <span class="kw-2">&amp;</span>[<span class="string">"schemas"</span>];
 </code></pre></div></section></main></body></html>

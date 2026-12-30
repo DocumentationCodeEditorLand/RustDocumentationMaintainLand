@@ -6,39 +6,37 @@
 <a href=#6 id=6 data-nosnippet>6</a><span class="kw">use </span>std::path::{Path, PathBuf};
 <a href=#7 id=7 data-nosnippet>7</a>
 <a href=#8 id=8 data-nosnippet>8</a><span class="kw">use </span>bbtree::unsync::BBTreeMap;
-<a href=#9 id=9 data-nosnippet>9</a>
-<a href=#10 id=10 data-nosnippet>10</a><span class="kw">use crate</span>::{
-<a href=#11 id=11 data-nosnippet>11</a>	Build::Resolution::Variant::{
-<a href=#12 id=12 data-nosnippet>12</a>		Flavor::{
-<a href=#13 id=13 data-nosnippet>13</a>			Default_Flavor::Fn <span class="kw">as </span>Default_Flavor,
-<a href=#14 id=14 data-nosnippet>14</a>			Find_Shell::Fn <span class="kw">as </span>Find_Shell,
-<a href=#15 id=15 data-nosnippet>15</a>			Flavors::Const <span class="kw">as </span>Flavors,
-<a href=#16 id=16 data-nosnippet>16</a>			Looks_Like_Flavor::Fn <span class="kw">as </span>Looks_Like_Flavor,
-<a href=#17 id=17 data-nosnippet>17</a>			Parse_Flavor::Fn <span class="kw">as </span>Parse_Flavor,
-<a href=#18 id=18 data-nosnippet>18</a>			Validate_Flavor::Fn <span class="kw">as </span>Validate_Flavor,
-<a href=#19 id=19 data-nosnippet>19</a>		},
-<a href=#20 id=20 data-nosnippet>20</a>		Overlay::{Apply_Overlay::Fn <span class="kw">as </span>Apply_Overlay, Unquote::Fn <span class="kw">as </span>Unquote},
-<a href=#21 id=21 data-nosnippet>21</a>		Resolution::{
-<a href=#22 id=22 data-nosnippet>22</a>			Default_Profile::Fn <span class="kw">as </span>Default_Profile,
-<a href=#23 id=23 data-nosnippet>23</a>			Print::Fn <span class="kw">as </span>Print,
-<a href=#24 id=24 data-nosnippet>24</a>			Resolution::Struct <span class="kw">as </span>Resolution,
-<a href=#25 id=25 data-nosnippet>25</a>			Resolve::Fn <span class="kw">as </span>Resolve,
-<a href=#26 id=26 data-nosnippet>26</a>		},
-<a href=#27 id=27 data-nosnippet>27</a>		Route::{
-<a href=#28 id=28 data-nosnippet>28</a>			Canonical_Route::Fn <span class="kw">as </span>Canonical_Route,
-<a href=#29 id=29 data-nosnippet>29</a>			Presets::Const <span class="kw">as </span>Presets,
-<a href=#30 id=30 data-nosnippet>30</a>			Route_Env::Fn <span class="kw">as </span>Route_Env,
-<a href=#31 id=31 data-nosnippet>31</a>			Route_Of::Fn <span class="kw">as </span>Route_Of,
-<a href=#32 id=32 data-nosnippet>32</a>			Shells::Fn <span class="kw">as </span>Shells,
-<a href=#33 id=33 data-nosnippet>33</a>		},
-<a href=#34 id=34 data-nosnippet>34</a>		Shell::{
-<a href=#35 id=35 data-nosnippet>35</a>			Apply_Shell::Fn <span class="kw">as </span>Apply_Shell,
-<a href=#36 id=36 data-nosnippet>36</a>			Digest_Of::Fn <span class="kw">as </span>Digest_Of,
-<a href=#37 id=37 data-nosnippet>37</a>			Shell_Page::Fn <span class="kw">as </span>Shell_Page,
-<a href=#38 id=38 data-nosnippet>38</a>			Workbench_Entry::Fn <span class="kw">as </span>Workbench_Entry,
-<a href=#39 id=39 data-nosnippet>39</a>		},
-<a href=#40 id=40 data-nosnippet>40</a>	},
-<a href=#41 id=41 data-nosnippet>41</a>	Runtime::Error::{Enum, Result::Type},
-<a href=#42 id=42 data-nosnippet>42</a>};
-<a href=#43 id=43 data-nosnippet>43</a><span class="kw">use </span><span class="self">self</span>::Const <span class="kw">as </span>Exclusive;
+<a href=#9 id=9 data-nosnippet>9</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#10 id=10 data-nosnippet>10</a>
+<a href=#11 id=11 data-nosnippet>11</a><span class="kw">use </span><span class="kw">crate</span>::Build::Resolution::Variant::{
+<a href=#12 id=12 data-nosnippet>12</a>	Flavor::{
+<a href=#13 id=13 data-nosnippet>13</a>		Default_Flavor::Fn <span class="kw">as </span>Default_Flavor,
+<a href=#14 id=14 data-nosnippet>14</a>		Find_Shell::Fn <span class="kw">as </span>Find_Shell,
+<a href=#15 id=15 data-nosnippet>15</a>		Flavors::Const <span class="kw">as </span>Flavors,
+<a href=#16 id=16 data-nosnippet>16</a>		Looks_Like_Flavor::Fn <span class="kw">as </span>Looks_Like_Flavor,
+<a href=#17 id=17 data-nosnippet>17</a>		Parse_Flavor::Fn <span class="kw">as </span>Parse_Flavor,
+<a href=#18 id=18 data-nosnippet>18</a>		Validate_Flavor::Fn <span class="kw">as </span>Validate_Flavor,
+<a href=#19 id=19 data-nosnippet>19</a>	},
+<a href=#20 id=20 data-nosnippet>20</a>	Overlay::{Apply_Overlay::Fn <span class="kw">as </span>Apply_Overlay, Unquote::Fn <span class="kw">as </span>Unquote},
+<a href=#21 id=21 data-nosnippet>21</a>	Resolution::{
+<a href=#22 id=22 data-nosnippet>22</a>		Default_Profile::Fn <span class="kw">as </span>Default_Profile,
+<a href=#23 id=23 data-nosnippet>23</a>		Print::Fn <span class="kw">as </span>Print,
+<a href=#24 id=24 data-nosnippet>24</a>		Resolution::Struct <span class="kw">as </span>Resolution,
+<a href=#25 id=25 data-nosnippet>25</a>		Resolve::Fn <span class="kw">as </span>Resolve,
+<a href=#26 id=26 data-nosnippet>26</a>	},
+<a href=#27 id=27 data-nosnippet>27</a>	Route::{
+<a href=#28 id=28 data-nosnippet>28</a>		Canonical_Route::Fn <span class="kw">as </span>Canonical_Route,
+<a href=#29 id=29 data-nosnippet>29</a>		Presets::Const <span class="kw">as </span>Presets,
+<a href=#30 id=30 data-nosnippet>30</a>		Route_Env::Fn <span class="kw">as </span>Route_Env,
+<a href=#31 id=31 data-nosnippet>31</a>		Route_Of::Fn <span class="kw">as </span>Route_Of,
+<a href=#32 id=32 data-nosnippet>32</a>		Shells::Fn <span class="kw">as </span>Shells,
+<a href=#33 id=33 data-nosnippet>33</a>	},
+<a href=#34 id=34 data-nosnippet>34</a>	Shell::{
+<a href=#35 id=35 data-nosnippet>35</a>		Apply_Shell::Fn <span class="kw">as </span>Apply_Shell,
+<a href=#36 id=36 data-nosnippet>36</a>		Digest_Of::Fn <span class="kw">as </span>Digest_Of,
+<a href=#37 id=37 data-nosnippet>37</a>		Shell_Page::Fn <span class="kw">as </span>Shell_Page,
+<a href=#38 id=38 data-nosnippet>38</a>		Workbench_Entry::Fn <span class="kw">as </span>Workbench_Entry,
+<a href=#39 id=39 data-nosnippet>39</a>	},
+<a href=#40 id=40 data-nosnippet>40</a>};
+<a href=#41 id=41 data-nosnippet>41</a><span class="kw">use </span><span class="self">self</span>::Const <span class="kw">as </span>Exclusive;
 </code></pre></div></section></main></body></html>

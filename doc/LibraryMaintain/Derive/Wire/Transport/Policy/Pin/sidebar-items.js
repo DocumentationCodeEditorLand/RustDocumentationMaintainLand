@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["ChannelCount","ChannelServerCount","EffectClaimCount","HandlerCount","ReverseRowCount","SkyEventCount"]};

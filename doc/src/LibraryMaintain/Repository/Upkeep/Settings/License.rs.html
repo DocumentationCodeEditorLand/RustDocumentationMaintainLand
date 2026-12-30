@@ -69,7 +69,7 @@
 <a href=#69 id=69 data-nosnippet>69</a>		Word::Done,
 <a href=#70 id=70 data-nosnippet>70</a>		<span class="kw-2">&amp;</span>[
 <a href=#71 id=71 data-nosnippet>71</a>			<span class="kw-2">&amp;</span>Moved.to_string(),
-<a href=#72 id=72 data-nosnippet>72</a>			<span class="kw">crate</span>::Runtime::Report::Phase::Fn(DryRun, <span class="string">"to rename"</span>, <span class="string">"renamed"</span>),
+<a href=#72 id=72 data-nosnippet>72</a>			::Runtime::Report::Phase::Fn(DryRun, <span class="string">"to rename"</span>, <span class="string">"renamed"</span>),
 <a href=#73 id=73 data-nosnippet>73</a>			<span class="kw-2">&amp;</span>Refused.to_string(),
 <a href=#74 id=74 data-nosnippet>74</a>			<span class="string">"kept (LICENSE present)"</span>,
 <a href=#75 id=75 data-nosnippet>75</a>		],
@@ -176,11 +176,6 @@
 <a href=#176 id=176 data-nosnippet>176</a><span class="kw">use </span>std::path::Path;
 <a href=#177 id=177 data-nosnippet>177</a>
 <a href=#178 id=178 data-nosnippet>178</a><span class="kw">use </span>Evidential::Record::Word::Enum::Enum <span class="kw">as </span>Word;
-<a href=#179 id=179 data-nosnippet>179</a>
-<a href=#180 id=180 data-nosnippet>180</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{
-<a href=#181 id=181 data-nosnippet>181</a>	Error::{Enum, Result::Type},
-<a href=#182 id=182 data-nosnippet>182</a>	Pool,
-<a href=#183 id=183 data-nosnippet>183</a>	Report,
-<a href=#184 id=184 data-nosnippet>184</a>	Walk::Entry::Struct <span class="kw">as </span>Entry,
-<a href=#185 id=185 data-nosnippet>185</a>};
+<a href=#179 id=179 data-nosnippet>179</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#180 id=180 data-nosnippet>180</a><span class="kw">use </span>::Runtime::{Pool, Report, Walk::Entry::Struct <span class="kw">as </span>Entry};
 </code></pre></div></section></main></body></html>

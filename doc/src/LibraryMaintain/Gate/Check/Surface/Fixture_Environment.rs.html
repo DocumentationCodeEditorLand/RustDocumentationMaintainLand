@@ -14,7 +14,7 @@
 <a href=#14 id=14 data-nosnippet>14</a>/// detection and the test-fixture exclusion.
 <a href=#15 id=15 data-nosnippet>15</a></span><span class="kw">pub fn </span>Fn() -&gt; <span class="prelude-ty">Result</span>&lt;(), String&gt; {
 <a href=#16 id=16 data-nosnippet>16</a>	<span class="kw">let </span>LandRoot =
-<a href=#17 id=17 data-nosnippet>17</a>		<span class="kw">crate</span>::Runtime::Root::Fn::Fn().map_err(|Each| Each.to_string())<span class="question-mark">?</span>;
+<a href=#17 id=17 data-nosnippet>17</a>		::Runtime::Root::Fn::Fn().map_err(|Each| Each.to_string())<span class="question-mark">?</span>;
 <a href=#18 id=18 data-nosnippet>18</a>
 <a href=#19 id=19 data-nosnippet>19</a>	<span class="kw">crate</span>::Fixture::Environment::Check(
 <a href=#20 id=20 data-nosnippet>20</a>		<span class="kw-2">&amp;</span>LandRoot.join(Common::Profile::Layout::Build::StoreFile::Const),

@@ -39,10 +39,10 @@
 <a href=#39 id=39 data-nosnippet>39</a>	<span class="kw">if </span>Check {
 <a href=#40 id=40 data-nosnippet>40</a>		<span class="comment">// Read-only check: verify facts, never regenerate inside `--Check`.
 <a href=#41 id=41 data-nosnippet>41</a>		</span><span class="kw">crate</span>::Facts::Ensure::Check(<span class="kw-2">&amp;</span>LandRoot)
-<a href=#42 id=42 data-nosnippet>42</a>			.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
+<a href=#42 id=42 data-nosnippet>42</a>			.map_err(::Generator::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
 <a href=#43 id=43 data-nosnippet>43</a>
 <a href=#44 id=44 data-nosnippet>44</a>		<span class="kw">crate</span>::CommandWire::Gate::Check(<span class="kw-2">&amp;</span>LandRoot)
-<a href=#45 id=45 data-nosnippet>45</a>			.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
+<a href=#45 id=45 data-nosnippet>45</a>			.map_err(::Generator::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
 <a href=#46 id=46 data-nosnippet>46</a>
 <a href=#47 id=47 data-nosnippet>47</a>		<span class="macro">println!</span>(<span class="string">"command wire: current"</span>);
 <a href=#48 id=48 data-nosnippet>48</a>
@@ -52,22 +52,25 @@
 <a href=#52 id=52 data-nosnippet>52</a>	<span class="comment">// A plain generator run refreshes stale facts through the existing Rest
 <a href=#53 id=53 data-nosnippet>53</a>	// generator before deriving.
 <a href=#54 id=54 data-nosnippet>54</a>	</span><span class="kw">crate</span>::Facts::Ensure::Auto(<span class="kw-2">&amp;</span>LandRoot)
-<a href=#55 id=55 data-nosnippet>55</a>		.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
+<a href=#55 id=55 data-nosnippet>55</a>		.map_err(::Generator::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
 <a href=#56 id=56 data-nosnippet>56</a>
 <a href=#57 id=57 data-nosnippet>57</a>	<span class="kw">let </span>Emitted = <span class="kw">crate</span>::Derivation::Catalog::Emit_One(ID, Machine, <span class="kw-2">&amp;</span>LandRoot)
 <a href=#58 id=58 data-nosnippet>58</a>		.ok_or_else(|| {
-<a href=#59 id=59 data-nosnippet>59</a>			<span class="kw">crate</span>::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
+<a href=#59 id=59 data-nosnippet>59</a>			::Generator::Runtime::Error::Enum::Refused(<span class="macro">format!</span>(
 <a href=#60 id=60 data-nosnippet>60</a>				<span class="string">"derivation `{ID}` is not registered"
 <a href=#61 id=61 data-nosnippet>61</a>			</span>))
 <a href=#62 id=62 data-nosnippet>62</a>		})<span class="question-mark">?
-<a href=#63 id=63 data-nosnippet>63</a>		</span>.map_err(|Why| <span class="kw">crate</span>::Runtime::Error::Enum::Refused(Why.to_string()))<span class="question-mark">?</span>;
-<a href=#64 id=64 data-nosnippet>64</a>
-<a href=#65 id=65 data-nosnippet>65</a>	<span class="kw">let </span>Changed = Emitted.iter().filter(|Each| Each.Changed).count();
+<a href=#63 id=63 data-nosnippet>63</a>		</span>.map_err(|Why| {
+<a href=#64 id=64 data-nosnippet>64</a>			::Generator::Runtime::Error::Enum::Refused(Why.to_string())
+<a href=#65 id=65 data-nosnippet>65</a>		})<span class="question-mark">?</span>;
 <a href=#66 id=66 data-nosnippet>66</a>
-<a href=#67 id=67 data-nosnippet>67</a>	<span class="macro">println!</span>(<span class="string">"command wire: {Changed} artifact(s) changed"</span>);
+<a href=#67 id=67 data-nosnippet>67</a>	<span class="kw">let </span>Changed = Emitted.iter().filter(|Each| Each.Changed).count();
 <a href=#68 id=68 data-nosnippet>68</a>
-<a href=#69 id=69 data-nosnippet>69</a>	<span class="prelude-val">Ok</span>(())
-<a href=#70 id=70 data-nosnippet>70</a>}
-<a href=#71 id=71 data-nosnippet>71</a>
-<a href=#72 id=72 data-nosnippet>72</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{Error::Result::Type, Root};
+<a href=#69 id=69 data-nosnippet>69</a>	<span class="macro">println!</span>(<span class="string">"command wire: {Changed} artifact(s) changed"</span>);
+<a href=#70 id=70 data-nosnippet>70</a>
+<a href=#71 id=71 data-nosnippet>71</a>	<span class="prelude-val">Ok</span>(())
+<a href=#72 id=72 data-nosnippet>72</a>}
+<a href=#73 id=73 data-nosnippet>73</a>
+<a href=#74 id=74 data-nosnippet>74</a><span class="kw">use </span>::Generator::Runtime::Error::Result::Type;
+<a href=#75 id=75 data-nosnippet>75</a><span class="kw">use </span>::Runtime::Root;
 </code></pre></div></section></main></body></html>

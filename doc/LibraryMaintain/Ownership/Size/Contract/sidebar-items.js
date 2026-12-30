@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Accept_Command","Baseline_Relative","Baseline_Schema","Database_Tolerance_Basis_Points","Domain","Generated_Tolerance_Basis_Points","Output_Tolerance_Basis_Points","Regen_Command","Schema","Version"]};

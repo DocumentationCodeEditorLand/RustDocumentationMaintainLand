@@ -103,7 +103,7 @@
 <a href=#103 id=103 data-nosnippet>103</a>		Word::Done,
 <a href=#104 id=104 data-nosnippet>104</a>		<span class="kw-2">&amp;</span>[
 <a href=#105 id=105 data-nosnippet>105</a>			<span class="kw-2">&amp;</span>Done.to_string(),
-<a href=#106 id=106 data-nosnippet>106</a>			<span class="kw">crate</span>::Runtime::Report::Phase::Fn(DryRun, <span class="string">"to set"</span>, <span class="string">"set"</span>),
+<a href=#106 id=106 data-nosnippet>106</a>			::Runtime::Report::Phase::Fn(DryRun, <span class="string">"to set"</span>, <span class="string">"set"</span>),
 <a href=#107 id=107 data-nosnippet>107</a>			<span class="kw-2">&amp;</span>Failed.to_string(),
 <a href=#108 id=108 data-nosnippet>108</a>			<span class="string">"failed"</span>,
 <a href=#109 id=109 data-nosnippet>109</a>			<span class="kw-2">&amp;</span>Skipped.to_string(),
@@ -117,9 +117,6 @@
 <a href=#117 id=117 data-nosnippet>117</a><span class="kw">use </span>std::path::Path;
 <a href=#118 id=118 data-nosnippet>118</a>
 <a href=#119 id=119 data-nosnippet>119</a><span class="kw">use </span>Evidential::Record::Word::Enum::Enum <span class="kw">as </span>Word;
-<a href=#120 id=120 data-nosnippet>120</a>
-<a href=#121 id=121 data-nosnippet>121</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::{
-<a href=#122 id=122 data-nosnippet>122</a>	Error::{Enum, Result::Type},
-<a href=#123 id=123 data-nosnippet>123</a>	Report,
-<a href=#124 id=124 data-nosnippet>124</a>};
+<a href=#120 id=120 data-nosnippet>120</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#121 id=121 data-nosnippet>121</a><span class="kw">use </span>::Runtime::Report;
 </code></pre></div></section></main></body></html>

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Digests_Only","Fn"],"struct":["Ingested"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"],"struct":["Ingested"]};

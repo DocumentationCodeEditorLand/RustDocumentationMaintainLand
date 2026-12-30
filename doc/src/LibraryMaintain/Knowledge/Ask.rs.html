@@ -6,32 +6,33 @@
 <a href=#6 id=6 data-nosnippet>6</a>//!   reads every published artefact, or only one Element's, through
 <a href=#7 id=7 data-nosnippet>7</a>//!   `Store::Runtime::Ask::Fn` and `Store::Inventory::Query::Artefact::All`.
 <a href=#8 id=8 data-nosnippet>8</a>//! - `One::Fn(Store, Element, Kind) -&gt; Result&lt;Record::Artefact::Type, String&gt;`:
-<a href=#9 id=9 data-nosnippet>9</a>//!   returns one artefact by element and kind, or an error naming the missing
-<a href=#10 id=10 data-nosnippet>10</a>//!   pair.
+<a href=#9 id=9 data-nosnippet>9</a>//!   returns one artefact by element and kind through the keyed
+<a href=#10 id=10 data-nosnippet>10</a>//!   `Store::Runtime::Ask::One::Fn`, or an error naming the missing pair.
 <a href=#11 id=11 data-nosnippet>11</a>//! - `MUST` read only; neither function writes to the store.
 <a href=#12 id=12 data-nosnippet>12</a>//! - Refuses an absent or unreadable store and a malformed record (mechanism:
-<a href=#13 id=13 data-nosnippet>13</a>//!   `Result&lt;_, String&gt;` from `Store::Runtime::Ask::Fn` or the query).
-<a href=#14 id=14 data-nosnippet>14</a>//! - Refuses a missing `Element`/`Kind` pair in `One::Fn` (mechanism:
-<a href=#15 id=15 data-nosnippet>15</a>//!   `Result&lt;_, String&gt;`).
-<a href=#16 id=16 data-nosnippet>16</a>//!
-<a href=#17 id=17 data-nosnippet>17</a>//! ## Limits
-<a href=#18 id=18 data-nosnippet>18</a>//!
-<a href=#19 id=19 data-nosnippet>19</a>//! - Does not verify an artefact's bytes against its recorded digest; it
-<a href=#20 id=20 data-nosnippet>20</a>//!   returns the store row.
-<a href=#21 id=21 data-nosnippet>21</a>//! - `Row::Fn` sets `Round` to `0` and the record's `Schema` to
-<a href=#22 id=22 data-nosnippet>22</a>//!   `Record::Artefact::Schema::Const`; it does not preserve a stored round.
-<a href=#23 id=23 data-nosnippet>23</a>//!
-<a href=#24 id=24 data-nosnippet>24</a>//! Implementation detail: `Row` is used by `Fn` and `One` alone.
-<a href=#25 id=25 data-nosnippet>25</a>//!
-<a href=#26 id=26 data-nosnippet>26</a>//! Schema index: this file declares its children and holds no definition of its
-<a href=#27 id=27 data-nosnippet>27</a>//! own.
-<a href=#28 id=28 data-nosnippet>28</a>
-<a href=#29 id=29 data-nosnippet>29</a></span><span class="attr">#[path = <span class="string">"Ask/Fn.rs"</span>]
-<a href=#30 id=30 data-nosnippet>30</a></span><span class="kw">pub mod </span>Fn;
-<a href=#31 id=31 data-nosnippet>31</a>
-<a href=#32 id=32 data-nosnippet>32</a><span class="attr">#[path = <span class="string">"Ask/One.rs"</span>]
-<a href=#33 id=33 data-nosnippet>33</a></span><span class="kw">pub mod </span>One;
-<a href=#34 id=34 data-nosnippet>34</a>
-<a href=#35 id=35 data-nosnippet>35</a><span class="attr">#[path = <span class="string">"Ask/Row.rs"</span>]
-<a href=#36 id=36 data-nosnippet>36</a></span><span class="kw">pub mod </span>Row;
+<a href=#13 id=13 data-nosnippet>13</a>//!   `Result&lt;_, String&gt;` from `Store::Runtime::Ask::Fn`,
+<a href=#14 id=14 data-nosnippet>14</a>//!   `Store::Runtime::Ask::One::Fn`, or the query).
+<a href=#15 id=15 data-nosnippet>15</a>//! - Refuses a missing `Element`/`Kind` pair in `One::Fn` (mechanism:
+<a href=#16 id=16 data-nosnippet>16</a>//!   `Result&lt;_, String&gt;`).
+<a href=#17 id=17 data-nosnippet>17</a>//!
+<a href=#18 id=18 data-nosnippet>18</a>//! ## Limits
+<a href=#19 id=19 data-nosnippet>19</a>//!
+<a href=#20 id=20 data-nosnippet>20</a>//! - Does not verify an artefact's bytes against its recorded digest; it
+<a href=#21 id=21 data-nosnippet>21</a>//!   returns the store row.
+<a href=#22 id=22 data-nosnippet>22</a>//! - `Row::Fn` sets `Round` to `0` and the record's `Schema` to
+<a href=#23 id=23 data-nosnippet>23</a>//!   `Record::Artefact::Schema::Const`; it does not preserve a stored round.
+<a href=#24 id=24 data-nosnippet>24</a>//!
+<a href=#25 id=25 data-nosnippet>25</a>//! Implementation detail: `Row` is used by `Fn` and `One` alone.
+<a href=#26 id=26 data-nosnippet>26</a>//!
+<a href=#27 id=27 data-nosnippet>27</a>//! Schema index: this file declares its children and holds no definition of its
+<a href=#28 id=28 data-nosnippet>28</a>//! own.
+<a href=#29 id=29 data-nosnippet>29</a>
+<a href=#30 id=30 data-nosnippet>30</a></span><span class="attr">#[path = <span class="string">"Ask/Fn.rs"</span>]
+<a href=#31 id=31 data-nosnippet>31</a></span><span class="kw">pub mod </span>Fn;
+<a href=#32 id=32 data-nosnippet>32</a>
+<a href=#33 id=33 data-nosnippet>33</a><span class="attr">#[path = <span class="string">"Ask/One.rs"</span>]
+<a href=#34 id=34 data-nosnippet>34</a></span><span class="kw">pub mod </span>One;
+<a href=#35 id=35 data-nosnippet>35</a>
+<a href=#36 id=36 data-nosnippet>36</a><span class="attr">#[path = <span class="string">"Ask/Row.rs"</span>]
+<a href=#37 id=37 data-nosnippet>37</a></span><span class="kw">pub mod </span>Row;
 </code></pre></div></section></main></body></html>

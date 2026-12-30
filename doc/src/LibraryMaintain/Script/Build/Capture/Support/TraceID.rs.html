@@ -14,27 +14,16 @@
 <a href=#14 id=14 data-nosnippet>14</a>		<span class="prelude-val">Err</span>(<span class="kw">_</span>) =&gt; {},
 <a href=#15 id=15 data-nosnippet>15</a>	}
 <a href=#16 id=16 data-nosnippet>16</a>
-<a href=#17 id=17 data-nosnippet>17</a>	<span class="kw">let </span>Seed = <span class="macro">format!</span>(
-<a href=#18 id=18 data-nosnippet>18</a>		<span class="string">"{}{}"</span>,
-<a href=#19 id=19 data-nosnippet>19</a>		std::process::id(),
-<a href=#20 id=20 data-nosnippet>20</a>		std::time::SystemTime::now()
-<a href=#21 id=21 data-nosnippet>21</a>			.duration_since(std::time::UNIX_EPOCH)
-<a href=#22 id=22 data-nosnippet>22</a>			.map(|Each| Each.as_nanos())
-<a href=#23 id=23 data-nosnippet>23</a>			.unwrap_or(<span class="number">0</span>)
-<a href=#24 id=24 data-nosnippet>24</a>	);
-<a href=#25 id=25 data-nosnippet>25</a>
-<a href=#26 id=26 data-nosnippet>26</a>	<span class="kw">crate</span>::Script::Build::Capture::Support::Hex::Fn(Seed.as_bytes())
-<a href=#27 id=27 data-nosnippet>27</a>}
-<a href=#28 id=28 data-nosnippet>28</a>
-<a href=#29 id=29 data-nosnippet>29</a><span class="kw">use </span>std::{fs, io::Read, path::Path};
-<a href=#30 id=30 data-nosnippet>30</a>
-<a href=#31 id=31 data-nosnippet>31</a><span class="kw">use </span>bbtree::unsync::BBTreeMap;
-<a href=#32 id=32 data-nosnippet>32</a>
-<a href=#33 id=33 data-nosnippet>33</a><span class="kw">use crate</span>::{
-<a href=#34 id=34 data-nosnippet>34</a>	Codegen::Product,
-<a href=#35 id=35 data-nosnippet>35</a>	Runtime::{
-<a href=#36 id=36 data-nosnippet>36</a>		Command,
-<a href=#37 id=37 data-nosnippet>37</a>		Error::{Enum, Result::Type},
-<a href=#38 id=38 data-nosnippet>38</a>	},
-<a href=#39 id=39 data-nosnippet>39</a>};
+<a href=#17 id=17 data-nosnippet>17</a>	<span class="kw">let </span>Seed =
+<a href=#18 id=18 data-nosnippet>18</a>		<span class="macro">format!</span>(<span class="string">"{}{}"</span>, std::process::id(), Hosted::Time::Now_Nanos::Fn());
+<a href=#19 id=19 data-nosnippet>19</a>
+<a href=#20 id=20 data-nosnippet>20</a>	<span class="kw">crate</span>::Script::Build::Capture::Support::Hex::Fn(Seed.as_bytes())
+<a href=#21 id=21 data-nosnippet>21</a>}
+<a href=#22 id=22 data-nosnippet>22</a>
+<a href=#23 id=23 data-nosnippet>23</a><span class="kw">use </span>std::{fs, io::Read, path::Path};
+<a href=#24 id=24 data-nosnippet>24</a>
+<a href=#25 id=25 data-nosnippet>25</a><span class="kw">use </span>bbtree::unsync::BBTreeMap;
+<a href=#26 id=26 data-nosnippet>26</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#27 id=27 data-nosnippet>27</a><span class="kw">use </span>::Codegen::Product;
+<a href=#28 id=28 data-nosnippet>28</a><span class="kw">use </span>::Runtime::Command;
 </code></pre></div></section></main></body></html>

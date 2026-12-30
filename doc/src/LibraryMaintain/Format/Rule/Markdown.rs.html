@@ -41,7 +41,7 @@
 <a href=#41 id=41 data-nosnippet>41</a>	}
 <a href=#42 id=42 data-nosnippet>42</a>
 <a href=#43 id=43 data-nosnippet>43</a>	Hosted::File::WriteChanged::Fn(<span class="kw-2">&amp;</span>Target.Path, <span class="kw-2">&amp;</span>Normalised).map_err(
-<a href=#44 id=44 data-nosnippet>44</a>		|Why| <span class="kw">crate</span>::Runtime::Error::Enum::IO(std::io::Error::other(Why)),
+<a href=#44 id=44 data-nosnippet>44</a>		|Why| ::Generator::Runtime::Error::Enum::IO(std::io::Error::other(Why)),
 <a href=#45 id=45 data-nosnippet>45</a>	)<span class="question-mark">?</span>;
 <a href=#46 id=46 data-nosnippet>46</a>
 <a href=#47 id=47 data-nosnippet>47</a>	<span class="prelude-val">Ok</span>(Outcome::Struct::Changed(Target))
@@ -49,8 +49,7 @@
 <a href=#49 id=49 data-nosnippet>49</a>
 <a href=#50 id=50 data-nosnippet>50</a><span class="kw">use </span>std::fs;
 <a href=#51 id=51 data-nosnippet>51</a>
-<a href=#52 id=52 data-nosnippet>52</a><span class="kw">use crate</span>::{
-<a href=#53 id=53 data-nosnippet>53</a>	Format::{Outcome, Target},
-<a href=#54 id=54 data-nosnippet>54</a>	Runtime::Error::Result::Type,
-<a href=#55 id=55 data-nosnippet>55</a>};
+<a href=#52 id=52 data-nosnippet>52</a><span class="kw">use </span>::Generator::Runtime::Error::Result::Type;
+<a href=#53 id=53 data-nosnippet>53</a>
+<a href=#54 id=54 data-nosnippet>54</a><span class="kw">use </span><span class="kw">crate</span>::Format::{Outcome, Target};
 </code></pre></div></section></main></body></html>

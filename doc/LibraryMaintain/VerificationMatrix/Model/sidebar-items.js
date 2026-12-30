@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["Row_Schema","Schema"],"enum":["Control_Kind","Finding_Kind","Gate_Kind","Invariant_Kind"],"struct":["Coverage","Evidence_Reference","Finding","Gap","Gate_Reference","Matrix","Negative_Control","Probe_Reference","Row","Test_Reference"]};
+window.SIDEBAR_ITEMS = {"constant":["Row_Schema","Schema"],"enum":["Control_Kind","Finding_Kind","Gate_Kind","Invariant_Kind"],"struct":["Coverage","Evidence_Reference","Finding","Gap","Gate_Input","Gate_Reference","Matrix","Negative_Control","Probe_Reference","Row","Test_Reference"]};

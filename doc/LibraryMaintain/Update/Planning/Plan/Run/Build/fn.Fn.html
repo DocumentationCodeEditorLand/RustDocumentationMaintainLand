@@ -4,7 +4,7 @@
     Targets: &amp;[<a class="struct" href="../../../../../Manifest/struct.Struct.html" title="struct LibraryMaintain::Manifest::Struct">Struct</a>],
     Ecosystem: <a class="enum" href="https://doc.rust-lang.org/nightly/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="enum" href="../../../../../Manifest/Kind/enum.Enum.html" title="enum LibraryMaintain::Manifest::Kind::Enum">Enum</a>&gt;,
     Intent: <a class="enum" href="../../Model/Intent/enum.Enum.html" title="enum LibraryMaintain::Update::Planning::Plan::Model::Intent::Enum">Enum</a>,
-) -&gt; <a class="type" href="../../../../../Runtime/Error/Result/type.Type.html" title="type LibraryMaintain::Runtime::Error::Result::Type">Type</a>&lt;<a class="struct" href="../../struct.Struct.html" title="struct LibraryMaintain::Update::Planning::Plan::Struct">Struct</a>&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Build the plan one mode and one intent decide, reading the manifests.</p>
+) -&gt; Type&lt;<a class="struct" href="../../struct.Struct.html" title="struct LibraryMaintain::Update::Planning::Plan::Struct">Struct</a>&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Build the plan one mode and one intent decide, reading the manifests.</p>
 <h2 id="errors"><a class="doc-anchor" href="#errors">§</a>Errors</h2>
 <p>Returns <code>Err</code> when the lock file cannot be read, or <code>Enum::Refused</code> when
 the intent is <code>Pin</code> under <code>outdated</code> mode.</p>

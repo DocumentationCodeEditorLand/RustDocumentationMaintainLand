@@ -52,7 +52,7 @@
 <a href=#52 id=52 data-nosnippet>52</a>	</span><span class="attr">#[value(name = <span class="string">"Tier"</span>)]
 <a href=#53 id=53 data-nosnippet>53</a>	</span>Tier,
 <a href=#54 id=54 data-nosnippet>54</a>
-<a href=#55 id=55 data-nosnippet>55</a>	<span class="doccomment">/// Emit the four per-owner directory fences from `Runtime::Walk::Skip`.
+<a href=#55 id=55 data-nosnippet>55</a>	<span class="doccomment">/// Emit the three per-owner directory fences from `Runtime::Walk::Skip`.
 <a href=#56 id=56 data-nosnippet>56</a>	</span><span class="attr">#[value(name = <span class="string">"DirectoryFence"</span>)]
 <a href=#57 id=57 data-nosnippet>57</a>	</span>DirectoryFence,
 <a href=#58 id=58 data-nosnippet>58</a>
@@ -67,70 +67,86 @@
 <a href=#67 id=67 data-nosnippet>67</a>
 <a href=#68 id=68 data-nosnippet>68</a>	<span class="doccomment">/// Emit the Rust transport manifest table and the Rust and TypeScript
 <a href=#69 id=69 data-nosnippet>69</a>	/// dispatch graphs from the Rest facts, Common IPC/SkyEvent registries,
-<a href=#70 id=70 data-nosnippet>70</a>	/// Water/Vine tables and Maintain reverse, handler and effect-claim tables.
-<a href=#71 id=71 data-nosnippet>71</a>	</span><span class="attr">#[value(name = <span class="string">"Transport"</span>)]
-<a href=#72 id=72 data-nosnippet>72</a>	</span>Transport,
-<a href=#73 id=73 data-nosnippet>73</a>
-<a href=#74 id=74 data-nosnippet>74</a>	<span class="doccomment">/// Emit the Sky DTO declarations and Mountain DTO aliases from the Common
-<a href=#75 id=75 data-nosnippet>75</a>	/// DTO family manifest and the Mountain DTO classification.
-<a href=#76 id=76 data-nosnippet>76</a>	</span><span class="attr">#[value(name = <span class="string">"DTO"</span>)]
-<a href=#77 id=77 data-nosnippet>77</a>	</span>DTO,
-<a href=#78 id=78 data-nosnippet>78</a>
-<a href=#79 id=79 data-nosnippet>79</a>	<span class="doccomment">/// Emit the per-route Cargo profile configs, pairings and aliases.
-<a href=#80 id=80 data-nosnippet>80</a>	</span><span class="attr">#[value(name = <span class="string">"Profiles"</span>)]
-<a href=#81 id=81 data-nosnippet>81</a>	</span>Profiles,
-<a href=#82 id=82 data-nosnippet>82</a>
-<a href=#83 id=83 data-nosnippet>83</a>	<span class="doccomment">/// Emit the Cocoon MainThread wire, ownership and parameter-shape table
-<a href=#84 id=84 data-nosnippet>84</a>	/// from Rest protocol facts and the authored policy.
-<a href=#85 id=85 data-nosnippet>85</a>	</span><span class="attr">#[value(name = <span class="string">"MainThreadProtocol"</span>)]
-<a href=#86 id=86 data-nosnippet>86</a>	</span>MainThreadProtocol,
-<a href=#87 id=87 data-nosnippet>87</a>
-<a href=#88 id=88 data-nosnippet>88</a>	<span class="doccomment">/// Emit the typed Sky bridge adapter module (registration tables, DTO
-<a href=#89 id=89 data-nosnippet>89</a>	/// decoders, handle map and owner guards) from Rest protocol facts, the
-<a href=#90 id=90 data-nosnippet>90</a>	/// generated MainThreadProtocol rows and the authored bridge policy.
-<a href=#91 id=91 data-nosnippet>91</a>	</span><span class="attr">#[value(name = <span class="string">"SkyBridgeAdapters"</span>)]
-<a href=#92 id=92 data-nosnippet>92</a>	</span>SkyBridgeAdapters,
+<a href=#70 id=70 data-nosnippet>70</a>	/// the derived ExtHostRPC protocol rows and Maintain reverse, handler and
+<a href=#71 id=71 data-nosnippet>71</a>	/// effect-claim tables.
+<a href=#72 id=72 data-nosnippet>72</a>	</span><span class="attr">#[value(name = <span class="string">"Transport"</span>)]
+<a href=#73 id=73 data-nosnippet>73</a>	</span>Transport,
+<a href=#74 id=74 data-nosnippet>74</a>
+<a href=#75 id=75 data-nosnippet>75</a>	<span class="doccomment">/// Emit the Sky DTO declarations and Mountain DTO aliases from the Common
+<a href=#76 id=76 data-nosnippet>76</a>	/// DTO family manifest and the Mountain DTO classification.
+<a href=#77 id=77 data-nosnippet>77</a>	</span><span class="attr">#[value(name = <span class="string">"DTO"</span>)]
+<a href=#78 id=78 data-nosnippet>78</a>	</span>DTO,
+<a href=#79 id=79 data-nosnippet>79</a>
+<a href=#80 id=80 data-nosnippet>80</a>	<span class="doccomment">/// Emit the per-route Cargo profile configs, pairings and aliases.
+<a href=#81 id=81 data-nosnippet>81</a>	</span><span class="attr">#[value(name = <span class="string">"Profiles"</span>)]
+<a href=#82 id=82 data-nosnippet>82</a>	</span>Profiles,
+<a href=#83 id=83 data-nosnippet>83</a>
+<a href=#84 id=84 data-nosnippet>84</a>	<span class="doccomment">/// Emit the Cocoon MainThread wire, ownership and parameter-shape table
+<a href=#85 id=85 data-nosnippet>85</a>	/// from Rest protocol facts and the authored policy.
+<a href=#86 id=86 data-nosnippet>86</a>	</span><span class="attr">#[value(name = <span class="string">"MainThreadProtocol"</span>)]
+<a href=#87 id=87 data-nosnippet>87</a>	</span>MainThreadProtocol,
+<a href=#88 id=88 data-nosnippet>88</a>
+<a href=#89 id=89 data-nosnippet>89</a>	<span class="doccomment">/// Emit the Mountain/Vine RPC tables and Vine proto from Rest protocol
+<a href=#90 id=90 data-nosnippet>90</a>	/// facts and the typed protocol policy.
+<a href=#91 id=91 data-nosnippet>91</a>	</span><span class="attr">#[value(name = <span class="string">"Protocol"</span>)]
+<a href=#92 id=92 data-nosnippet>92</a>	</span>Protocol,
 <a href=#93 id=93 data-nosnippet>93</a>
-<a href=#94 id=94 data-nosnippet>94</a>	<span class="doccomment">/// Emit the generated TypeScript diagnostic code registry from the Hosted
-<a href=#95 id=95 data-nosnippet>95</a>	/// authored rows.
-<a href=#96 id=96 data-nosnippet>96</a>	</span><span class="attr">#[value(name = <span class="string">"DiagnosticRegistry"</span>)]
-<a href=#97 id=97 data-nosnippet>97</a>	</span>DiagnosticRegistry,
+<a href=#94 id=94 data-nosnippet>94</a>	<span class="doccomment">/// Emit the Mountain surface table, contract, module index and override
+<a href=#95 id=95 data-nosnippet>95</a>	/// mirror from the upstream surface facts and the typed surface policy.
+<a href=#96 id=96 data-nosnippet>96</a>	</span><span class="attr">#[value(name = <span class="string">"Surface"</span>)]
+<a href=#97 id=97 data-nosnippet>97</a>	</span>Surface,
 <a href=#98 id=98 data-nosnippet>98</a>
-<a href=#99 id=99 data-nosnippet>99</a>	<span class="doccomment">/// Emit the typed Rust and TypeScript environment accessors from the Hosted
-<a href=#100 id=100 data-nosnippet>100</a>	/// environment-variable registry.
-<a href=#101 id=101 data-nosnippet>101</a>	</span><span class="attr">#[value(name = <span class="string">"EnvironmentRegistry"</span>)]
-<a href=#102 id=102 data-nosnippet>102</a>	</span>EnvironmentRegistry,
+<a href=#99 id=99 data-nosnippet>99</a>	<span class="doccomment">/// Emit the Mountain ProviderType language-feature surface map from the
+<a href=#100 id=100 data-nosnippet>100</a>	/// upstream schema and protocol facts and the typed policy.
+<a href=#101 id=101 data-nosnippet>101</a>	</span><span class="attr">#[value(name = <span class="string">"LanguageFeatureSurface"</span>)]
+<a href=#102 id=102 data-nosnippet>102</a>	</span>LanguageFeatureSurface,
 <a href=#103 id=103 data-nosnippet>103</a>
-<a href=#104 id=104 data-nosnippet>104</a>	<span class="doccomment">/// Emit the Rust and TypeScript URI-scheme registry projections from the
-<a href=#105 id=105 data-nosnippet>105</a>	/// Common URI-scheme table.
-<a href=#106 id=106 data-nosnippet>106</a>	</span><span class="attr">#[value(name = <span class="string">"URISchemeRegistry"</span>)]
-<a href=#107 id=107 data-nosnippet>107</a>	</span>URISchemeRegistry,
-<a href=#108 id=108 data-nosnippet>108</a>
-<a href=#109 id=109 data-nosnippet>109</a>	<span class="doccomment">/// Emit the Rust and TypeScript terminal registry projections from the
-<a href=#110 id=110 data-nosnippet>110</a>	/// Common terminal table.
-<a href=#111 id=111 data-nosnippet>111</a>	</span><span class="attr">#[value(name = <span class="string">"TerminalRegistry"</span>)]
-<a href=#112 id=112 data-nosnippet>112</a>	</span>TerminalRegistry,
-<a href=#113 id=113 data-nosnippet>113</a>
-<a href=#114 id=114 data-nosnippet>114</a>	<span class="doccomment">/// Emit the Rust wire converters and TypeScript upstream converters from
-<a href=#115 id=115 data-nosnippet>115</a>	/// the Common value-type conversion table.
-<a href=#116 id=116 data-nosnippet>116</a>	</span><span class="attr">#[value(name = <span class="string">"ValueConverters"</span>)]
-<a href=#117 id=117 data-nosnippet>117</a>	</span>ValueConverters,
-<a href=#118 id=118 data-nosnippet>118</a>
-<a href=#119 id=119 data-nosnippet>119</a>	<span class="doccomment">/// Emit the Rust and TypeScript per-object ownership projections from the
-<a href=#120 id=120 data-nosnippet>120</a>	/// Common object-ownership table.
-<a href=#121 id=121 data-nosnippet>121</a>	</span><span class="attr">#[value(name = <span class="string">"ObjectOwnership"</span>)]
-<a href=#122 id=122 data-nosnippet>122</a>	</span>ObjectOwnership,
-<a href=#123 id=123 data-nosnippet>123</a>
-<a href=#124 id=124 data-nosnippet>124</a>	<span class="doccomment">/// Emit the TypeScript path-layout projection from the Common path-layout
-<a href=#125 id=125 data-nosnippet>125</a>	/// table.
-<a href=#126 id=126 data-nosnippet>126</a>	</span><span class="attr">#[value(name = <span class="string">"PathLayout"</span>)]
-<a href=#127 id=127 data-nosnippet>127</a>	</span>PathLayout,
-<a href=#128 id=128 data-nosnippet>128</a>
-<a href=#129 id=129 data-nosnippet>129</a>	<span class="doccomment">/// Emit the TypeScript environment-descriptor projection from the Mountain
-<a href=#130 id=130 data-nosnippet>130</a>	/// descriptor schema and the Common path layout.
-<a href=#131 id=131 data-nosnippet>131</a>	</span><span class="attr">#[value(name = <span class="string">"EnvironmentDescriptor"</span>)]
-<a href=#132 id=132 data-nosnippet>132</a>	</span>EnvironmentDescriptor,
-<a href=#133 id=133 data-nosnippet>133</a>}
+<a href=#104 id=104 data-nosnippet>104</a>	<span class="doccomment">/// Emit the typed Sky bridge adapter module (registration tables, DTO
+<a href=#105 id=105 data-nosnippet>105</a>	/// decoders, handle map and owner guards) from Rest protocol facts, the
+<a href=#106 id=106 data-nosnippet>106</a>	/// generated MainThreadProtocol rows and the authored bridge policy.
+<a href=#107 id=107 data-nosnippet>107</a>	</span><span class="attr">#[value(name = <span class="string">"SkyBridgeAdapters"</span>)]
+<a href=#108 id=108 data-nosnippet>108</a>	</span>SkyBridgeAdapters,
+<a href=#109 id=109 data-nosnippet>109</a>
+<a href=#110 id=110 data-nosnippet>110</a>	<span class="doccomment">/// Emit the generated TypeScript diagnostic code registry from the Hosted
+<a href=#111 id=111 data-nosnippet>111</a>	/// authored rows.
+<a href=#112 id=112 data-nosnippet>112</a>	</span><span class="attr">#[value(name = <span class="string">"DiagnosticRegistry"</span>)]
+<a href=#113 id=113 data-nosnippet>113</a>	</span>DiagnosticRegistry,
+<a href=#114 id=114 data-nosnippet>114</a>
+<a href=#115 id=115 data-nosnippet>115</a>	<span class="doccomment">/// Emit the typed Rust and TypeScript environment accessors from the Hosted
+<a href=#116 id=116 data-nosnippet>116</a>	/// environment-variable registry.
+<a href=#117 id=117 data-nosnippet>117</a>	</span><span class="attr">#[value(name = <span class="string">"EnvironmentRegistry"</span>)]
+<a href=#118 id=118 data-nosnippet>118</a>	</span>EnvironmentRegistry,
+<a href=#119 id=119 data-nosnippet>119</a>
+<a href=#120 id=120 data-nosnippet>120</a>	<span class="doccomment">/// Emit the Rust and TypeScript URI-scheme registry projections from the
+<a href=#121 id=121 data-nosnippet>121</a>	/// Common URI-scheme table.
+<a href=#122 id=122 data-nosnippet>122</a>	</span><span class="attr">#[value(name = <span class="string">"URISchemeRegistry"</span>)]
+<a href=#123 id=123 data-nosnippet>123</a>	</span>URISchemeRegistry,
+<a href=#124 id=124 data-nosnippet>124</a>
+<a href=#125 id=125 data-nosnippet>125</a>	<span class="doccomment">/// Emit the Rust and TypeScript terminal registry projections from the
+<a href=#126 id=126 data-nosnippet>126</a>	/// Common terminal table.
+<a href=#127 id=127 data-nosnippet>127</a>	</span><span class="attr">#[value(name = <span class="string">"TerminalRegistry"</span>)]
+<a href=#128 id=128 data-nosnippet>128</a>	</span>TerminalRegistry,
+<a href=#129 id=129 data-nosnippet>129</a>
+<a href=#130 id=130 data-nosnippet>130</a>	<span class="doccomment">/// Emit the Rust wire converters and TypeScript upstream converters from
+<a href=#131 id=131 data-nosnippet>131</a>	/// the Common value-type conversion table.
+<a href=#132 id=132 data-nosnippet>132</a>	</span><span class="attr">#[value(name = <span class="string">"ValueConverters"</span>)]
+<a href=#133 id=133 data-nosnippet>133</a>	</span>ValueConverters,
 <a href=#134 id=134 data-nosnippet>134</a>
-<a href=#135 id=135 data-nosnippet>135</a><span class="kw">use </span>clap::ValueEnum;
+<a href=#135 id=135 data-nosnippet>135</a>	<span class="doccomment">/// Emit the Rust and TypeScript per-object ownership projections from the
+<a href=#136 id=136 data-nosnippet>136</a>	/// Common object-ownership table.
+<a href=#137 id=137 data-nosnippet>137</a>	</span><span class="attr">#[value(name = <span class="string">"ObjectOwnership"</span>)]
+<a href=#138 id=138 data-nosnippet>138</a>	</span>ObjectOwnership,
+<a href=#139 id=139 data-nosnippet>139</a>
+<a href=#140 id=140 data-nosnippet>140</a>	<span class="doccomment">/// Emit the TypeScript path-layout projection from the Common path-layout
+<a href=#141 id=141 data-nosnippet>141</a>	/// table.
+<a href=#142 id=142 data-nosnippet>142</a>	</span><span class="attr">#[value(name = <span class="string">"PathLayout"</span>)]
+<a href=#143 id=143 data-nosnippet>143</a>	</span>PathLayout,
+<a href=#144 id=144 data-nosnippet>144</a>
+<a href=#145 id=145 data-nosnippet>145</a>	<span class="doccomment">/// Emit the TypeScript environment-descriptor projection from the Mountain
+<a href=#146 id=146 data-nosnippet>146</a>	/// descriptor schema and the Common path layout.
+<a href=#147 id=147 data-nosnippet>147</a>	</span><span class="attr">#[value(name = <span class="string">"EnvironmentDescriptor"</span>)]
+<a href=#148 id=148 data-nosnippet>148</a>	</span>EnvironmentDescriptor,
+<a href=#149 id=149 data-nosnippet>149</a>}
+<a href=#150 id=150 data-nosnippet>150</a>
+<a href=#151 id=151 data-nosnippet>151</a><span class="kw">use </span>clap::ValueEnum;
 </code></pre></div></section></main></body></html>

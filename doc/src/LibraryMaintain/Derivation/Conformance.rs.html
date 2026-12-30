@@ -273,7 +273,7 @@
 <a href=#273 id=273 data-nosnippet>273</a><span class="kw">fn </span>Digest_Rows(Root:<span class="kw-2">&amp;</span>Path) -&gt; Vec&lt;DigestRow&gt; {
 <a href=#274 id=274 data-nosnippet>274</a>	Inputs
 <a href=#275 id=275 data-nosnippet>275</a>		.iter()
-<a href=#276 id=276 data-nosnippet>276</a>		.map(|Declared| <span class="kw">crate</span>::Provenance::Digest::Input(Root, Declared))
+<a href=#276 id=276 data-nosnippet>276</a>		.map(|Declared| ::Generator::Provenance::Digest::Input(Root, Declared))
 <a href=#277 id=277 data-nosnippet>277</a>		.collect()
 <a href=#278 id=278 data-nosnippet>278</a>}
 <a href=#279 id=279 data-nosnippet>279</a>

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Artefact","Clock","Metadata","Receipt","ReceiptSchema","Reconciliation","Schema"]};

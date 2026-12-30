@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Family_Model","Field_Model","Item_Kind","Item_Model","Mountain_Item","Project","Ts_Shape","Variant_Model"]};

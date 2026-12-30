@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Fn","Open","Publish","Read","Replace","Write"],"struct":["Type"]};

@@ -16,7 +16,7 @@
 <a href=#16 id=16 data-nosnippet>16</a>/// `Channel::Reach`; refuse when none does, else render the wiring note into
 <a href=#17 id=17 data-nosnippet>17</a>/// `Target/Substitute/Wire.rs` and digest it.
 <a href=#18 id=18 data-nosnippet>18</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>Fn(Context:<span class="kw-2">&amp;</span>Context) -&gt; <span class="prelude-ty">Result</span>&lt;Outcome, String&gt; {
-<a href=#19 id=19 data-nosnippet>19</a>	<span class="kw">let </span>Channels = <span class="macro">M!</span>((<span class="kw">crate</span>::Build::Contract::Fact::Read::Fn(
+<a href=#19 id=19 data-nosnippet>19</a>	<span class="kw">let </span>Channels = <span class="macro">M!</span>((::Generator::Fact::Read::Fn(
 <a href=#20 id=20 data-nosnippet>20</a>		<span class="kw-2">&amp;</span>Context.Knowledge,
 <a href=#21 id=21 data-nosnippet>21</a>
 <a href=#22 id=22 data-nosnippet>22</a>		<span class="string">"channels"</span>,
@@ -24,7 +24,7 @@
 <a href=#24 id=24 data-nosnippet>24</a>		Store::Contract::Channel::Read,
 <a href=#25 id=25 data-nosnippet>25</a>	)) |&gt; Context(<span class="string">"wire refused: channels unreadable"</span>))<span class="question-mark">?</span>;
 <a href=#26 id=26 data-nosnippet>26</a>
-<a href=#27 id=27 data-nosnippet>27</a>	<span class="kw">let </span>Services = <span class="macro">M!</span>((<span class="kw">crate</span>::Build::Contract::Fact::Read::Fn(
+<a href=#27 id=27 data-nosnippet>27</a>	<span class="kw">let </span>Services = <span class="macro">M!</span>((::Generator::Fact::Read::Fn(
 <a href=#28 id=28 data-nosnippet>28</a>		<span class="kw-2">&amp;</span>Context.Knowledge,
 <a href=#29 id=29 data-nosnippet>29</a>
 <a href=#30 id=30 data-nosnippet>30</a>		<span class="string">"services"</span>,
@@ -68,7 +68,7 @@
 <a href=#68 id=68 data-nosnippet>68</a>				.map(|Each| Each.Side == <span class="string">"node"</span>)
 <a href=#69 id=69 data-nosnippet>69</a>				.unwrap_or(<span class="bool-val">false</span>);
 <a href=#70 id=70 data-nosnippet>70</a>
-<a href=#71 id=71 data-nosnippet>71</a>			<span class="kw">let </span>Consumers = <span class="kw">crate</span>::Build::Contract::Fact::Read::Fn(
+<a href=#71 id=71 data-nosnippet>71</a>			<span class="kw">let </span>Consumers = ::Generator::Fact::Read::Fn(
 <a href=#72 id=72 data-nosnippet>72</a>				<span class="kw-2">&amp;</span>Context.Knowledge,
 <a href=#73 id=73 data-nosnippet>73</a>				<span class="string">"consumers"</span>,
 <a href=#74 id=74 data-nosnippet>74</a>				Store::Projection::Consumer::Read,
@@ -120,69 +120,56 @@
 <a href=#120 id=120 data-nosnippet>120</a>
 <a href=#121 id=121 data-nosnippet>121</a>	<span class="kw">let </span>At = Context.Root.join(<span class="string">"Target/Substitute/Wire.rs"</span>);
 <a href=#122 id=122 data-nosnippet>122</a>
-<a href=#123 id=123 data-nosnippet>123</a>	<span class="kw">match </span>At.parent() {
-<a href=#124 id=124 data-nosnippet>124</a>		<span class="prelude-val">Some</span>(Parent) =&gt; {
-<a href=#125 id=125 data-nosnippet>125</a>			std::fs::create_dir_all(Parent).map_err(|Cause| {
-<a href=#126 id=126 data-nosnippet>126</a>				<span class="macro">format!</span>(
-<a href=#127 id=127 data-nosnippet>127</a>					<span class="string">"wire refused: cannot create `{}`: {Cause}"</span>,
-<a href=#128 id=128 data-nosnippet>128</a>					Parent.display()
-<a href=#129 id=129 data-nosnippet>129</a>				)
-<a href=#130 id=130 data-nosnippet>130</a>			})<span class="question-mark">?</span>;
-<a href=#131 id=131 data-nosnippet>131</a>		},
-<a href=#132 id=132 data-nosnippet>132</a>
-<a href=#133 id=133 data-nosnippet>133</a>		<span class="prelude-val">None </span>=&gt; {},
-<a href=#134 id=134 data-nosnippet>134</a>	}
+<a href=#123 id=123 data-nosnippet>123</a>	Hosted::File::WriteChanged::Fn(<span class="kw-2">&amp;</span>At, <span class="kw-2">&amp;</span>Text).map_err(|Cause| {
+<a href=#124 id=124 data-nosnippet>124</a>		<span class="macro">format!</span>(<span class="string">"wire refused: cannot write `{}`: {Cause}"</span>, At.display())
+<a href=#125 id=125 data-nosnippet>125</a>	})<span class="question-mark">?</span>;
+<a href=#126 id=126 data-nosnippet>126</a>
+<a href=#127 id=127 data-nosnippet>127</a>	<span class="kw">let </span>Digest = Projective::File::Digest_Of::Fn(<span class="kw-2">&amp;</span>Text);
+<a href=#128 id=128 data-nosnippet>128</a>
+<a href=#129 id=129 data-nosnippet>129</a>	<span class="prelude-val">Ok</span>(Outcome {
+<a href=#130 id=130 data-nosnippet>130</a>		Command:String::from(Command),
+<a href=#131 id=131 data-nosnippet>131</a>
+<a href=#132 id=132 data-nosnippet>132</a>		Digest,
+<a href=#133 id=133 data-nosnippet>133</a>
+<a href=#134 id=134 data-nosnippet>134</a>		Gate:String::from(Gate),
 <a href=#135 id=135 data-nosnippet>135</a>
-<a href=#136 id=136 data-nosnippet>136</a>	std::fs::write(<span class="kw-2">&amp;</span>At, <span class="kw-2">&amp;</span>Text).map_err(|Cause| {
-<a href=#137 id=137 data-nosnippet>137</a>		<span class="macro">format!</span>(<span class="string">"wire refused: cannot write `{}`: {Cause}"</span>, At.display())
-<a href=#138 id=138 data-nosnippet>138</a>	})<span class="question-mark">?</span>;
+<a href=#136 id=136 data-nosnippet>136</a>		Receipt:String::new(),
+<a href=#137 id=137 data-nosnippet>137</a>	})
+<a href=#138 id=138 data-nosnippet>138</a>}
 <a href=#139 id=139 data-nosnippet>139</a>
-<a href=#140 id=140 data-nosnippet>140</a>	<span class="kw">let </span>Digest = Projective::File::Digest_Of::Fn(<span class="kw-2">&amp;</span>Text);
+<a href=#140 id=140 data-nosnippet>140</a><span class="kw">use </span>std::path::PathBuf;
 <a href=#141 id=141 data-nosnippet>141</a>
-<a href=#142 id=142 data-nosnippet>142</a>	<span class="prelude-val">Ok</span>(Outcome {
-<a href=#143 id=143 data-nosnippet>143</a>		Command:String::from(Command),
+<a href=#142 id=142 data-nosnippet>142</a><span class="kw">use </span>bbtree::unsync::BBTreeMap;
+<a href=#143 id=143 data-nosnippet>143</a><span class="kw">use </span>quote::quote;
 <a href=#144 id=144 data-nosnippet>144</a>
-<a href=#145 id=145 data-nosnippet>145</a>		Digest,
-<a href=#146 id=146 data-nosnippet>146</a>
-<a href=#147 id=147 data-nosnippet>147</a>		Gate:String::from(Gate),
-<a href=#148 id=148 data-nosnippet>148</a>
-<a href=#149 id=149 data-nosnippet>149</a>		Receipt:String::new(),
-<a href=#150 id=150 data-nosnippet>150</a>	})
-<a href=#151 id=151 data-nosnippet>151</a>}
-<a href=#152 id=152 data-nosnippet>152</a>
-<a href=#153 id=153 data-nosnippet>153</a><span class="kw">use </span>std::path::PathBuf;
-<a href=#154 id=154 data-nosnippet>154</a>
-<a href=#155 id=155 data-nosnippet>155</a><span class="kw">use </span>bbtree::unsync::BBTreeMap;
-<a href=#156 id=156 data-nosnippet>156</a><span class="kw">use </span>quote::quote;
-<a href=#157 id=157 data-nosnippet>157</a>
-<a href=#158 id=158 data-nosnippet>158</a><span class="kw">use </span><span class="kw">crate</span>::Build::Driver::{
-<a href=#159 id=159 data-nosnippet>159</a>	Procedure::{Handler::Type <span class="kw">as </span>Handler, Outcome::Struct <span class="kw">as </span>Outcome},
-<a href=#160 id=160 data-nosnippet>160</a>	Substitute::{
-<a href=#161 id=161 data-nosnippet>161</a>		Contract::{
-<a href=#162 id=162 data-nosnippet>162</a>			Context::Struct <span class="kw">as </span>Context,
-<a href=#163 id=163 data-nosnippet>163</a>			Modifiers::Const <span class="kw">as </span>Modifiers,
-<a href=#164 id=164 data-nosnippet>164</a>			Producer::Const <span class="kw">as </span>Producer,
-<a href=#165 id=165 data-nosnippet>165</a>		},
-<a href=#166 id=166 data-nosnippet>166</a>		Hook::{
-<a href=#167 id=167 data-nosnippet>167</a>			Contract::Fn <span class="kw">as </span>Contract,
-<a href=#168 id=168 data-nosnippet>168</a>			Lower::Fn <span class="kw">as </span>Lower,
-<a href=#169 id=169 data-nosnippet>169</a>			Resolve::Fn <span class="kw">as </span>Resolve,
-<a href=#170 id=170 data-nosnippet>170</a>			Settle::Fn <span class="kw">as </span>Settle,
-<a href=#171 id=171 data-nosnippet>171</a>			Verify::Fn <span class="kw">as </span>Verify,
-<a href=#172 id=172 data-nosnippet>172</a>		},
-<a href=#173 id=173 data-nosnippet>173</a>		Pipeline::{
-<a href=#174 id=174 data-nosnippet>174</a>			CLI::Fn <span class="kw">as </span>CLI,
-<a href=#175 id=175 data-nosnippet>175</a>			Handler_For::Fn <span class="kw">as </span>Handler_For,
-<a href=#176 id=176 data-nosnippet>176</a>			Run::Fn <span class="kw">as </span>Run,
-<a href=#177 id=177 data-nosnippet>177</a>		},
-<a href=#178 id=178 data-nosnippet>178</a>		Render::{
-<a href=#179 id=179 data-nosnippet>179</a>			Ident::Fn <span class="kw">as </span>Ident,
-<a href=#180 id=180 data-nosnippet>180</a>			Member_Name::Fn <span class="kw">as </span>Member_Name,
-<a href=#181 id=181 data-nosnippet>181</a>			Rust_Type::Fn <span class="kw">as </span>Rust_Type,
-<a href=#182 id=182 data-nosnippet>182</a>			Visible::Fn <span class="kw">as </span>Visible,
-<a href=#183 id=183 data-nosnippet>183</a>			Write_Contract::Fn <span class="kw">as </span>Write_Contract,
-<a href=#184 id=184 data-nosnippet>184</a>		},
-<a href=#185 id=185 data-nosnippet>185</a>	},
-<a href=#186 id=186 data-nosnippet>186</a>};
-<a href=#187 id=187 data-nosnippet>187</a><span class="kw">use </span><span class="self">self</span>::Fn <span class="kw">as </span>Wire;
+<a href=#145 id=145 data-nosnippet>145</a><span class="kw">use </span><span class="kw">crate</span>::Build::Driver::{
+<a href=#146 id=146 data-nosnippet>146</a>	Procedure::{Handler::Type <span class="kw">as </span>Handler, Outcome::Struct <span class="kw">as </span>Outcome},
+<a href=#147 id=147 data-nosnippet>147</a>	Substitute::{
+<a href=#148 id=148 data-nosnippet>148</a>		Contract::{
+<a href=#149 id=149 data-nosnippet>149</a>			Context::Struct <span class="kw">as </span>Context,
+<a href=#150 id=150 data-nosnippet>150</a>			Modifiers::Const <span class="kw">as </span>Modifiers,
+<a href=#151 id=151 data-nosnippet>151</a>			Producer::Const <span class="kw">as </span>Producer,
+<a href=#152 id=152 data-nosnippet>152</a>		},
+<a href=#153 id=153 data-nosnippet>153</a>		Hook::{
+<a href=#154 id=154 data-nosnippet>154</a>			Contract::Fn <span class="kw">as </span>Contract,
+<a href=#155 id=155 data-nosnippet>155</a>			Lower::Fn <span class="kw">as </span>Lower,
+<a href=#156 id=156 data-nosnippet>156</a>			Resolve::Fn <span class="kw">as </span>Resolve,
+<a href=#157 id=157 data-nosnippet>157</a>			Settle::Fn <span class="kw">as </span>Settle,
+<a href=#158 id=158 data-nosnippet>158</a>			Verify::Fn <span class="kw">as </span>Verify,
+<a href=#159 id=159 data-nosnippet>159</a>		},
+<a href=#160 id=160 data-nosnippet>160</a>		Pipeline::{
+<a href=#161 id=161 data-nosnippet>161</a>			CLI::Fn <span class="kw">as </span>CLI,
+<a href=#162 id=162 data-nosnippet>162</a>			Handler_For::Fn <span class="kw">as </span>Handler_For,
+<a href=#163 id=163 data-nosnippet>163</a>			Run::Fn <span class="kw">as </span>Run,
+<a href=#164 id=164 data-nosnippet>164</a>		},
+<a href=#165 id=165 data-nosnippet>165</a>		Render::{
+<a href=#166 id=166 data-nosnippet>166</a>			Ident::Fn <span class="kw">as </span>Ident,
+<a href=#167 id=167 data-nosnippet>167</a>			Member_Name::Fn <span class="kw">as </span>Member_Name,
+<a href=#168 id=168 data-nosnippet>168</a>			Rust_Type::Fn <span class="kw">as </span>Rust_Type,
+<a href=#169 id=169 data-nosnippet>169</a>			Visible::Fn <span class="kw">as </span>Visible,
+<a href=#170 id=170 data-nosnippet>170</a>			Write_Contract::Fn <span class="kw">as </span>Write_Contract,
+<a href=#171 id=171 data-nosnippet>171</a>		},
+<a href=#172 id=172 data-nosnippet>172</a>	},
+<a href=#173 id=173 data-nosnippet>173</a>};
+<a href=#174 id=174 data-nosnippet>174</a><span class="kw">use </span><span class="self">self</span>::Fn <span class="kw">as </span>Wire;
 </code></pre></div></section></main></body></html>

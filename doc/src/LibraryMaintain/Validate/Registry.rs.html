@@ -67,22 +67,24 @@
 <a href=#67 id=67 data-nosnippet>67</a>	<span class="kw">crate</span>::Tools::TauriPatchBoundary::Check(<span class="kw-2">&amp;</span>Options.Root_Path())
 <a href=#68 id=68 data-nosnippet>68</a>}
 <a href=#69 id=69 data-nosnippet>69</a>
-<a href=#70 id=70 data-nosnippet>70</a><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>Tool_Build_Config(Options:<span class="kw-2">&amp;</span>Options::Struct) -&gt; Report::Report {
-<a href=#71 id=71 data-nosnippet>71</a>	<span class="kw">crate</span>::Tools::BuildConfig::Check(<span class="kw-2">&amp;</span>Options.Root_Path())
-<a href=#72 id=72 data-nosnippet>72</a>}
-<a href=#73 id=73 data-nosnippet>73</a>
-<a href=#74 id=74 data-nosnippet>74</a><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>Tool_NLS(Options:<span class="kw-2">&amp;</span>Options::Struct) -&gt; Report::Report {
-<a href=#75 id=75 data-nosnippet>75</a>	<span class="kw">crate</span>::Tools::NLS::Check(<span class="kw-2">&amp;</span>Options.Root_Path())
-<a href=#76 id=76 data-nosnippet>76</a>}
-<a href=#77 id=77 data-nosnippet>77</a>
-<a href=#78 id=78 data-nosnippet>78</a><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>Tool_Coverage_Matrix(Options:<span class="kw-2">&amp;</span>Options::Struct) -&gt; Report::Report {
-<a href=#79 id=79 data-nosnippet>79</a>	<span class="kw">crate</span>::Tools::CoverageMatrix::Check(<span class="kw-2">&amp;</span>Options.Root_Path())
-<a href=#80 id=80 data-nosnippet>80</a>}
-<a href=#81 id=81 data-nosnippet>81</a>
-<a href=#82 id=82 data-nosnippet>82</a><span class="doccomment">/// Look one validator up by its `--Only` name.
-<a href=#83 id=83 data-nosnippet>83</a></span><span class="kw">pub fn </span>Find(Name:<span class="kw-2">&amp;</span>str) -&gt; <span class="prelude-ty">Option</span>&lt;Checker&gt; {
-<a href=#84 id=84 data-nosnippet>84</a>	All().into_iter().find(|Each| Each.Name == Name)
-<a href=#85 id=85 data-nosnippet>85</a>}
-<a href=#86 id=86 data-nosnippet>86</a>
-<a href=#87 id=87 data-nosnippet>87</a><span class="kw">use </span><span class="kw">crate</span>::Validate::{Options, Report};
+<a href=#70 id=70 data-nosnippet>70</a><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>Tool_Build_Configuration(
+<a href=#71 id=71 data-nosnippet>71</a>	Options:<span class="kw-2">&amp;</span>Options::Struct,
+<a href=#72 id=72 data-nosnippet>72</a>) -&gt; Report::Report {
+<a href=#73 id=73 data-nosnippet>73</a>	<span class="kw">crate</span>::Tools::BuildConfig::Check(<span class="kw-2">&amp;</span>Options.Root_Path())
+<a href=#74 id=74 data-nosnippet>74</a>}
+<a href=#75 id=75 data-nosnippet>75</a>
+<a href=#76 id=76 data-nosnippet>76</a><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>Tool_NLS(Options:<span class="kw-2">&amp;</span>Options::Struct) -&gt; Report::Report {
+<a href=#77 id=77 data-nosnippet>77</a>	<span class="kw">crate</span>::Tools::NLS::Check(<span class="kw-2">&amp;</span>Options.Root_Path())
+<a href=#78 id=78 data-nosnippet>78</a>}
+<a href=#79 id=79 data-nosnippet>79</a>
+<a href=#80 id=80 data-nosnippet>80</a><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>Tool_Coverage_Matrix(Options:<span class="kw-2">&amp;</span>Options::Struct) -&gt; Report::Report {
+<a href=#81 id=81 data-nosnippet>81</a>	<span class="kw">crate</span>::Tools::CoverageMatrix::Check(<span class="kw-2">&amp;</span>Options.Root_Path())
+<a href=#82 id=82 data-nosnippet>82</a>}
+<a href=#83 id=83 data-nosnippet>83</a>
+<a href=#84 id=84 data-nosnippet>84</a><span class="doccomment">/// Look one validator up by its `--Only` name.
+<a href=#85 id=85 data-nosnippet>85</a></span><span class="kw">pub fn </span>Find(Name:<span class="kw-2">&amp;</span>str) -&gt; <span class="prelude-ty">Option</span>&lt;Checker&gt; {
+<a href=#86 id=86 data-nosnippet>86</a>	All().into_iter().find(|Each| Each.Name == Name)
+<a href=#87 id=87 data-nosnippet>87</a>}
+<a href=#88 id=88 data-nosnippet>88</a>
+<a href=#89 id=89 data-nosnippet>89</a><span class="kw">use </span><span class="kw">crate</span>::Validate::{Options, Report};
 </code></pre></div></section></main></body></html>

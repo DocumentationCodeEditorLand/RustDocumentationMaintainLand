@@ -138,10 +138,10 @@
 <a href=#138 id=138 data-nosnippet>138</a>	}
 <a href=#139 id=139 data-nosnippet>139</a>
 <a href=#140 id=140 data-nosnippet>140</a>	<span class="comment">// --- Registry keys ------------------------------------------------------
-<a href=#141 id=141 data-nosnippet>141</a>	</span><span class="kw">let </span><span class="kw-2">mut </span>IdCounts:BTreeMap&lt;<span class="kw-2">&amp;</span>str, usize&gt; = BTreeMap::new();
+<a href=#141 id=141 data-nosnippet>141</a>	</span><span class="kw">let </span><span class="kw-2">mut </span>IDCounts:BTreeMap&lt;<span class="kw-2">&amp;</span>str, usize&gt; = BTreeMap::new();
 <a href=#142 id=142 data-nosnippet>142</a>
 <a href=#143 id=143 data-nosnippet>143</a>	<span class="kw">for </span>Row <span class="kw">in </span><span class="kw-2">&amp;</span>Source.Features {
-<a href=#144 id=144 data-nosnippet>144</a>		<span class="kw-2">*</span>IdCounts.entry(Row.ID.as_str()).or_insert(<span class="number">0</span>) += <span class="number">1</span>;
+<a href=#144 id=144 data-nosnippet>144</a>		<span class="kw-2">*</span>IDCounts.entry(Row.ID.as_str()).or_insert(<span class="number">0</span>) += <span class="number">1</span>;
 <a href=#145 id=145 data-nosnippet>145</a>	}
 <a href=#146 id=146 data-nosnippet>146</a>
 <a href=#147 id=147 data-nosnippet>147</a>	<span class="kw">let </span>FeatureKeys:Vec&lt;String&gt; = Source
@@ -149,7 +149,7 @@
 <a href=#149 id=149 data-nosnippet>149</a>		.iter()
 <a href=#150 id=150 data-nosnippet>150</a>		.map(|Row| {
 <a href=#151 id=151 data-nosnippet>151</a>			<span class="kw">let </span>Duplicated =
-<a href=#152 id=152 data-nosnippet>152</a>				IdCounts.get(Row.ID.as_str()).copied().unwrap_or(<span class="number">0</span>) &gt; <span class="number">1</span>;
+<a href=#152 id=152 data-nosnippet>152</a>				IDCounts.get(Row.ID.as_str()).copied().unwrap_or(<span class="number">0</span>) &gt; <span class="number">1</span>;
 <a href=#153 id=153 data-nosnippet>153</a>
 <a href=#154 id=154 data-nosnippet>154</a>			Facts::Feature_Key(<span class="kw-2">&amp;</span>Row.Owner, <span class="kw-2">&amp;</span>Row.ID, Duplicated)
 <a href=#155 id=155 data-nosnippet>155</a>		})

@@ -6,21 +6,22 @@
 <a href=#6 id=6 data-nosnippet>6</a>//!   module declares no spawn site of its own (mechanism: `Run` calls
 <a href=#7 id=7 data-nosnippet>7</a>//!   `Runtime::Command::Run::Fn` only).
 <a href=#8 id=8 data-nosnippet>8</a>//! - Refuses a hidden suite: `Run` invokes the crate's own `cargo test` or
-<a href=#9 id=9 data-nosnippet>9</a>//!   `cargo check`, never a list of tests this crate maintains (mechanism:
-<a href=#10 id=10 data-nosnippet>10</a>//!   fixed argument list).
-<a href=#11 id=11 data-nosnippet>11</a>//! - Refuses a silent pass: a non-zero exit is reported and the verb fails
-<a href=#12 id=12 data-nosnippet>12</a>//!   (mechanism: `Result` in `Run`).
-<a href=#13 id=13 data-nosnippet>13</a>//!
-<a href=#14 id=14 data-nosnippet>14</a>//! ## Limits
-<a href=#15 id=15 data-nosnippet>15</a>//!
-<a href=#16 id=16 data-nosnippet>16</a>//! - Nothing at this level: declaration file; `Run` owns the cargo wrapper and
-<a href=#17 id=17 data-nosnippet>17</a>//!   `Telemetry` owns the forbidden-symbol scan over built output.
-<a href=#18 id=18 data-nosnippet>18</a>//!
-<a href=#19 id=19 data-nosnippet>19</a>//! Schema index: this file declares its children and holds no definition.
-<a href=#20 id=20 data-nosnippet>20</a>
-<a href=#21 id=21 data-nosnippet>21</a></span><span class="kw">pub mod </span>Run;
-<a href=#22 id=22 data-nosnippet>22</a>
-<a href=#23 id=23 data-nosnippet>23</a><span class="kw">pub mod </span>Scenario;
-<a href=#24 id=24 data-nosnippet>24</a>
-<a href=#25 id=25 data-nosnippet>25</a><span class="kw">pub mod </span>Telemetry;
+<a href=#9 id=9 data-nosnippet>9</a>//!   `cargo check` (or the installed `carnage test` / `carnage check`
+<a href=#10 id=10 data-nosnippet>10</a>//!   accelerator), never a list of tests this crate maintains (mechanism: fixed
+<a href=#11 id=11 data-nosnippet>11</a>//!   argument list).
+<a href=#12 id=12 data-nosnippet>12</a>//! - Refuses a silent pass: a non-zero exit is reported and the verb fails
+<a href=#13 id=13 data-nosnippet>13</a>//!   (mechanism: `Result` in `Run`).
+<a href=#14 id=14 data-nosnippet>14</a>//!
+<a href=#15 id=15 data-nosnippet>15</a>//! ## Limits
+<a href=#16 id=16 data-nosnippet>16</a>//!
+<a href=#17 id=17 data-nosnippet>17</a>//! - Nothing at this level: declaration file; `Run` owns the cargo/Carnage
+<a href=#18 id=18 data-nosnippet>18</a>//!   wrapper and `Telemetry` owns the forbidden-symbol scan over built output.
+<a href=#19 id=19 data-nosnippet>19</a>//!
+<a href=#20 id=20 data-nosnippet>20</a>//! Schema index: this file declares its children and holds no definition.
+<a href=#21 id=21 data-nosnippet>21</a>
+<a href=#22 id=22 data-nosnippet>22</a></span><span class="kw">pub mod </span>Run;
+<a href=#23 id=23 data-nosnippet>23</a>
+<a href=#24 id=24 data-nosnippet>24</a><span class="kw">pub mod </span>Scenario;
+<a href=#25 id=25 data-nosnippet>25</a>
+<a href=#26 id=26 data-nosnippet>26</a><span class="kw">pub mod </span>Telemetry;
 </code></pre></div></section></main></body></html>

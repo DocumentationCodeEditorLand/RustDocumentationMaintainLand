@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Key_Of"],"struct":["Domain","Input","Output"]};

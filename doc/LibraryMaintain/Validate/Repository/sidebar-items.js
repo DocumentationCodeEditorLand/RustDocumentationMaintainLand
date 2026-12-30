@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Default_Ignore_Dirs","Diff_Sets","Exists","Human_Bytes","Is_Directory","Is_File","Line_At","List_Directory","Read_JSON","Read_Text","Relative_To","Resolve","SHA256_File","Sample","To_Posix","Walk","Write_JSON"],"struct":["Diff","Walk_Options"]};
+window.SIDEBAR_ITEMS = {"fn":["Default_Ignore_Directories","Diff_Sets","Exists","Human_Bytes","Is_Directory","Is_File","Line_At","List_Directory","Read_JSON","Read_Text","Relative_To","Resolve","SHA256_File","Sample","To_Posix","Walk","Write_JSON"],"struct":["Diff","Walk_Options"]};

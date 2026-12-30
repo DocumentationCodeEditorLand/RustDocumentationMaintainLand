@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Add","Is_Identifier","Normalize","Resolve_Direct","Resolve_Format","Resolve_Method_Expr","Resolve_Prefix"]};

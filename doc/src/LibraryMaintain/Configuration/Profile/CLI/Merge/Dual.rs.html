@@ -37,7 +37,7 @@
 <a href=#37 id=37 data-nosnippet>37</a>	<span class="comment">// Layer 2: merge the shell environment, when it was asked for.
 <a href=#38 id=38 data-nosnippet>38</a>	</span><span class="kw">match </span>MergeEnvironment {
 <a href=#39 id=39 data-nosnippet>39</a>		<span class="bool-val">true </span>=&gt; {
-<a href=#40 id=40 data-nosnippet>40</a>			<span class="kw">for </span>(Key, Value) <span class="kw">in </span>std::env::vars() {
+<a href=#40 id=40 data-nosnippet>40</a>			<span class="kw">for </span>(Key, Value) <span class="kw">in </span>Hosted::Environment::Read::Vars() {
 <a href=#41 id=41 data-nosnippet>41</a>				<span class="kw">match </span>Relevant(<span class="kw-2">&amp;</span>Key) {
 <a href=#42 id=42 data-nosnippet>42</a>					<span class="bool-val">true </span>=&gt; {
 <a href=#43 id=43 data-nosnippet>43</a>						Environment.insert(Key, Value);
@@ -72,9 +72,7 @@
 <a href=#72 id=72 data-nosnippet>72</a>
 <a href=#73 id=73 data-nosnippet>73</a><span class="kw">use </span>std::collections::HashMap;
 <a href=#74 id=74 data-nosnippet>74</a>
-<a href=#75 id=75 data-nosnippet>75</a><span class="kw">use crate</span>::{
-<a href=#76 id=76 data-nosnippet>76</a>	Configuration,
-<a href=#77 id=77 data-nosnippet>77</a>	Configuration::Profile::Struct <span class="kw">as </span>Profile,
-<a href=#78 id=78 data-nosnippet>78</a>	Runtime::Error::{Enum, Result::Type},
-<a href=#79 id=79 data-nosnippet>79</a>};
+<a href=#75 id=75 data-nosnippet>75</a><span class="kw">use </span>::Generator::Runtime::Error::{Enum, Result::Type};
+<a href=#76 id=76 data-nosnippet>76</a>
+<a href=#77 id=77 data-nosnippet>77</a><span class="kw">use crate</span>::{Configuration, Configuration::Profile::Struct <span class="kw">as </span>Profile};
 </code></pre></div></section></main></body></html>

@@ -4,46 +4,43 @@
 <a href=#4 id=4 data-nosnippet>4</a>//!
 <a href=#5 id=5 data-nosnippet>5</a>//! - Declares the Maintain-owned `Hosted::Derivation::Domain` adapters:
 <a href=#6 id=6 data-nosnippet>6</a>//!   `FactKeys`, `KnowledgeDCE`, `ServiceGraph`, `RestFacts`, `Conformance`,
-<a href=#7 id=7 data-nosnippet>7</a>//!   `DTO`, `ReactorDescriptors` and `TestBuild`, plus the `Catalog` of every
-<a href=#8 id=8 data-nosnippet>8</a>//!   domain registered with the shared engine.
-<a href=#9 id=9 data-nosnippet>9</a>//! - Every adapter is a thin typed contract over the single domain
-<a href=#10 id=10 data-nosnippet>10</a>//!   implementation (`Derive::FactKeys::Compute`, `KnowledgeDCE::Run`,
-<a href=#11 id=11 data-nosnippet>11</a>//!   `ServiceGraph::Derive`); no adapter re-implements parsing, joining or
-<a href=#12 id=12 data-nosnippet>12</a>//!   rendering.
-<a href=#13 id=13 data-nosnippet>13</a>//! - `MUST` keep `Derive` pure and writes in `Artifacts`; `Machine::Emit` owns
-<a href=#14 id=14 data-nosnippet>14</a>//!   the write-if-changed step.
-<a href=#15 id=15 data-nosnippet>15</a>//! - `Catalog::All()` is the one registry validators and generators iterate;
-<a href=#16 id=16 data-nosnippet>16</a>//!   adding a new derivation means adding its adapter and one catalog row.
-<a href=#17 id=17 data-nosnippet>17</a>//! - `Session` (behind the `Reactor` Cargo feature) is the single-owner
-<a href=#18 id=18 data-nosnippet>18</a>//!   completion session over the shared catalog machine: typed Derive/Emit/
-<a href=#19 id=19 data-nosnippet>19</a>//!   Check requests, single-flight per `(Kind, ID, Root)`, bounded in-flight
-<a href=#20 id=20 data-nosnippet>20</a>//!   permits, total timeout, cancellation, stale-generation rejection, bounded
-<a href=#21 id=21 data-nosnippet>21</a>//!   outcome ledger and `Latest&lt;Arc&lt;Snapshot&gt;&gt;` observation.
-<a href=#22 id=22 data-nosnippet>22</a>//!
-<a href=#23 id=23 data-nosnippet>23</a>//! ## Limits
-<a href=#24 id=24 data-nosnippet>24</a>//!
-<a href=#25 id=25 data-nosnippet>25</a>//! - Domains owned by other modules register themselves through their own
-<a href=#26 id=26 data-nosnippet>26</a>//!   adapter type; this file never owns their parsing or policy.
-<a href=#27 id=27 data-nosnippet>27</a>//! - The generic engine lives below Elements in `Hosted::Derivation`.
-<a href=#28 id=28 data-nosnippet>28</a>
-<a href=#29 id=29 data-nosnippet>29</a></span><span class="kw">pub mod </span>Catalog;
-<a href=#30 id=30 data-nosnippet>30</a>
-<a href=#31 id=31 data-nosnippet>31</a><span class="kw">pub mod </span>Conformance;
-<a href=#32 id=32 data-nosnippet>32</a>
-<a href=#33 id=33 data-nosnippet>33</a><span class="kw">pub mod </span>DTO;
-<a href=#34 id=34 data-nosnippet>34</a>
-<a href=#35 id=35 data-nosnippet>35</a><span class="kw">pub mod </span>FactKeys;
-<a href=#36 id=36 data-nosnippet>36</a>
-<a href=#37 id=37 data-nosnippet>37</a><span class="kw">pub mod </span>KnowledgeDCE;
-<a href=#38 id=38 data-nosnippet>38</a>
-<a href=#39 id=39 data-nosnippet>39</a><span class="kw">pub mod </span>ReactorDescriptors;
-<a href=#40 id=40 data-nosnippet>40</a>
-<a href=#41 id=41 data-nosnippet>41</a><span class="kw">pub mod </span>RestFacts;
+<a href=#7 id=7 data-nosnippet>7</a>//!   `ReactorDescriptors` and `TestBuild`, plus the `Catalog` of every domain
+<a href=#8 id=8 data-nosnippet>8</a>//!   registered with the shared engine. The `Maintain.Codegen.DTO` domain lives
+<a href=#9 id=9 data-nosnippet>9</a>//!   in the lower `Codegen` crate's `Derivation::DTO`.
+<a href=#10 id=10 data-nosnippet>10</a>//! - Every adapter is a thin typed contract over the single domain
+<a href=#11 id=11 data-nosnippet>11</a>//!   implementation (`Derive::FactKeys::Compute`, `KnowledgeDCE::Run`,
+<a href=#12 id=12 data-nosnippet>12</a>//!   `ServiceGraph::Derive`); no adapter re-implements parsing, joining or
+<a href=#13 id=13 data-nosnippet>13</a>//!   rendering.
+<a href=#14 id=14 data-nosnippet>14</a>//! - `MUST` keep `Derive` pure and writes in `Artifacts`; `Machine::Emit` owns
+<a href=#15 id=15 data-nosnippet>15</a>//!   the write-if-changed step.
+<a href=#16 id=16 data-nosnippet>16</a>//! - `Catalog::All()` is the one registry validators and generators iterate;
+<a href=#17 id=17 data-nosnippet>17</a>//!   adding a new derivation means adding its adapter and one catalog row.
+<a href=#18 id=18 data-nosnippet>18</a>//! - `Session` (behind the `Reactor` Cargo feature) is the single-owner
+<a href=#19 id=19 data-nosnippet>19</a>//!   completion session over the shared catalog machine: typed Derive/Emit/
+<a href=#20 id=20 data-nosnippet>20</a>//!   Check requests, single-flight per `(Kind, ID, Root)`, bounded in-flight
+<a href=#21 id=21 data-nosnippet>21</a>//!   permits, total timeout, cancellation, stale-generation rejection, bounded
+<a href=#22 id=22 data-nosnippet>22</a>//!   outcome ledger and `Latest&lt;Arc&lt;Snapshot&gt;&gt;` observation.
+<a href=#23 id=23 data-nosnippet>23</a>//!
+<a href=#24 id=24 data-nosnippet>24</a>//! ## Limits
+<a href=#25 id=25 data-nosnippet>25</a>//!
+<a href=#26 id=26 data-nosnippet>26</a>//! - Domains owned by other modules register themselves through their own
+<a href=#27 id=27 data-nosnippet>27</a>//!   adapter type; this file never owns their parsing or policy.
+<a href=#28 id=28 data-nosnippet>28</a>//! - The generic engine lives below Elements in `Hosted::Derivation`.
+<a href=#29 id=29 data-nosnippet>29</a>
+<a href=#30 id=30 data-nosnippet>30</a></span><span class="kw">pub mod </span>Catalog;
+<a href=#31 id=31 data-nosnippet>31</a>
+<a href=#32 id=32 data-nosnippet>32</a><span class="kw">pub mod </span>Conformance;
+<a href=#33 id=33 data-nosnippet>33</a>
+<a href=#34 id=34 data-nosnippet>34</a><span class="kw">pub mod </span>KnowledgeDCE;
+<a href=#35 id=35 data-nosnippet>35</a>
+<a href=#36 id=36 data-nosnippet>36</a><span class="kw">pub mod </span>ReactorDescriptors;
+<a href=#37 id=37 data-nosnippet>37</a>
+<a href=#38 id=38 data-nosnippet>38</a><span class="kw">pub mod </span>RestFacts;
+<a href=#39 id=39 data-nosnippet>39</a>
+<a href=#40 id=40 data-nosnippet>40</a><span class="attr">#[cfg(feature = <span class="string">"Reactor"</span>)]
+<a href=#41 id=41 data-nosnippet>41</a></span><span class="kw">pub mod </span>Session;
 <a href=#42 id=42 data-nosnippet>42</a>
-<a href=#43 id=43 data-nosnippet>43</a><span class="attr">#[cfg(feature = <span class="string">"Reactor"</span>)]
-<a href=#44 id=44 data-nosnippet>44</a></span><span class="kw">pub mod </span>Session;
-<a href=#45 id=45 data-nosnippet>45</a>
-<a href=#46 id=46 data-nosnippet>46</a><span class="kw">pub mod </span>ServiceGraph;
-<a href=#47 id=47 data-nosnippet>47</a>
-<a href=#48 id=48 data-nosnippet>48</a><span class="kw">pub mod </span>TestBuild;
+<a href=#43 id=43 data-nosnippet>43</a><span class="kw">pub mod </span>ServiceGraph;
+<a href=#44 id=44 data-nosnippet>44</a>
+<a href=#45 id=45 data-nosnippet>45</a><span class="kw">pub mod </span>TestBuild;
 </code></pre></div></section></main></body></html>

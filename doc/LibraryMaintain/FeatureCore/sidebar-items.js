@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Contract","Derive","Graph","Model","Registry","Render","Resolve","Validate"]};
+window.SIDEBAR_ITEMS = {"mod":["Contract","Derive","Graph","Render","Resolve","Validate"]};

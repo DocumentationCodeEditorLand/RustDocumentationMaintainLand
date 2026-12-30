@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Allow","Classification","Family","Family_Manifest","Mapped","Outputs","Pending"]};

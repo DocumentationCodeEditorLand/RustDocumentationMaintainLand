@@ -13,12 +13,12 @@
 <a href=#13 id=13 data-nosnippet>13</a>/// Print every Division/Operation address in the Composite catalogue.
 <a href=#14 id=14 data-nosnippet>14</a></span><span class="kw">pub fn </span>Fn() -&gt; Type&lt;()&gt; {
 <a href=#15 id=15 data-nosnippet>15</a>	Composite::Vocabulary::Catalogue::Validate::Fn()
-<a href=#16 id=16 data-nosnippet>16</a>		.map_err(<span class="kw">crate</span>::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
+<a href=#16 id=16 data-nosnippet>16</a>		.map_err(::Generator::Runtime::Error::Enum::Refused)<span class="question-mark">?</span>;
 <a href=#17 id=17 data-nosnippet>17</a>
 <a href=#18 id=18 data-nosnippet>18</a>	<span class="kw">let </span>Addresses =
 <a href=#19 id=19 data-nosnippet>19</a>		Composite::Vocabulary::Catalogue::Lookup::All_Addresses::Fn();
 <a href=#20 id=20 data-nosnippet>20</a>
-<a href=#21 id=21 data-nosnippet>21</a>	<span class="kw">crate</span>::Runtime::Report::Line::Fn(
+<a href=#21 id=21 data-nosnippet>21</a>	::Runtime::Report::Line::Fn(
 <a href=#22 id=22 data-nosnippet>22</a>		Evidential::Record::Word::Enum::Enum::Kind,
 <a href=#23 id=23 data-nosnippet>23</a>		<span class="kw-2">&amp;</span>[
 <a href=#24 id=24 data-nosnippet>24</a>			<span class="string">"Catalogue"</span>,
@@ -27,14 +27,14 @@
 <a href=#27 id=27 data-nosnippet>27</a>	);
 <a href=#28 id=28 data-nosnippet>28</a>
 <a href=#29 id=29 data-nosnippet>29</a>	<span class="kw">for </span>Each <span class="kw">in </span>Composite::Vocabulary::Catalogue::Division::Enum::All() {
-<a href=#30 id=30 data-nosnippet>30</a>		<span class="kw">crate</span>::Runtime::Report::Line::Fn(
+<a href=#30 id=30 data-nosnippet>30</a>		::Runtime::Report::Line::Fn(
 <a href=#31 id=31 data-nosnippet>31</a>			Evidential::Record::Word::Enum::Enum::Note,
 <a href=#32 id=32 data-nosnippet>32</a>			<span class="kw-2">&amp;</span>[Each.Number(), Each.Name(), <span class="kw-2">&amp;</span>Each.Operations().len().to_string()],
 <a href=#33 id=33 data-nosnippet>33</a>		);
 <a href=#34 id=34 data-nosnippet>34</a>	}
 <a href=#35 id=35 data-nosnippet>35</a>
 <a href=#36 id=36 data-nosnippet>36</a>	<span class="kw">for </span>Each <span class="kw">in </span><span class="kw-2">&amp;</span>Addresses {
-<a href=#37 id=37 data-nosnippet>37</a>		<span class="kw">crate</span>::Runtime::Report::Line::Fn(
+<a href=#37 id=37 data-nosnippet>37</a>		::Runtime::Report::Line::Fn(
 <a href=#38 id=38 data-nosnippet>38</a>			Evidential::Record::Word::Enum::Enum::Note,
 <a href=#39 id=39 data-nosnippet>39</a>			<span class="kw-2">&amp;</span>[Each],
 <a href=#40 id=40 data-nosnippet>40</a>		);
@@ -43,5 +43,5 @@
 <a href=#43 id=43 data-nosnippet>43</a>	<span class="prelude-val">Ok</span>(())
 <a href=#44 id=44 data-nosnippet>44</a>}
 <a href=#45 id=45 data-nosnippet>45</a>
-<a href=#46 id=46 data-nosnippet>46</a><span class="kw">use </span><span class="kw">crate</span>::Runtime::Error::Result::Type;
+<a href=#46 id=46 data-nosnippet>46</a><span class="kw">use </span>::Generator::Runtime::Error::Result::Type;
 </code></pre></div></section></main></body></html>
