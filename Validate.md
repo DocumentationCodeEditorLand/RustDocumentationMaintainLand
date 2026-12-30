@@ -198,7 +198,7 @@ when a validator row is added or removed.
 | `session-scope`         | Module-level mutable maps in bridge/relay paths are registered session state or ratcheted legacy rows                                                                                                                                                                                                                                 |
 | `execution-spawn`       | Raw spawn, runtime, pool and process construction live in `Hosted::Execution`, not per-Element sites                                                                                                                                                                                                                                  |
 | `reload-lifecycle`      | Reload and restart flows use the ordered lifecycle owner phases                                                                                                                                                                                                                                                                       |
-| `bbtree-adoption`       | First-party stateful/derived collections use bbtree BBTreeMap/BBTreeSet; std BTreeMap/BTreeSet/HashMap/HashSet are rejected with documented exceptions only, and generated-code templates must emit bbtree maps                                                                                                                                                                              |
+| `bbtree-adoption`       | First-party stateful/derived collections use bbtree BBTreeMap/BBTreeSet; std BTreeMap/BTreeSet/HashMap/HashSet are rejected with documented exceptions only, and generated-code templates and generated Rust outputs must emit bbtree maps                                                                                                                                                                              |
 
 The `golden` validator and `Validate --Update` were removed; `provenance` owns
 output digests and headers and `ownership` owns unowned generated artifacts.
@@ -215,7 +215,10 @@ prose stay allowed. String/raw-string literals in non-test first-party source
 are scanned for generated-code templates that inject std map types (for
 example `std::collections::BTreeMap` or `BTreeMap<`/`BTreeMap::`); a justified
 `Template_Exception` covers non-template literals such as the `schemars`
-schema annotation in `Policy/Registry.rs`. There is no legacy ratchet:
+schema annotation in `Policy/Registry.rs`. Generated Rust outputs under
+`Element/**/Generated/**` and `.config/land/generated/**` are also scanned;
+stale artifacts fail `no-generated-std-map` until regenerated from their
+bbtree-emitting template (`Generated_Exceptions` is empty). There is no legacy ratchet:
 task-471 migrated the remaining Elements and the baseline is zero; a
 deliberate non-fit std collection needs a justified `Exception` row in the
 validator source. Verification is deferred
