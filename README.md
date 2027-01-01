@@ -1,4 +1,4 @@
-# [Maintain][Maintain] 💪🏻 - Rust documentation
+# [`Maintain`][Maintain] 💪🏻 - Rust documentation
 
 The generated `rustdoc` tree for the [`Maintain`][Maintain] 💪🏻 Element of
 [Land][Land] 🏞️, published as its API reference.
