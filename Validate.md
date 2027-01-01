@@ -1,4 +1,4 @@
-# `Maintain Validate` — the Rust static validation harness
+# `Maintain Validate` - the Rust static validation harness
 
 `Script/Validate/**` (ten Node validators, their hand-written TOML reader, regex
 extractors, property tests and ratchet baseline) has been replaced by one
@@ -93,31 +93,31 @@ Root `package.json` scripts now call the Rust verb:
 
 `Element/Maintain/Configuration/Source/Validate.rs` declares the shared harness:
 
-- `Validate::Report::Report` — `{ Name, Results }`; `Report::New`,
+- `Validate::Report::Report` - `{ Name, Results }`; `Report::New`,
   `.Check(Check, Condition, Detail)`, `.Error`, `.Warn`, `.Info`, `.Pass`,
   `.Extend`, `.Counts`, `.Ok(Strict)`, `.To_JSON(Strict)`,
   `.Print(JSON, Quiet, Strict)`. `Level::{Error, Warning, Info, Pass}`.
-- `Validate::Options::Struct` — the shared option bag; `Root_Path()` resolves
+- `Validate::Options::Struct` - the shared option bag; `Root_Path()` resolves
   the Land root through `Runtime::Root::Fn::Fn`, `Only_Names()` splits `--Only`.
-- `Validate::Registry::{Checker, All, Find}` — the static view over the one
+- `Validate::Registry::{Checker, All, Find}` - the static view over the one
   validator table, `crate::Registry::Validators()`. A checker is
   `{ Name: &'static str, Run: fn(&Options::Struct) -> Report }`, projected from
   the registry row that owns name, description and runner. Add a validator once
   to `Registry::Validators()` and the CLI, the aggregated run and the tests all
   see it.
-- `Validate::Run(&Options)` — runs the selected checkers in registry order,
+- `Validate::Run(&Options)` - runs the selected checkers in registry order,
   prefixes each row with `[<validator>]`, reports unknown `--Only` names as
   errors and isolates a panicking validator as
   `[<validator>] validator crashed`.
-- `Validate::Command::Fn(...)` — the `Maintain Validate` handler wired from
+- `Validate::Command::Fn(...)` - the `Maintain Validate` handler wired from
   `CLI::Verb::Enum::Validate` and `CLI::Run::Contract::Dispatch::Fn` (those two
   files are owned by the CLI migration agent; the arm calls
   `crate::Validate::Command::Fn`).
-- `Validate::Repository` — read-only helpers: lossy UTF-8 read with BOM strip,
+- `Validate::Repository` - read-only helpers: lossy UTF-8 read with BOM strip,
   strict JSON, SHA-256 through `Hosted::Digest::File::Fn`, name-sorted walk,
   diff/sample/line/byte formatting and the deterministic tab-indented
   `Write_Json` used only by `--UpdateBaseline`.
-- `Validate::Parse` — real parsers, no regex/text extraction of AST data: `toml`
+- `Validate::Parse` - real parsers, no regex/text extraction of AST data: `toml`
   crate for TOML, `serde_json` for JSON, `syn::parse_file` for Rust
   (descriptors, presets, icon keys, define tables, generated handler lists, key
   arrays, language match arms, runtime call sites, Tauri plugin paths, the fact
@@ -127,7 +127,7 @@ Root `package.json` scripts now call the Rust verb:
   ChannelRouteTier, `ResolveDefines` and astro define blocks), plus the
   byte-length-preserving `Strip_Comments`, `Mask_Strings` and `Astro_Masked`
   lexical helpers.
-- `Validate::Derivation` — typed derivation facade: `Provider` (`Facts`,
+- `Validate::Derivation` - typed derivation facade: `Provider` (`Facts`,
   `Certificate`, `Profile_Matrix`) returns `Fact_Inventory`,
   `Certificate_Report`, `Matrix_Report`.
   `Derivations::Run_With(Options, Option<&dyn Provider>)` consumes a typed
@@ -272,18 +272,18 @@ Current owning regeneration commands (run in the authorized verification
 phase, then refresh provenance with `Maintain Provenance` /
 `Maintain Provenance --Check`):
 
-- `cargo run -q -p Maintain -- Codegen DTO` — Contract.rs, DTO `.d.ts`
+- `cargo run -q -p Maintain -- Codegen DTO` - Contract.rs, DTO `.d.ts`
   headers and the DTO Certificate.json.
-- `cargo run -q -p Maintain -- Tools TauriSurface Generate` — Tauri
+- `cargo run -q -p Maintain -- Tools TauriSurface Generate` - Tauri
   Certificate.json.
 - `cargo run -q -p Maintain -- Ownership` then
-  `Maintain Ownership --AcceptSizeBaseline` — Ownership.toml and settled sizes.
-- `cargo run -q -p Maintain -- Codegen Tier` — Wind Tier.ts.
-- `cargo run -q -p Maintain -- Codegen Surface` — Mountain
+  `Maintain Ownership --AcceptSizeBaseline` - Ownership.toml and settled sizes.
+- `cargo run -q -p Maintain -- Codegen Tier` - Wind Tier.ts.
+- `cargo run -q -p Maintain -- Codegen Surface` - Mountain
   Override/Surface/Surfaces.rs.
-- `cargo run -q -p Maintain -- Codegen Services` — Common ServiceRegistry.rs
+- `cargo run -q -p Maintain -- Codegen Services` - Common ServiceRegistry.rs
   and Sky Bridge Services.Registry.ts/Services.Table.ts.
-- `cargo run -q -p Maintain -- Codegen Transport` — Mountain
+- `cargo run -q -p Maintain -- Codegen Transport` - Mountain
   Configuration/Generated/Transport/Manifest.rs.
 
 ## Shared-framework rules
@@ -480,7 +480,7 @@ The harness extends the existing Rust owners instead of creating parallel
 validation shards:
 
 - `Derive::Define::Extract::Fn` (syn) is reused for `Build::Define::Table` by
-  `defines`, `knowledge-dce` and `derivations` — no second Rust define
+  `defines`, `knowledge-dce` and `derivations` - no second Rust define
   extractor.
 - `Hosted::Digest::File::Fn`, `Hosted::Digest::Bytes::Fn`, `Runtime::Root`,
   `Syntactic::TypeScript::Parse::File` (the one OXC boundary),
