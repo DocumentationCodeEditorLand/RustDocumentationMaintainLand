@@ -21,7 +21,8 @@ Exit codes: `0` pass; `1` hard error (or any warning with `--Strict`); `2` bad
 flags (clap). `--JSON` prints `{ name, ok, strict, counts, results }`. Flags are
 PascalCase on the `Validate` verb (`--Only`, `--Strict`, `--JSON`, `--Quiet`,
 `--UpdateBaseline`, `--Dir`, `--MaxTotalBytes`, `--MaxFileBytes`, `--Require`,
-`--Production`, `--Changed`, `--Affected`, `--Owner`, `--Generator`, `--Shard`, `--Plan`).
+`--Production`, `--Changed`, `--Affected`, `--Owner`, `--Generator`, `--Shard`,
+`--Plan`).
 
 ## Change-impact selection
 
@@ -54,16 +55,16 @@ registry:
 - a validator expands to every matrix row that declares it; a ledger `Gate` that
   names a registered validator selects that validator and a named gate selects
   the gate;
-- `--Shard <names>` selects the checks mapped to `Store::Shard` knowledge
-  shards (the closed `Foundation`, `Contract`, `Interface`, `Inventory`,
-  `Lifecycle`, `Projection`, `Workflow`, `Runtime`, `Flow`, `Build`,
-  `Knowledge`, `Upstream` and `Derived` shards); `Validate::Shard` reuses the
-  single `Store::Shard` taxonomy and the existing declared inputs and paths, so
-  a changed file under `Substrate/Store/Source/<Domain>/...`, a
-  `Target/Knowledge.redb#<Section>` selector or a ledger entry touching a shard
-  expands to every validator, gate and matrix row whose declared inputs map to
-  that shard. `Plan.Shards` lists the selected shards in `Store::Shard::All`
-  order, the full plan lists every shard and an unchanged plan lists none;
+- `--Shard <names>` selects the checks mapped to `Store::Shard` knowledge shards
+  (the closed `Foundation`, `Contract`, `Interface`, `Inventory`, `Lifecycle`,
+  `Projection`, `Workflow`, `Runtime`, `Flow`, `Build`, `Knowledge`, `Upstream`
+  and `Derived` shards); `Validate::Shard` reuses the single `Store::Shard`
+  taxonomy and the existing declared inputs and paths, so a changed file under
+  `Substrate/Store/Source/<Domain>/...`, a `Target/Knowledge.redb#<Section>`
+  selector or a ledger entry touching a shard expands to every validator, gate
+  and matrix row whose declared inputs map to that shard. `Plan.Shards` lists
+  the selected shards in `Store::Shard::All` order, the full plan lists every
+  shard and an unchanged plan lists none;
 - any changed file with no matrix row, generator, ledger, scenario or declared
   input mapping selects the complete matrix and is listed under `unmapped`; the
   fallback is explicit and never guesses that an unmapped file is unaffected.
@@ -164,7 +165,7 @@ when a validator row is added or removed.
 | `shared-framework`      | Shared-framework hard rules and ratchet baselines (see below)                                                                                                                                                                                                                                                                         |
 | `bundle-dce`            | Bundle DCE decisions agree with their owners                                                                                                                                                                                                                                                                                          |
 | `derivations`           | Derivation catalog metadata, generation ledger, certificates and profile/feature matrix                                                                                                                                                                                                                                               |
-| `provenance`            | Generated-artifact provenance manifest digests are fresh; declared generated outputs (including directory outputs, JSON certificates and TOML metadata) carry no stale source/module paths or template markers (findings include the owning ledger row's exact regeneration command)                                                                                                                                                                                                                                                                              |
+| `provenance`            | Generated-artifact provenance manifest digests are fresh; declared generated outputs (including directory outputs, JSON certificates and TOML metadata) carry no stale source/module paths or template markers (findings include the owning ledger row's exact regeneration command)                                                  |
 | `tauri-surface`         | Tauri command/ACL/CSP/MIME surface and per-profile capabilities                                                                                                                                                                                                                                                                       |
 | `tauri-scripts`         | Embedded Tauri runtime scripts parse and carry no unresolved placeholders                                                                                                                                                                                                                                                             |
 | `tauri-global-api`      | Tauri global API stays lazy                                                                                                                                                                                                                                                                                                           |
@@ -198,7 +199,7 @@ when a validator row is added or removed.
 | `session-scope`         | Module-level mutable maps in bridge/relay paths are registered session state or ratcheted legacy rows                                                                                                                                                                                                                                 |
 | `execution-spawn`       | Raw spawn, runtime, pool and process construction live in `Hosted::Execution`, not per-Element sites                                                                                                                                                                                                                                  |
 | `reload-lifecycle`      | Reload and restart flows use the ordered lifecycle owner phases                                                                                                                                                                                                                                                                       |
-| `bbtree-adoption`       | First-party stateful/derived collections use bbtree BBTreeMap/BBTreeSet; std BTreeMap/BTreeSet/HashMap/HashSet are rejected with documented exceptions only, and generated-code templates and generated Rust outputs must emit bbtree maps                                                                                                                                                                              |
+| `bbtree-adoption`       | First-party stateful/derived collections use bbtree BBTreeMap/BBTreeSet; std BTreeMap/BTreeSet/HashMap/HashSet are rejected with documented exceptions only, and generated-code templates and generated Rust outputs must emit bbtree maps                                                                                            |
 
 The `golden` validator and `Validate --Update` were removed; `provenance` owns
 output digests and headers and `ownership` owns unowned generated artifacts.
@@ -212,68 +213,71 @@ output digests and headers and `ownership` owns unowned generated artifacts.
 string/char/raw-string literals, so external/upstream type-name mappings,
 `#[schemars(with = "...")]` schema annotations, validator token tables and doc
 prose stay allowed. String/raw-string literals in non-test first-party source
-are scanned for generated-code templates that inject std map types (for
-example `std::collections::BTreeMap` or `BTreeMap<`/`BTreeMap::`); a justified
-`Template_Exception` covers non-template literals such as the `schemars`
-schema annotation in `Policy/Registry.rs`. Generated Rust outputs under
+are scanned for generated-code templates that inject std map types (for example
+`std::collections::BTreeMap` or `BTreeMap<`/`BTreeMap::`); a justified
+`Template_Exception` covers non-template literals such as the `schemars` schema
+annotation in `Policy/Registry.rs`. Generated Rust outputs under
 `Element/**/Generated/**` and `.config/land/generated/**` are also scanned;
 stale artifacts fail `no-generated-std-map` until regenerated from their
-bbtree-emitting template (`Generated_Exceptions` is empty). There is no legacy ratchet:
-task-471 migrated the remaining Elements and the baseline is zero; a
+bbtree-emitting template (`Generated_Exceptions` is empty). There is no legacy
+ratchet: task-471 migrated the remaining Elements and the baseline is zero; a
 deliberate non-fit std collection needs a justified `Exception` row in the
-validator source. Verification is deferred
-under the current build hold (`Maintain Validate --Only bbtree-adoption`, the
-`bbtree_adoption` unit tests in `Maintain Test --Validate`, `Maintain Gate`).
+validator source. Verification is deferred under the current build hold
+(`Maintain Validate --Only bbtree-adoption`, the `bbtree_adoption` unit tests in
+`Maintain Test --Validate`, `Maintain Gate`).
 
 ### Generated artifact marker and path guidance
 
 The `provenance` validator also scans declared generated outputs from the
 generator ledger: code, Markdown, protocol files, npm configuration (`.npmrc`),
 JSON certificates, TOML metadata and declared output directories walked
-recursively. It reports stale
-first-party source/module paths (`generated-stale-path`) and stale markers
-(`generated-stale-marker`): std map names in comments/strings (code tokens stay
-with `bbtree-adoption`) and retired crate/module paths such as
-`Maintain::Codegen::`, `Codegen::Generator::Surface::Policy::` and
+recursively. It reports stale first-party source/module paths
+(`generated-stale-path`) and stale markers (`generated-stale-marker`): std map
+names in comments/strings (code tokens stay with `bbtree-adoption`) and retired
+crate/module paths such as `Maintain::Codegen::`,
+`Codegen::Generator::Surface::Policy::` and
 `Codegen::Generator::Services::Record::Manifest`. Marker scanning applies to
 every scanned text output, including JSON certificates and TOML metadata. Path
-scanning covers file, module and directory references, including brace selectors on an existing base
-path, and treats an extensionless module reference as current when the path or
-its `.rs`/`.ts`/`.tsx` sibling exists. Each finding names the owning producer,
-ledger row ID and exact regeneration command; `Generated_Scan::Regen_Commands`
-returns the distinct non-empty commands in finding order and `Regen_Summary`
-joins them for the single `Info` row `Run` emits when generated findings remain.
-Generated artifacts are never hand-edited. Build-output `Target` paths,
-placeholders, globs and non-file ledger selectors (including `#` section outputs)
-are skipped; non-declared
-generated files are not scanned (they belong to other owners and fixtures).
-Negative controls in `Element/Maintain/Test/Validate.rs` cover stale
-file/module paths, declared directory outputs, Markdown, JSON certificates,
-TOML metadata, protocol and `.npmrc` outputs, std map markers in Markdown,
-JSON and TOML outputs, retired crate/module markers in JSON, TOML, protocol, `.npmrc`,
-`.css`/`.yaml`/`.yml` and `.d.ts` outputs, fresh `.rs`/`.ts`/`.tsx` sibling resolution, fresh brace selectors, current
-crate/module markers, fresh RunSwitch/BuildVariable/BuildFallback/BuildTarget/RunArgument/RunFallback/RunVariable/DocumentationCore/MaintainDeclaration split roots, std-map word-boundary controls, ignored non-declared artifacts, duplicate path-token
-dedup, embedded-prefix boundary and `?`/`[` glob controls, lowercase `target`
-and parent (`..`) path controls, skipped `Target`/`target`/`.git`
-subdirectories and non-scannable files under declared output directories, `.css`/`.html`/`.yaml`/`.yml`
-and `.tsx` text extensions and declared `Target` output roots (ignored);
-`Generated_Scan::Regen_Commands` deduplicates non-empty commands in finding
-order and skips empty commands (clean fixtures and a pure finding-order control
-assert this), while `Regen_Clause` falls back to producer/row guidance for an
-empty command. Generated outputs with std-map code tokens leave those tokens to
-`bbtree-adoption` while retired module markers are still reported here.
-Generator-ledger and validator/gate/matrix metadata paths are checked by
+scanning covers file, module and directory references, including brace selectors
+on an existing base path, and treats an extensionless module reference as
+current when the path or its `.rs`/`.ts`/`.tsx` sibling exists. Each finding
+names the owning producer, ledger row ID and exact regeneration command;
+`Generated_Scan::Regen_Commands` returns the distinct non-empty commands in
+finding order and `Regen_Summary` joins them for the single `Info` row `Run`
+emits when generated findings remain. Generated artifacts are never hand-edited.
+Build-output `Target` paths, placeholders, globs and non-file ledger selectors
+(including `#` section outputs) are skipped; non-declared generated files are
+not scanned (they belong to other owners and fixtures). Negative controls in
+`Element/Maintain/Test/Validate.rs` cover stale file/module paths, declared
+directory outputs, Markdown, JSON certificates, TOML metadata, protocol and
+`.npmrc` outputs, std map markers in Markdown, JSON and TOML outputs, retired
+crate/module markers in JSON, TOML, protocol, `.npmrc`, `.css`/`.yaml`/`.yml`
+and `.d.ts` outputs, fresh `.rs`/`.ts`/`.tsx` sibling resolution, fresh brace
+selectors, current crate/module markers, fresh
+RunSwitch/BuildVariable/BuildFallback/BuildTarget/RunArgument/RunFallback/RunVariable/DocumentationCore/MaintainDeclaration
+split roots, std-map word-boundary controls, ignored non-declared artifacts,
+duplicate path-token dedup, embedded-prefix boundary and `?`/`[` glob controls,
+lowercase `target` and parent (`..`) path controls, skipped
+`Target`/`target`/`.git` subdirectories and non-scannable files under declared
+output directories, `.css`/`.html`/`.yaml`/`.yml` and `.tsx` text extensions and
+declared `Target` output roots (ignored); `Generated_Scan::Regen_Commands`
+deduplicates non-empty commands in finding order and skips empty commands (clean
+fixtures and a pure finding-order control assert this), while `Regen_Clause`
+falls back to producer/row guidance for an empty command. Generated outputs with
+std-map code tokens leave those tokens to `bbtree-adoption` while retired module
+markers are still reported here. Generator-ledger and validator/gate/matrix
+metadata paths are checked by
 `registry_metadata_paths_exist_and_have_no_retired_split_roots`, and cross-owner
 change-impact prefixes by
 `cross_owner_prefixes_exist_cover_verification_leaves_and_reject_retired_split_roots`
 (both anchored under `contract.provenance`).
 
-Current owning regeneration commands (run in the authorized verification
-phase, then refresh provenance with `Maintain Provenance` /
+Current owning regeneration commands (run in the authorized verification phase,
+then refresh provenance with `Maintain Provenance` /
 `Maintain Provenance --Check`):
 
-- `cargo run -q -p Maintain -- Codegen DTO` - Contract.rs, DTO `.d.ts`
-  headers and the DTO Certificate.json.
+- `cargo run -q -p Maintain -- Codegen DTO` - Contract.rs, DTO `.d.ts` headers
+  and the DTO Certificate.json.
 - `cargo run -q -p Maintain -- Tools TauriSurface Generate` - Tauri
   Certificate.json.
 - `cargo run -q -p Maintain -- Ownership` then
@@ -281,8 +285,8 @@ phase, then refresh provenance with `Maintain Provenance` /
 - `cargo run -q -p Maintain -- Codegen Tier` - Wind Tier.ts.
 - `cargo run -q -p Maintain -- Codegen Surface` - Mountain
   Override/Surface/Surfaces.rs.
-- `cargo run -q -p Maintain -- Codegen Services` - Common ServiceRegistry.rs
-  and Sky Bridge Services.Registry.ts/Services.Table.ts.
+- `cargo run -q -p Maintain -- Codegen Services` - Common ServiceRegistry.rs and
+  Sky Bridge Services.Registry.ts/Services.Table.ts.
 - `cargo run -q -p Maintain -- Codegen Transport` - Mountain
   Configuration/Generated/Transport/Manifest.rs.
 
