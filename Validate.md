@@ -283,8 +283,8 @@ then refresh provenance with `Maintain Provenance` /
 - `cargo run -q -p Maintain -- Ownership` then
   `Maintain Ownership --AcceptSizeBaseline` - Ownership.toml and settled sizes.
 - `cargo run -q -p Maintain -- Codegen Tier` - Wind Tier.ts.
-- `cargo run -q -p Maintain -- Codegen Surface` - Mountain
-  Override/Surface/Surfaces.rs.
+- `cargo run -q -p Maintain -- Codegen LanguageFeatureSurface` - Mountain
+  Configuration/Generated/Surface/ILanguageFeaturesService.rs.
 - `cargo run -q -p Maintain -- Codegen Services` - Common ServiceRegistry.rs and
   Sky Bridge Services.Registry.ts/Services.Table.ts.
 - `cargo run -q -p Maintain -- Codegen Transport` - Mountain
