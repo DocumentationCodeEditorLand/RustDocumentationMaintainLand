@@ -3,18 +3,15 @@
 `Script/Validate/**` (ten Node validators, their hand-written TOML reader, regex
 extractors, property tests and ratchet baseline) has been replaced by one
 reusable Rust framework under `Element/Maintain/Configuration/Source/Validate/`.
-There is no Node validation shard left; `Script/Validate/` is removed.
 
 ## Commands
 
 ```powershell
-cargo run -q -p Maintain -- Validate                       # hard errors fail; tracked debt is a warning
+cargo run -q -p Maintain -- Validate                       # hard errors fail; warnings stay warnings unless --Strict
 cargo run -q -p Maintain -- Validate --Strict              # warnings fail too
-cargo run -q -p Maintain -- Validate --Only derivations,defines --JSON
-cargo run -q -p Maintain -- Validate --Only shared-framework --JSON
-cargo run -q -p Maintain -- Validate --Only shared-framework --UpdateBaseline
+cargo run -q -p Maintain -- Validate --Only dto-contracts,runtime-ts --JSON
 cargo run -q -p Maintain -- Validate --Only bundle-dce --Dir Element/Sky/Target/Static --MaxTotalBytes 5242880 --Require --Production
-cargo test -q -p Maintain --test Validate                  # extractor/property/TOML/helper and synthetic-fixture negative tests
+cargo test -q -p Maintain --test Validate                  # extractor, parser, selection, proactor and synthetic-fixture validator tests
 ```
 
 Exit codes: `0` pass; `1` hard error (or any warning with `--Strict`); `2` bad
@@ -22,572 +19,130 @@ flags (clap). `--JSON` prints `{ name, ok, strict, counts, results }`. Flags are
 PascalCase on the `Validate` verb (`--Only`, `--Strict`, `--JSON`, `--Quiet`,
 `--UpdateBaseline`, `--Dir`, `--MaxTotalBytes`, `--MaxFileBytes`, `--Require`,
 `--Production`, `--Changed`, `--Affected`, `--Owner`, `--Generator`, `--Shard`,
-`--Plan`).
+`--Plan`). No retained validator writes a ratchet baseline; the generic
+`--UpdateBaseline` path stays sequential and bypasses reuse.
 
 ## Change-impact selection
 
-`Validate --Changed`, `--Affected <paths>`, `--Owner <names>` and
-`--Generator <ids>` select only the checks impacted by a change set during
-iteration; the plain `Validate` run remains the full matrix for checkpoints. The
+`Validate --Changed`, `--Affected <paths>`, `--Owner <names>`, `--Generator <ids>`
+and `--Shard <names>` select only the checks impacted by a change set. The
 selector (`Validate::Select`) reads the existing metadata and adds no second
 registry:
 
-- a changed file that matches a `VerificationMatrix::Registry::Rows` row
-  `Source` (or the module directory of a `*.rs` source), a unit/vitest anchor,
-  an evidence path or a built-in scenario definition selects that row's
-  structural gates, unit/vitest tests, packaged probes and negative controls;
-- a changed file that matches a `Registry::Generators`, `Registry::Derivations`
-  or `Registry::Other_Artifacts` `Source`, `Inputs` (paths, directories, globs)
-  or `Outputs` selects that generator/ledger row, its `Gate`, and ledger rows
-  that consume its outputs;
-- explicit validator/gate input declarations (`Registry::Validators`,
-  `Registry::Derivation_Gates`, `VerificationMatrix::Registry::Gate_Inputs`)
-  declare `File` (path, directory or glob), `Owner` (`Registry::Owners` name)
-  and `Digest` (ledger input/output selector, `path#Section`) inputs. A changed
-  file or explicit `--Owner` that matches a declared input selects that
-  validator or gate directly; a selected generator/ledger row matches
-  declarations by its `Source`, `Inputs`, `Outputs`, owner and selectors, so a
-  broad generator change narrows to the validators and gates that declare its
-  inputs instead of falling back to the full matrix. `Maintain Validate`
-  (`verification-matrix`) refuses a validator, derivation gate or named gate
-  with no declared inputs, an unregistered owner, an unknown digest selector or
-  an unreferenced named-gate declaration;
-- a validator expands to every matrix row that declares it; a ledger `Gate` that
-  names a registered validator selects that validator and a named gate selects
-  the gate;
-- `--Shard <names>` selects the checks mapped to `Store::Shard` knowledge shards
-  (the closed `Foundation`, `Contract`, `Interface`, `Inventory`, `Lifecycle`,
-  `Projection`, `Workflow`, `Runtime`, `Flow`, `Build`, `Knowledge`, `Upstream`
-  and `Derived` shards); `Validate::Shard` reuses the single `Store::Shard`
-  taxonomy and the existing declared inputs and paths, so a changed file under
-  `Substrate/Store/Source/<Domain>/...`, a `Target/Knowledge.redb#<Section>`
-  selector or a ledger entry touching a shard expands to every validator, gate
-  and matrix row whose declared inputs map to that shard. `Plan.Shards` lists
-  the selected shards in `Store::Shard::All` order, the full plan lists every
-  shard and an unchanged plan lists none;
-- any changed file with no matrix row, generator, ledger, scenario or declared
-  input mapping selects the complete matrix and is listed under `unmapped`; the
-  fallback is explicit and never guesses that an unmapped file is unaffected.
+- a changed file matching a `VerificationMatrix::Registry::Rows` row `Source`,
+  unit/vitest anchor, evidence path or scenario selects that row's structural
+  gates, tests, probes and negative controls;
+- a changed file matching a `GeneratorRegistry` generator/derivation/artifact
+  `Source`, `Inputs` or `Outputs` selects that entry, its `Gate` (named gate or
+  validator), and validators/gates whose declared inputs match;
+- declared validator and gate inputs come from `Registry::Validators::Fn` (row
+  `Inputs`) and `Validate::Shard` groups them by the canonical Store shard;
+- unmapped files fall back to the full matrix, and every selected check carries
+  a reason in JSON/text output.
 
-`--Changed` reads `git status --porcelain --untracked-files=all` in the Land
-root and every nested `.gitmodules` submodule (read-only). The plan is
-deterministic and every selected check carries its reasons: text mode prints
-`SELECT` lines before the validator report, and `--JSON` adds a `selection` key
-(`Land.ImpactSelection/1`) to the existing report object. `--Plan` prints the
-plan (or the full matrix plan when no selection filter is given) and runs no
-validator. `--Only` still intersects the selected validators and keeps unknown
-names so they are reported as before. Selected validators run in-process; the
-selected unit/vitest anchors, scenarios and packaged probes are reported with
-their reasons and run through their existing owners (`cargo test`, vitest,
-`Maintain Test --Scenario <id>`), so iteration can run only the impacted subset
-while checkpoints run the full `Validate` and full test matrix.
+## Framework
 
-Root `package.json` scripts now call the Rust verb:
+- `Validate::Run` runs selected `Registry::All` validators in registry order,
+  prefixes each result with `[<validator>]`, reports unknown `--Only` names and
+  isolates panicking validators. Independent validators run concurrently on the
+  Maintain pool through `Runtime::Pool::Ordered::Fn::Fn` with settled outcomes
+  folded in registry order; pool workers inherit full/release bypass scope.
+- `Validate::Incremental` caches passing reports in `Hosted::Stage::Cache` by
+  declared input/owner/generator/configuration digests; failures and update
+  runs are never cached.
+- `Validate::Select` / `Validate::Impact` / `Validate::Shard` own change-impact
+  selection, the persisted impact closure and shard mapping without a second
+  registry.
+- `Validate::Registry` projects `Registry::Validators::Fn` to `{ Name, Run }`;
+  tool-owned validators are adapted there (`ServiceGraph`, `TauriSurface`,
+  `NLS`).
+- `Validate::Proactor` (Reactor feature) owns the single-owner validation
+  session; `Validate::Run_Gated` dispatches through it when enabled.
+- `Validate::Command` is the CLI handler; `Validate::Certificate` owns
+  certificate outcome checks; `Validate::Check::Generated_Projection_Freshness`,
+  `JSON_Boundary`, `Provenance` and `Stage_Descriptors` remain shared helper
+  leaves (the first is consumed by `CodegenCheck`, `JSON_Boundary` by
+  `Ownership/Collect`, `Provenance` by its fixtures, `Stage_Descriptors` by the
+  Build pipeline tests).
 
-| Script            | Command                                         |
-| ----------------- | ----------------------------------------------- |
-| `Validate`        | `cargo run -q -p Maintain -- Validate`          |
-| `Validate:Strict` | `cargo run -q -p Maintain -- Validate --Strict` |
-| `Validate:Self`   | `cargo test -q -p Maintain --test Validate`     |
+## Validators (13 retained rows)
 
-## Framework API
-
-`Element/Maintain/Configuration/Source/Validate.rs` declares the shared harness:
-
-- `Validate::Report::Report` - `{ Name, Results }`; `Report::New`,
-  `.Check(Check, Condition, Detail)`, `.Error`, `.Warn`, `.Info`, `.Pass`,
-  `.Extend`, `.Counts`, `.Ok(Strict)`, `.To_JSON(Strict)`,
-  `.Print(JSON, Quiet, Strict)`. `Level::{Error, Warning, Info, Pass}`.
-- `Validate::Options::Struct` - the shared option bag; `Root_Path()` resolves
-  the Land root through `Runtime::Root::Fn::Fn`, `Only_Names()` splits `--Only`.
-- `Validate::Registry::{Checker, All, Find}` - the static view over the one
-  validator table, `crate::Registry::Validators()`. A checker is
-  `{ Name: &'static str, Run: fn(&Options::Struct) -> Report }`, projected from
-  the registry row that owns name, description and runner. Add a validator once
-  to `Registry::Validators()` and the CLI, the aggregated run and the tests all
-  see it.
-- `Validate::Run(&Options)` - runs the selected checkers in registry order,
-  prefixes each row with `[<validator>]`, reports unknown `--Only` names as
-  errors and isolates a panicking validator as
-  `[<validator>] validator crashed`.
-- `Validate::Command::Fn(...)` - the `Maintain Validate` handler wired from
-  `CLI::Verb::Enum::Validate` and `CLI::Run::Contract::Dispatch::Fn` (those two
-  files are owned by the CLI migration agent; the arm calls
-  `crate::Validate::Command::Fn`).
-- `Validate::Repository` - read-only helpers: lossy UTF-8 read with BOM strip,
-  strict JSON, SHA-256 through `Hosted::Digest::File::Fn`, name-sorted walk,
-  diff/sample/line/byte formatting and the deterministic tab-indented
-  `Write_Json` used only by `--UpdateBaseline`.
-- `Validate::Parse` - real parsers, no regex/text extraction of AST data: `toml`
-  crate for TOML, `serde_json` for JSON, `syn::parse_file` for Rust
-  (descriptors, presets, icon keys, define tables, generated handler lists, key
-  arrays, language match arms, runtime call sites, Tauri plugin paths, the fact
-  generator's `Table!` calls), the shared `Syntactic::TypeScript::Parse::File`
-  OXC boundary for TypeScript/JavaScript (define tables, env reads,
-  `__LandTiers` reads, runtime TS API usage, Tier unions/Pick rows,
-  ChannelRouteTier, `ResolveDefines` and astro define blocks), plus the
-  byte-length-preserving `Strip_Comments`, `Mask_Strings` and `Astro_Masked`
-  lexical helpers.
-- `Validate::Derivation` - typed derivation facade: `Provider` (`Facts`,
-  `Certificate`, `Profile_Matrix`) returns `Fact_Inventory`,
-  `Certificate_Report`, `Matrix_Report`.
-  `Derivations::Run_With(Options, Option<&dyn Provider>)` consumes a typed
-  provider directly and only falls back to serialized artifacts when `Shared()`
-  is `None`. `Shared()` is the wiring point for `Hosted::Derivation::Machine`
-  and `crate::Derivation::{FactKeys, KnowledgeDce}::Domain`; it returns `None`
-  until those land (see Deferred).
-
-## Validators
-
-The validator set, names and execution order are owned by
+Names, descriptions and execution order are owned by
 `crate::Registry::Validators()` in
-`Element/Maintain/Configuration/Source/Registry.rs`; `Validate::Registry::All()`
-projects that table to `{ Name, Run }` and is the only list the CLI, the
-aggregated run, the `verification-matrix` validator and the tests read. Each
-registry row owns its `Name` (the `--Only` spelling), its `Description` and its
-`Run` entry point, including the tool-owned validators adapted through
-`Validate::Registry`. Read `Registry::Validators()` for the current registry
-instead of maintaining a second hand-written list here.
+`Element/Maintain/Configuration/Source/Registry/Validators.rs`; read that table
+for the live list. Task-380 classified the 22-row set and removed the process/
+convention-only checks; conventions now live in the `~/.dsh` skills
+(`canonical-code-emission`, `nameless-module-decomposition`,
+`land-fast-refactoring`), not in code validators.
 
-The snapshot below is the current execution order (45 rows). If it ever
-disagrees with `Registry::Validators()`, the registry wins; update this table
-when a validator row is added or removed.
+| Validator | Kind | Purpose / retained value |
+| --- | --- | --- |
+| `tauri-config` | product config | Tauri config, feature, icon, entitlement, binary and plugin wiring invariants |
+| `dto-contracts` | product schema/codec | DTO manifest structure, wire-name/alias uniqueness, output presence and DTO certificate contract |
+| `runtime-ts` | product/build boundary | Runtime dependency closure excludes TypeScript parser/transpiler crates; generated runtime TypeScript parses and matches its owners |
+| `bundle-dce` | product output | Built Sky/Rest Static bundle budget limits and forbidden dead-code/environment markers |
+| `tauri-surface` | product security schema | Tauri command/ACL/CSP/MIME surface and per-profile capability facts |
+| `nls` | product data | Generated NLS message/key projections parse and agree with each other |
+| `service-graph` | product data/wiring | Static workbench DI, service bag and Tauri state graph over Rest facts |
+| `object-ownership` | product data | Per-object ownership contract, runtime registry paths/symbols, generated projections and command-ID uniqueness |
+| `duplicate-identity` | product data | Provider-registration/ownership identity tables carry one row per key; static shell document ids stay unique |
+| `surface-descriptor` | product schema/data | Canonical SurfaceDescriptor rows validate and match both generated Rust/TS projections and owner family counts |
+| `surface-capability` | product boundary/data | Every routed capability/tier carries derived Service/IPC/surface attribution, guard, owner and anchors |
+| `carrier-knowledge` | product store data | Persisted Container/Carrier knowledge families satisfy row, facet/measurement-subject, channel and placeholder laws |
+| `functionality-registry` | product data | Functionality Catalog/Validate/Measure and Claims anchors; duplicate/empty/invalid rows and unresolved anchors fail closed |
 
-| Validator               | Purpose                                                                                                                                                                                                                                                                                                                               |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `defines`               | Runtime build-define tables agree with their authored owners                                                                                                                                                                                                                                                                          |
-| `tauri-config`          | Tauri configuration invariants                                                                                                                                                                                                                                                                                                        |
-| `dto-contracts`         | DTO wire-name, alias, optionality and certificate contract checks                                                                                                                                                                                                                                                                     |
-| `runtime-ts`            | Generated runtime TypeScript parses and matches its owners                                                                                                                                                                                                                                                                            |
-| `fact-keys`             | Derived fact key tables agree with protocol facts and `Route.rs`                                                                                                                                                                                                                                                                      |
-| `facts`                 | Rest fact snapshot exists and is fresh                                                                                                                                                                                                                                                                                                |
-| `knowledge-dce`         | Knowledge DCE plan, certificate, state and route dispatch parity                                                                                                                                                                                                                                                                      |
-| `shared-framework`      | Shared-framework hard rules and ratchet baselines (see below)                                                                                                                                                                                                                                                                         |
-| `bundle-dce`            | Bundle DCE decisions agree with their owners                                                                                                                                                                                                                                                                                          |
-| `derivations`           | Derivation catalog metadata, generation ledger, certificates and profile/feature matrix                                                                                                                                                                                                                                               |
-| `tauri-surface`         | Tauri command/ACL/CSP/MIME surface and per-profile capabilities                                                                                                                                                                                                                                                                       |
-| `tauri-scripts`         | Embedded Tauri runtime scripts parse and carry no unresolved placeholders                                                                                                                                                                                                                                                             |
-| `tauri-global-api`      | Tauri global API stays lazy                                                                                                                                                                                                                                                                                                           |
-| `tauri-patch-boundary`  | Vendored Tauri/Tao/Wry patch registry and helper wiring                                                                                                                                                                                                                                                                               |
-| `build-config`          | Cargo/Tauri build configuration invariants                                                                                                                                                                                                                                                                                            |
-| `nls`                   | NLS localization artifacts and typed projections are current                                                                                                                                                                                                                                                                          |
-| `coverage-matrix`       | Derived coverage summary tables                                                                                                                                                                                                                                                                                                       |
-| `service-graph`         | Static workbench DI, service bag and Tauri state graph                                                                                                                                                                                                                                                                                |
-| `oxc-facade`            | OXC parser facade boundaries                                                                                                                                                                                                                                                                                                          |
-| `acronym-naming`        | Canonical acronym casing in first-party names                                                                                                                                                                                                                                                                                         |
-| `dependency-graph`      | Dependency graph policy and layering                                                                                                                                                                                                                                                                                                  |
-| `dependency-pins`       | Typed upstream/dependency pin manifest agrees with Cargo, package, pnpm, product and gitlink pins                                                                                                                                                                                                                                     |
-| `test-applicability`    | Upstream test applicability overlay and owners                                                                                                                                                                                                                                                                                        |
-| `inventory-drift`       | Authored inventory drift                                                                                                                                                                                                                                                                                                              |
-| `generator-scripts`     | No maintained generator or wrapper scripts under `Element`                                                                                                                                                                                                                                                                            |
-| `json-boundary`         | JSON is only used at wire, fixture or report boundaries                                                                                                                                                                                                                                                                               |
-| `boundary-tokens`       | Protocol handlers decode JSON through the shared boundary runtime, not raw `JSON.parse`/`serde_json`                                                                                                                                                                                                                                  |
-| `certificate-literals`  | Certificates are built and rendered through `Hosted::Provenance::Emit`, not literal builders                                                                                                                                                                                                                                          |
-| `silent-failure`        | No swallowed failures in first-party source                                                                                                                                                                                                                                                                                           |
-| `main-thread-policy`    | MainThread protocol policy invariants                                                                                                                                                                                                                                                                                                 |
-| `ownership`             | Generated artifact ownership map, declared consumers and internal-JSON drift                                                                                                                                                                                                                                                          |
-| `build-order`           | Build-order producer/stage dependency graph: acyclic and no new unowned generated inputs                                                                                                                                                                                                                                              |
-| `workspace-topology`    | Workspace topology projection: package exports/dependencies, tsconfig paths, source aliases, Cargo members/workspace dependencies and ownership inputs                                                                                                                                                                                |
-| `environment-registry`  | Environment registry rows are unique and raw `std::env::var`/`process.env` reads stay ratcheted outside `Hosted::Environment::Read` (Rust) and the generated `EnvironmentRegistry/Reader.ts` read/write helpers (TypeScript); accessor freshness is owned by `CodegenCheck` and the raw-read scan/baselines by `Build_Env_Read_Check` |
-| `verification-matrix`   | Typed verification matrix: every invariant has a check, every probe has a negative control, and every registered validator and packaged conformance scenario is mapped                                                                                                                                                                |
-| `object-ownership`      | Per-object ownership family contract, runtime registries, generated projections and command-ID uniqueness                                                                                                                                                                                                                             |
-| `readiness-literals`    | Readiness timeout/retry values come from the authored policy and raw polling timers are ratcheted                                                                                                                                                                                                                                     |
-| `port-channel-literals` | Fixed endpoint ports and canonical channel wires come from generated owners, not raw literals                                                                                                                                                                                                                                         |
-| `duplicate-identity`    | Provider-registration, ownership, channel and static DOM identity tables carry one row per key                                                                                                                                                                                                                                        |
-| `doc-links`             | Authored Markdown generated-path references resolve to existing or declared artifacts                                                                                                                                                                                                                                                 |
-| `session-scope`         | Module-level mutable maps in bridge/relay paths are registered session state or ratcheted legacy rows                                                                                                                                                                                                                                 |
-| `execution-spawn`       | Raw spawn, runtime, pool and process construction live in `Hosted::Execution`, not per-Element sites                                                                                                                                                                                                                                  |
-| `reload-lifecycle`      | Reload and restart flows use the ordered lifecycle owner phases                                                                                                                                                                                                                                                                       |
-| `bbtree-adoption`       | First-party stateful/derived collections use bbtree BBTreeMap/BBTreeSet; std BTreeMap/BTreeSet/HashMap/HashSet are rejected with documented exceptions only, and generated-code templates and generated Rust outputs must emit bbtree maps                                                                                            |
+Removed in task-380 (process/convention-only, with their rows, modules, input arms,
+wrappers, tests and docs): `facts`, `knowledge-dce`, `derivations`,
+`tauri-patch-boundary`, `build-config`, `dependency-pins`, `rest-cli-registry`,
+`boundary-tokens` and `main-thread-policy`. Their owner implementations remain
+(`Facts::Check`, `KnowledgeDCE`, `Derivation::Catalog`, `Tools::TauriPatchBoundary`,
+`ToolsCore::BuildConfig`, `Dependency::Manifest`, `Rest::CLI::Parser::Registry`,
+`CodegenMainThreadProtocol`) and product freshness/provenance is owned by the
+Build pipeline and the retained Gate/Checks rows. The `derivations` helper modules
+`Validate::Derivation` and `Registry::Derivation::Inputs` were deleted with the
+validator; `Configuration/Validate/Derivations.json` and its JSON-boundary
+allowlist rule were removed.
 
-The `golden` validator and `Validate --Update` were removed; canonical
-generator certificates, `--DryRun` and `Maintain Gate` own output digests and
-headers, and `ownership` owns unowned generated artifacts.
-
-## bbtree adoption guard
-
-`bbtree-adoption` (`Validate/Check/BBTree_Adoption.rs`) rejects new std
-`BTreeMap`/`BTreeSet`/`HashMap`/`HashSet` code and imports under `Substrate`,
-`Element` and `Container`; first-party stateful/derived collections use
-`bbtree::unsync::{BBTreeMap, BBTreeSet}`. The scanner masks comments and
-string/char/raw-string literals, so external/upstream type-name mappings,
-`#[schemars(with = "...")]` schema annotations, validator token tables and doc
-prose stay allowed. String/raw-string literals in non-test first-party source
-are scanned for generated-code templates that inject std map types (for example
-`std::collections::BTreeMap` or `BTreeMap<`/`BTreeMap::`); a justified
-`Template_Exception` covers non-template literals such as the `schemars` schema
-annotation in `Policy/Registry.rs`. Generated Rust outputs under
-`Element/**/Generated/**` and `.config/land/generated/**` are also scanned;
-stale artifacts fail `no-generated-std-map` until regenerated from their
-bbtree-emitting template (`Generated_Exceptions` is empty). There is no legacy
-ratchet: task-471 migrated the remaining Elements and the baseline is zero; a
-deliberate non-fit std collection needs a justified `Exception` row in the
-validator source. Verification is deferred under the current build hold
-(`Maintain Validate --Only bbtree-adoption`, the `bbtree_adoption` unit tests in
-`Maintain Test --Validate`, `Maintain Gate`).
-
-### Generated artifact marker and path guidance
-
-`Validate::Check::Provenance::Scan_Generated` also scans declared generated
-outputs from the generator ledger: code, Markdown, protocol files, npm configuration (`.npmrc`),
-JSON certificates, TOML metadata and declared output directories walked
-recursively. It reports stale first-party source/module paths
-(`generated-stale-path`) and stale markers (`generated-stale-marker`): std map
-names in comments/strings (code tokens stay with `bbtree-adoption`) and retired
-crate/module paths such as `Maintain::Codegen::`,
-`Codegen::Generator::Surface::Policy::` and
-`Codegen::Generator::Services::Record::Manifest`. Marker scanning applies to
-every scanned text output, including JSON certificates and TOML metadata. Path
-scanning covers file, module and directory references, including brace selectors
-on an existing base path, and treats an extensionless module reference as
-current when the path or its `.rs`/`.ts`/`.tsx` sibling exists. Each finding
-names the owning producer, ledger row ID and exact regeneration command;
-`Generated_Scan::Regen_Commands` returns the distinct non-empty commands in
-finding order and `Regen_Summary` joins them for the single `Info` row `Run`
-emits when generated findings remain. Generated artifacts are never hand-edited.
-Build-output `Target` paths, placeholders, globs and non-file ledger selectors
-(including `#` section outputs) are skipped; non-declared generated files are
-not scanned (they belong to other owners and fixtures). Negative controls in
-`Element/Maintain/Test/Validate.rs` cover stale file/module paths, declared
-directory outputs, Markdown, JSON certificates, TOML metadata, protocol and
-`.npmrc` outputs, std map markers in Markdown, JSON and TOML outputs, retired
-crate/module markers in JSON, TOML, protocol, `.npmrc`, `.css`/`.yaml`/`.yml`
-and `.d.ts` outputs, fresh `.rs`/`.ts`/`.tsx` sibling resolution, fresh brace
-selectors, current crate/module markers, fresh
-RunSwitch/RunError/RunWorkbench/RunWatcher/BuildVariable/BuildFallback/BuildTarget/DocumentationCore/MaintainDeclaration
-split roots, std-map word-boundary controls, ignored non-declared artifacts,
-duplicate path-token dedup, embedded-prefix boundary and `?`/`[` glob controls,
-lowercase `target` and parent (`..`) path controls, skipped
-`Target`/`target`/`.git` subdirectories and non-scannable files under declared
-output directories, `.css`/`.html`/`.yaml`/`.yml` and `.tsx` text extensions and
-declared `Target` output roots (ignored); `Generated_Scan::Regen_Commands`
-deduplicates non-empty commands in finding order and skips empty commands (clean
-fixtures and a pure finding-order control assert this), while `Regen_Clause`
-falls back to producer/row guidance for an empty command. Generated outputs with
-std-map code tokens leave those tokens to `bbtree-adoption` while retired module
-markers are still reported here. Generator-ledger and validator/gate/matrix
-metadata paths are checked by
-`registry_metadata_paths_exist_and_have_no_retired_split_roots`, and cross-owner
-change-impact prefixes by
-`cross_owner_prefixes_exist_cover_verification_leaves_and_reject_retired_split_roots`
-(both anchored under `contract.provenance`).
-
-Current owning regeneration commands (run in the authorized verification phase,
-then verify freshness with each generator's `--Check` and `Maintain Gate`):
-
-- `cargo run -q -p Maintain -- Codegen DTO` - Contract.rs, DTO `.d.ts` headers
-  and the DTO Certificate.json.
-- `cargo run -q -p Maintain -- Tools TauriSurface Generate` - Tauri
-  Certificate.json.
-- `cargo run -q -p Maintain -- Ownership` then
-  `Maintain Ownership --AcceptSizeBaseline` - Ownership.toml and settled sizes.
-- `cargo run -q -p Maintain -- Codegen Tier` - Wind Tier.ts.
-- `cargo run -q -p Maintain -- Codegen LanguageFeatureSurface` - Mountain
-  Configuration/Generated/Surface/ILanguageFeaturesService.rs.
-- `cargo run -q -p Maintain -- Codegen Services` - Sky Bridge
-  Services.Registry.ts/Services.Table.ts (the Common Rust ServiceRegistry.rs
-  projection was retired as an orphan zero-consumer output).
-- `cargo run -q -p Maintain -- Codegen Transport` - Mountain
-  Configuration/Generated/Transport/Manifest.rs.
-
-## Shared-framework rules
-
-`shared-framework` (`Validate/Check/Shared_Framework.rs`) has two layers: hard
-rules that always fail, and production anti-pattern ratchets compared with the
-removal-only baseline at
-`Element/Maintain/Configuration/Validate/Baseline/shared-framework.json`.
-
-### Hard rules
-
-- `.fcd` is not reintroduced in authored trees. The scan covers `Element`,
-  `Substrate`, `Container`, `Script`, `Documentation`, `Model`, `Require`,
-  `.config`, `.github`, `.vscode`, `.cargo` and the top-level authored files,
-  skipping build output, vendored dependencies and generated rustdoc. Only the
-  validator's own sources/tests and this reference document may name the
-  literal.
-- `PartZIndex` remains in the `Disabled` list of
-  `Element/Rest/Configuration/Source/Rewrite/Shapes/Payload/Table/Payload_Table.rs`
-  (parsed with `syn`), and built Sky/Rest assets under
-  `Element/Sky/Target/Static` and `Element/Rest/Target/Static` contain no
-  `data-land-part-zindex` marker.
-- Generated artifacts under `.config/land/generated` contain no
-  `TODO`/`FIXME`/`PLACEHOLDER`/`todo!`/`unimplemented!` marker.
-- Authored JSON manifests parse strictly: root `package.json`, `tsconfig.json`,
-  `jsconfig.json`, `turbo.json`; each `Element/<Name>/package.json`,
-  `tsconfig.json`, `tsconfig.check.json`, `jsconfig.json`; Mountain
-  `tauri.conf.json`, `tauri.conf.prod.json`, `tauri.microsoftstore.conf.json`;
-  and `Element/Mountain/capabilities/*.json` plus
-  `Element/Mountain/gen/schemas/*.json`.
-- No `Substrate` crate depends on an `Element` crate (layering), checked over
-  every `Substrate/**/Cargo.toml` dependency table.
-
-### Ratchet rules
-
-A ratchet fails when its measured production count is above the baseline
-allowance. The 17 rules are:
-
-| Rule                          | Language   | Production anti-pattern                                              | Replacement owner / allowlist                                                                                                                                                                                                                                                                                                      |
-| ----------------------------- | ---------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `lock_unwrap`                 | Rust       | `.lock()`/`.read()`/`.write()` followed by `.unwrap()`/`.expect()`   | `Hosted::Poison::Recover::Fn` with `unwrap_or_else`; no allowlist                                                                                                                                                                                                                                                                  |
-| `ignored_io_write`            | Rust       | `let _ = fs::{write,rename,create_dir_all,copy}` (or `std::fs::...`) | propagate or log required IO; `Hosted::File::WriteAtomic::Fn`; no allowlist                                                                                                                                                                                                                                                        |
-| `empty_object_fallback`       | Rust       | `unwrap_or_else` returning `"{}"`                                    | do not replace a serialization failure with `{}` before persistence; no allowlist                                                                                                                                                                                                                                                  |
-| `reqwest_client_new`          | Rust       | `reqwest::Client::new()`                                             | build the client with an explicit timeout; no allowlist                                                                                                                                                                                                                                                                            |
-| `chars_next_unwrap`           | Rust       | `.chars().next().unwrap()`                                           | `Hosted::Text::Next_Char::Fn`; no allowlist                                                                                                                                                                                                                                                                                        |
-| `to_string_pretty_fallback`   | Rust       | `to_string_pretty` followed by `unwrap_or_else` returning `"{}"`     | do not write `{}` when pretty serialization fails; no allowlist                                                                                                                                                                                                                                                                    |
-| `hex_outside_hosted`          | Rust       | direct `hex::encode`/`hex::decode` outside `Hosted::Hex`             | `Hosted::Hex::Fn` or `Hosted::Hex::Decode::{Fn,Strict}`; only `Hosted::Hex` owns the `hex` crate call; no allowlist                                                                                                                                                                                                                |
-| `local_record_escape_codec`   | Rust       | local `Escape`/`Unescape` backslash record codec definitions         | `Hosted::Escape::Record::{Fn,Unescape}`; only the Hosted record codec owns backslash record escaping; no allowlist                                                                                                                                                                                                                 |
-| `local_wildcard_backtracking` | Rust       | local `(mut Star, mut Mark)` wildcard backtracking loop              | `Hosted::Glob::{Match,Match_Escaped,Match_Segments}`; no allowlist                                                                                                                                                                                                                                                                 |
-| `direct_fs_write`             | Rust       | direct `fs::write(`                                                  | `Hosted::File::{WriteAtomic,WriteAtomicBytes,WriteChanged,WriteChangedBytes}`; allowlist `Substrate/Hosted/Source/File/`                                                                                                                                                                                                           |
-| `raw_regex_compile`           | Rust       | direct `Regex::new(`                                                 | `Hosted::Regex::{Compile::Fn,Cache::Fn}`; allowlist `Substrate/Hosted/Source/Regex/`                                                                                                                                                                                                                                               |
-| `ambient_clock`               | Rust       | `Instant::now()` / `SystemTime::now()`                               | `Hosted::Time::{Now_Millis,Now_Seconds,Now_Micros,Now_Nanos,Unix_Millis,Unix_Nanos,Clock}`; allowlist `Substrate/Hosted/Source/Time/`, `Substrate/Hosted/Source/Process/`, `Substrate/Hosted/Source/Platform/Process.rs`, `Substrate/Hosted/Source/Platform/Process/`                                                              |
-| `epoch_conversion`            | Rust       | `duration_since(UNIX_EPOCH)` (optional `std::time::`/`SystemTime::`) | `Hosted::Time::{Unix_Millis::Fn,Unix_Nanos::Fn}`; allowlist `Substrate/Hosted/Source/Time/`, `Substrate/Hosted/Source/File/`                                                                                                                                                                                                       |
-| `default_hasher`              | Rust       | `DefaultHasher::new()` / `DefaultHasher::default()`                  | `Hosted::Digest::{Fnv64,Stream,Bytes}`; allowlist is only the seven persisted/external-ID sites (`Grove/.../MachineID.rs`; Mountain `GetWorkSpaceIdentifier.rs`, `WorkspaceWire.rs`, `EnvironmentProvider.rs`, `GetEncodedLanguageIDImpl.rs`, `ContentHash.rs`, `WorkSpacesRouter.rs`); the digest owner itself is not allowlisted |
-| `local_atomic_write`          | Rust       | local `fn Write_Atomic` / `fn Write_Atomic_Bytes` definition         | `Hosted::File::{WriteAtomic,WriteAtomicBytes,WriteChanged,WriteChangedBytes}`; allowlist `Substrate/Hosted/Source/File/`                                                                                                                                                                                                           |
-| `raw_ts_clock`                | TypeScript | `Date.now()`, `performance.now()`, zero-argument `new Date()`        | `Common Clock` `SystemClock.WallMillis`/`Uptime`; allowlist `Element/Common/TypeScript/Function/Clock.ts`                                                                                                                                                                                                                          |
-| `raw_ts_timer`                | TypeScript | `setTimeout(...)` / `setInterval(...)` (optional `window.` prefix)   | `Common Clock` `ScheduleTimeout`/`ScheduleInterval`/`Sleep`; allowlist `Element/Common/TypeScript/Function/Clock.ts`, `Element/Wind/Source/Shim/AsyncProxy.ts`                                                                                                                                                                     |
-
-### Scan scope and exclusions
-
-- Rust ratchets scan `.rs` under `Element`, `Substrate` and `Container`; they
-  skip `Target`, `node_modules`, `.git`, `Test`/`Tests`/`tests`, `Generated`,
-  `dist`, `Documentation`, `fixtures`, `.turbo`, `.astro`, `coverage`, test file
-  names (`test.rs`, `tests.rs`, `*_test.rs`, `*_tests.rs`, `*.test.rs`,
-  `*.tests.rs`, `*-test.rs`, `*-tests.rs`), items carrying `#[cfg(test)]` (line
-  ranges parsed with `syn`), comment lines and the validator's own source. The
-  test-harness prefixes
-  `Element/Mountain/Configuration/Source/IPC/ReactorConformance/`,
-  `Element/Mountain/Lower/Configuration/Source/TrackTest/` and
-  `Substrate/Constructive/Source/Requirement/Requirements_Test/` are skipped for
-  every rule.
-- TypeScript ratchets scan `.ts`, `.tsx`, `.mts`, `.cts`, `.mjs`, `.cjs`, `.js`
-  and `.jsx` under `Element/Sky/Source`, `Element/Cocoon/Source`,
-  `Element/Wind/Source` and `Element/Common/TypeScript`; they skip `Target`,
-  `target`, `node_modules`, `.git`, `Test`/`Tests`/`tests`/`__tests__`,
-  `TestHarness`, `vendor`/`vendored`/`third_party`, `Generated`/`generated`,
-  `dist`, `Documentation`, `fixtures`/`fixture`/`testdata`, `coverage`,
-  `.turbo`, `.astro`, `Dependency`, `doc`, test/spec files, `.d.ts` files, line
-  and block comments, and allowlisted paths.
-- A rule's `Allowed_Paths` entries are exact files or directory prefixes ending
-  in `/`; the allowlists name the shared Hosted/Common owners and the
-  persisted/external-ID exceptions listed above. Do not add a site to an
-  allowlist to silence a new finding; fix the site or move it into the owner.
-
-### Baseline semantics (removal-only)
-
-The baseline file is schema 1 with `Policy: "removal-only"` and a `Rules` object
-mapping each rule ID to its allowed production count. `GeneratedBy` records the
-update command and `Note` repeats the policy.
-
-- Check mode: a rule missing from the baseline is an `Error`; a count above its
-  allowance is an `Error` (`ratchet <id> regressed`); a count below is `Info`
-  (`debt reduced`); equality is `Pass`; a missing baseline file is a `Warning`
-  per rule; an unparsable baseline is an `Error`.
-- `--UpdateBaseline`: reads the existing baseline and refuses the whole update
-  when any existing rule count would rise or when a rule with a measured count
-  above zero has no baseline entry. It reports `ratchet <id> grew` /
-  `ratchet <id> is not in the baseline`, `baseline not updated`, and writes
-  nothing. It never raises an allowance or adds an unmeasured allowance.
-  Reductions are accepted and locked in; a missing baseline file is seeded with
-  the measured counts (the original bootstrap behavior). An invalid existing
-  baseline is an `Error` and nothing is written.
-- The update command is
-  `Maintain Validate --Only shared-framework --UpdateBaseline`; review
-  `git diff -- Element/Maintain/Configuration/Validate/Baseline/shared-framework.json`
-  before keeping it. A rise is real debt: fix the site or move the behavior into
-  the shared owner; never raise the baseline to hide it. Concurrent edits may
-  only lower counts (reported as reduced debt); any rise is a regression.
-- Hard rules in the same validator always fail and have no baseline.
+Task-380 also removed the Fixture baseline and `Test/Knowledge/FixtureEnvironment`
+target, removed the unused `GeneratorRegistry::Input::Derived::Profile_Base`
+fragment, retargeted dead GeneratorRegistry Gate labels to retained
+gates/validators, trimmed unused `functionality-registry` inputs, renamed the
+selected-validator Gate aggregate outcome from `ValidationHarnessCheck` to
+`Validate`, and updated the Format exclusion header to name `CodegenCheck`.
 
 ## Gates
 
 `Maintain Gate` (`CLI::Run::Inspect::Report::Gate::Fn`) runs `Gate::Fn()`, then
-appends `Gate::Shell::Fn(&LandRoot)` and the
-`MaintainBoundary`/`ElementBoundary` outcomes. It fails when any outcome is
-false; it never stops at the first failure. Each outcome is
-`Gate::Outcome::Struct { Name, Passed, Detail }`.
-
-`Gate::Fn()` (`Gate.rs`) builds the retained `Gate::Checks::All()` rows (3 at
-this revision: `CodegenCheck`, `TypeScriptValidity`, `KnowledgeDCECheck`) and
-then extends them with `Gate::Derivation::Fn()`, which runs every
-`Registry::Derivation::Gates::Fn()` row in registry order (8 at this revision:
-`FeatureMatrixCheck`, `FeatureCoreCheck`, `FeatureConformanceGate`,
+appends `Gate::Shell::Fn(&LandRoot)` and `MaintainBoundary`/`ElementBoundary`.
+`Gate::Fn()` runs the retained `Gate::Checks::All()` rows (3: `CodegenCheck`,
+`TypeScriptValidity`, `KnowledgeDCECheck`) and all `Registry::Derivation::Gates`
+rows (8: `FeatureMatrixCheck`, `FeatureCoreCheck`, `FeatureConformanceGate`,
 `ReactorDescriptorsCheck`, `LanguageAssociationsGate`, `AssetTablesGate`,
-`CommandWireCheck`, `DecisionPolicyCheck`). `Gate::Shell::Fn` adds
-`ShellAllowlist`, `ShellShebang` and `ShellInvocation`. Read `Gate.rs`,
-`Gate::Checks` and `Registry::Derivation::Gates` for the current names and order.
+`CommandWireCheck`, `DecisionPolicyCheck`). Selected validators passed through
+change-impact selection collapse into one `Validate` outcome from
+`Gate::Incremental::Run_Validators`.
 
-Shared-model rows (`Gate::Checks::All`):
+The former process gates (`FixtureEnvironment`, `GenerationCollisionCheck`,
+`ProfileMatrixCheck`, `VariantCoverageCheck`, `ShardProvenanceCheck`,
+`StructuralIntegrityCheck`, `StateAuthorityCheck`, `FeatureCoverageCheck`,
+`FunctionalityRegistryCheck`, `BuildOrderCheck`, `WorkspaceTopologyCheck`,
+`PerformanceBudgetCheck`) were removed in tasks 370/379/380.
 
-- `CodegenCheck` folds the codegen, template projection, Services parity,
-  Mountain generated Rest and TrackModel freshness sub-checks.
-- `TypeScriptValidity` type-checks generated TypeScript through tsrs.
-- `KnowledgeDCECheck` runs the Knowledge DCE Services, Profile and Route checks.
+## Regeneration after validator/gate cleanup
 
-Process-only `ProfileMatrixCheck`, `VariantCoverageCheck`,
-`ShardProvenanceCheck` and `StructuralIntegrityCheck` rows were removed in
-task-379 (after `FixtureEnvironment` and `GenerationCollisionCheck` in task-370);
-the pure build invariants remain tested by `Test/Gate/Gate/Profile_Invariants.rs`
-and the owner tests, and the conventions live in the skills rather than code
-gates.
+Generated artifacts/rustdoc are never hand-edited; regenerate through their owners:
 
-Derivation gate rows (`Registry::Derivation::Gates`): `FeatureMatrixCheck`,
-`FeatureCoreCheck`, `FeatureConformanceGate`, `ReactorDescriptorsCheck`,
-`LanguageAssociationsGate`, `AssetTablesGate`, `CommandWireCheck`,
-`DecisionPolicyCheck`. The process-only `StateAuthorityCheck`,
-`FeatureCoverageCheck`, `FunctionalityRegistryCheck`, `BuildOrderCheck`,
-`WorkspaceTopologyCheck` and `PerformanceBudgetCheck` rows were removed in
-task-370.
+- Maintain rustdoc tree: `cargo run -q -p Maintain -- Documentation` (Documentation owner; `Documentation/Rust/doc/**` is stale after the gate/validator removals).
+- SurfaceDescriptor projections/derived rows: `cargo run -q -p Maintain -- Codegen Transport` (or `Maintain Build --Profile <profile>` for the full derivation/codegen pipeline).
+- Ownership and size baseline: `cargo run -q -p Maintain -- Ownership`, then `cargo run -q -p Maintain -- Ownership --Check`; use `Ownership --AcceptSizeBaseline` only when the size baseline legitimately changes after review.
+- Format/Template exclusion mirrors (header text now names `CodegenCheck`): `cargo run -q -p Maintain -- Format` (or `Maintain Template`), then `--Check`.
+- Generated registry projections: `cargo run -q -p Maintain -- Build --Profile <profile>` (runs the RegistryProjectionPublish stage).
 
-`DerivationCatalogCheck`, `DerivationLedgerCheck` and `ServiceGraphGate` were
-removed as duplicate gate rows: the `derivations` validator is the one owner of
-`Catalog::Validate`, `Catalog::Ledger_Findings`, certificate drift and the
-profile/feature matrix, and the `service-graph` validator is the one adapter
-over `ServiceGraph::Validate` (`KnowledgeDCECheck` still consumes the derived
-graph for Rest's disable witness).
+## Deferred verification (not run in the static-only cleanup)
 
-- `Validate::Run_Gated` remains the separate static validator harness; the
-  former `ValidationHarnessCheck` derivation gate was removed, and
-  `Gate::Incremental::Run_Validators` aggregates selected validators into one
-  `Validate` outcome.
-- `Gate::Fn` does not aggregate outcomes into one pass/fail; the CLI handler
-  does.
-- `Gate::Fn` is reached from the normal build graph: non-DryRun `Maintain Build`
-  runs the derivation emit pipeline, `StateAuthority::Publish`,
-  `Build::Driver::Integrality::Fn` and `Gate::Fn()`, and fails the build on a
-  failed outcome.
-
-## Update modes
-
-- Intentional generator/profile change: generated artifacts are checked by their
-  owning gate (`Maintain Gate`, `Maintain Codegen --Check` and the freshness
-  commands); there is no golden snapshot update switch. `Validate --Update` and
-  the `golden` validator were removed; canonical generator certificates, dry-run
-  gates and `Maintain Gate` own output digests and headers, and `ownership` owns
-  unowned generated artifacts.
-- Shared-framework ratchet debt went down:
-  `cargo run -q -p Maintain -- Validate --Only shared-framework --UpdateBaseline`,
-  then review
-  `git diff -- Element/Maintain/Configuration/Validate/Baseline/shared-framework.json`.
-  The baseline is removal-only: the update only lowers or preserves existing
-  allowances and refuses to raise a count or add an unmeasured allowance; debt
-  going **up** is an error until the new occurrence is fixed. A rule missing
-  from the baseline is an error in check mode.
-- `silent-failure` has its own schema-2 removal-only site allowlist at
-  `Element/Maintain/Configuration/Validate/Baseline/silent-failure.json`: each
-  site carries `Rule`, `Path`, `Line`, a content `Fingerprint`, an explicit
-  `Justification` and an `Expires` date. A new or excess site fails even when
-  aggregate counts are equal; `--UpdateBaseline` only shrinks buckets, refreshes
-  line locations and preserves existing justifications and expiries; it never
-  adds site fingerprints.
-- Never update a baseline to silence a real finding without checking the owning
-  generator or source first.
-
-## Ownership and reuse (consolidation)
-
-The harness extends the existing Rust owners instead of creating parallel
-validation shards:
-
-- `Derive::Define::Extract::Fn` (syn) is reused for `Build::Define::Table` by
-  `defines`, `knowledge-dce` and `derivations` - no second Rust define
-  extractor.
-- `Hosted::Digest::File::Fn`, `Hosted::Digest::Bytes::Fn`, `Runtime::Root`,
-  `Syntactic::TypeScript::Parse::File` (the one OXC boundary),
-  `Syntactic::TypeScript::Parse::Diagnostics`, `Derive::Define::Project::Row`
-  and the `crate::Tools::*::Check` reports are consumed directly.
-- The `tools`-owned validators return the same `Validate::Report::Report`; they
-  are registered in `Validate::Registry::All()` and are no longer
-  standalone-only.
-- Existing semantic owners stay where they already are:
-  `Template::Profiles::Validate` owns the authored profile-source tables and
-  `Build::Resolution::Profile_Descriptor::Invariants` owns the pure buildability
-  predicates;
-  `Template::Profiles::Validate::Validate_Source_Tables` owns the 23
-  route-preset, stable icon-key and authored icon-art checks folded out of the
-  removed `profiles` validator, and
-  `Template::Profiles::Validate::Validate_Cargo_Profile` owns the root Cargo
-  `[profile.*]` declaration and `NODE_ENV` agreement it checked.
-  `Template::Profiles::Validate::Fn` runs both predicates from
-  `Template::Profiles::Project::Fn`, so `Maintain Template`,
-  `Maintain Template --Check` and `CodegenCheck` enforce them;
-  `CodegenCheck` covers generated pairings/aliases/descriptor freshness;
-  `Gate::Check::State::DTO_Parity` owns DTO field parity and regeneration
-  (`dto-contracts` checks typed manifest structure, wire-name/alias uniqueness
-  and the DTO certificate contract); `Derive::FactKeys::Check::At::Fn` /
-  `Maintain FactKeys --Check` is the one FactKeys derivation machine;
-  `fact-keys` calls it (no second protocol/Route derivation) and keeps only
-  consumer re-export checks; `Maintain KnowledgeDce --Check` /
-  `crate::KnowledgeDce` owns stage-key freshness, canonical PlanDigest and the
-  17 invariants (`knowledge-dce` is a thin adapter over
-  `KnowledgeDce::Run::Fn`/`Check::Fn`, no independent decision re-derivation);
-  Tauri ACL/CSP/MIME/command-registry checks stay with the Tauri surface tooling
-  (`tauri-config` deliberately excludes them and now reads the three configs
-  through the shared `Tools::TauriConfig::Configs::Read` model); `Gate::Fn`
-  remains the build-time gate list and is not duplicated.
-- `derivations` consumes the generators' own outputs (`FactTable/Tree.rs`
-  tokens, `Plan.json`, `Profile_Descriptors.rs`, `pairings.toml`, Mountain
-  `Cargo.toml`) instead of hardcoded fact or feature lists; its certificate ids
-  come from `crate::Derivation::Catalog::All`, and the JSON file carries only
-  fact-source and profile-matrix metadata (no second certificate registry). It
-  is the single owner of `Catalog::Validate`, `Catalog::Ledger_Findings`,
-  generic canonical certificate drift and profile/feature matrix parity; the
-  duplicate `DerivationCatalogCheck` and `DerivationLedgerCheck` gate rows were
-  removed.
-- `Template::Profiles::Validate` calls the shared pure invariant module
-  `Build::Resolution::Profile_Descriptor::Invariants::Check_All` over
-  `Profile_Descriptor::All()` and validates the authored preset/icon tables; no
-  profile-invariant logic is duplicated in a validator. The former
-  `ProfileMatrixCheck` gate wrapper was removed in task-379.
-- `knowledge-dce` was converted by migrate-knowledge-dce-rust into a thin
-  adapter over `crate::KnowledgeDce` (`Run::Fn` with `Write:false` once, `Check`
-  freshness, one 17-invariant set); the old independent Plan/decision
-  re-derivation is gone.
-
-## Deferred / wiring points
-
-- `Validate::Derivation::Shared()` is wired to the landed
-  `Hosted::Derivation::Machine` and the typed Maintain domains:
-  `Shared_Provider` holds one machine and resolves the root through
-  `Runtime::Root::Fn::Fn` (returning `None` only when the root cannot be
-  resolved, which keeps the file-reader fallback). `Facts()` uses the file
-  fallback (no typed fact-scan domain yet); `Certificate("fact-keys")` derives
-  through `crate::Derivation::FactKeys::Domain` and compares the committed
-  `Keys.rs`/certificate; `Certificate("knowledge-dce")` derives through
-  `crate::Derivation::KnowledgeDce::Domain` and checks Plan/Certificate/State
-  texts, invariants, PlanDigest, plan-stage digest and direct input digests;
-  `Profile_Matrix()` takes the Plan from the typed KnowledgeDce output and reads
-  generated descriptors/pairings/manifest for the matrix parity. The machine's
-  memory cache is reused across certificate and matrix calls. `Derivations::Run`
-  now takes this typed path whenever the root resolves.
-- `fact-keys` now calls `crate::Derive::FactKeys::Check::At::Fn(&Root)` and maps
-  its `Err` into one finding; it no longer re-derives protocol methods or
-  `Route.rs` channels. `Check::At::Fn` is silent (keys owner removed its status
-  prints), so `--JSON` output is clean.
-- `service-graph` is registered from `crate::ServiceGraph::Check::Run(Root)`
-  (errors → `Error`, warnings → `Warning`, a pass row when there are no errors);
-  it is wired without suppression, so the real stale-fact
-  `di-unresolved-registration` error fails `Maintain Validate` until the Rest
-  facts are regenerated. It is the single adapter over
-  `ServiceGraph::Validate::Fn`; the duplicate `ServiceGraphGate` derivation row
-  and the unwired `ServiceGraph::Gate` wrapper were removed. `Gate::Fn` no
-  longer carries a duplicate `FactKeysCheck` outcome.
-- `environment-registry` maps `Build_Env_Read_Check::Raw_Read_Scan` into its
-  `Validate::Report` rows (one raw-read scanner, `OWNER_FILES`, the marker-table
-  `NON_READ_FILES`, token lists, ignore directories and both the per-area
-  `BASELINE` and per-`(Path, Key)` `ALLOW` ratchets live in
-  `Gate::Check::Surface::Build_Env_Read_Check`; `ALLOW` is empty because every
-  build/profile-key runtime read now goes through `Hosted::Environment::Read`).
-  Generated accessor freshness is owned by the
-  `Maintain.Codegen.EnvironmentRegistry` generator and `CodegenCheck`; the
-  validator no longer repeats it. The generated TypeScript
-  `EnvironmentRegistry/Reader.ts` is the only raw `process.env` owner and
-  exposes both the read helpers and the
-  `WriteEnvironmentText`/`ReplaceEnvironment` write helpers re-exported by the
-  main `EnvironmentRegistry.ts` projection.
-- Verification is deferred under the current build hold. When the lead
-  reauthorizes verification, run
-  `Maintain Validate --Only shared-framework --JSON`, the shared-framework
-  negative controls
-  (`cargo test -q -p Maintain --test Validate shared_framework`), the full
-  `Maintain Validate --JSON`, `Maintain Gate` and the shared-framework baseline
-  review. No compile, test, validator or gate result is claimed from static
-  reading.
+- `cargo check -p Maintain --tests`; `cargo fmt --check`.
+- `cargo test -q -p Maintain --test Validate`; targeted tests `Test/Validate`,
+  `Test/ValidateProactor`, `Test/Gate`, `Test/Derivation`, `Test/Provenance`,
+  `Test/VerifyCacheGc`, `Test/KnowledgeDCE`.
+- `cargo run -q -p Maintain -- Validate --Only dto-contracts,runtime-ts`;
+  `cargo run -q -p Maintain -- Gate` smoke when authorized.
