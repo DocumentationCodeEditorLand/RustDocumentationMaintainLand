@@ -165,7 +165,6 @@ when a validator row is added or removed.
 | `shared-framework`      | Shared-framework hard rules and ratchet baselines (see below)                                                                                                                                                                                                                                                                         |
 | `bundle-dce`            | Bundle DCE decisions agree with their owners                                                                                                                                                                                                                                                                                          |
 | `derivations`           | Derivation catalog metadata, generation ledger, certificates and profile/feature matrix                                                                                                                                                                                                                                               |
-| `provenance`            | Generated-artifact provenance manifest digests are fresh; declared generated outputs (including directory outputs, JSON certificates and TOML metadata) carry no stale source/module paths or template markers (findings include the owning ledger row's exact regeneration command)                                                  |
 | `tauri-surface`         | Tauri command/ACL/CSP/MIME surface and per-profile capabilities                                                                                                                                                                                                                                                                       |
 | `tauri-scripts`         | Embedded Tauri runtime scripts parse and carry no unresolved placeholders                                                                                                                                                                                                                                                             |
 | `tauri-global-api`      | Tauri global API stays lazy                                                                                                                                                                                                                                                                                                           |
@@ -201,8 +200,9 @@ when a validator row is added or removed.
 | `reload-lifecycle`      | Reload and restart flows use the ordered lifecycle owner phases                                                                                                                                                                                                                                                                       |
 | `bbtree-adoption`       | First-party stateful/derived collections use bbtree BBTreeMap/BBTreeSet; std BTreeMap/BTreeSet/HashMap/HashSet are rejected with documented exceptions only, and generated-code templates and generated Rust outputs must emit bbtree maps                                                                                            |
 
-The `golden` validator and `Validate --Update` were removed; `provenance` owns
-output digests and headers and `ownership` owns unowned generated artifacts.
+The `golden` validator and `Validate --Update` were removed; canonical
+generator certificates, `--DryRun` and `Maintain Gate` own output digests and
+headers, and `ownership` owns unowned generated artifacts.
 
 ## bbtree adoption guard
 
@@ -228,8 +228,8 @@ validator source. Verification is deferred under the current build hold
 
 ### Generated artifact marker and path guidance
 
-The `provenance` validator also scans declared generated outputs from the
-generator ledger: code, Markdown, protocol files, npm configuration (`.npmrc`),
+`Validate::Check::Provenance::Scan_Generated` also scans declared generated
+outputs from the generator ledger: code, Markdown, protocol files, npm configuration (`.npmrc`),
 JSON certificates, TOML metadata and declared output directories walked
 recursively. It reports stale first-party source/module paths
 (`generated-stale-path`) and stale markers (`generated-stale-marker`): std map
@@ -273,8 +273,7 @@ change-impact prefixes by
 (both anchored under `contract.provenance`).
 
 Current owning regeneration commands (run in the authorized verification phase,
-then refresh provenance with `Maintain Provenance` /
-`Maintain Provenance --Check`):
+then verify freshness with each generator's `--Check` and `Maintain Gate`):
 
 - `cargo run -q -p Maintain -- Codegen DTO` - Contract.rs, DTO `.d.ts` headers
   and the DTO Certificate.json.
@@ -452,11 +451,11 @@ consumes the derived graph for Rest's disable witness).
 ## Update modes
 
 - Intentional generator/profile change: generated artifacts are checked by their
-  owning gate (`Maintain Gate`, `Maintain Codegen --Check`,
-  `Maintain Provenance --Check` and the freshness commands); there is no golden
-  snapshot update switch. `Validate --Update` and the `golden` validator were
-  removed; `provenance` owns output digests/headers and `ownership` owns unowned
-  generated artifacts.
+  owning gate (`Maintain Gate`, `Maintain Codegen --Check` and the freshness
+  commands); there is no golden snapshot update switch. `Validate --Update` and
+  the `golden` validator were removed; canonical generator certificates, dry-run
+  gates and `Maintain Gate` own output digests and headers, and `ownership` owns
+  unowned generated artifacts.
 - Shared-framework ratchet debt went down:
   `cargo run -q -p Maintain -- Validate --Only shared-framework --UpdateBaseline`,
   then review
