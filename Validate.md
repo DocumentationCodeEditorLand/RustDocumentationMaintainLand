@@ -115,6 +115,16 @@ and `ToolsCore::BuildConfig` stay because both have live derivation/test
 consumers. Generated `Derivation::CargoTable`, migration Manifest rows, rustdoc and
 root `Cargo.lock` must be refreshed by their owners (never hand-edited).
 
+Task-438 removed the dead `Dependency::Drift` and `Dependency::Provenance`
+modules (no callers or tests after task-419) and the callerless
+`Registry::Drift::Findings` wrapper (`Findings_From` and its tests stay), and
+retargeted the `Maintain.Codegen.Identity` renderer row to
+`CodegenIdentity/Source/Identity/BuildInfo/RenderTypeScript.rs`. The `ValidateModel`
+docs no longer describe a retained shared-framework ratchet; the generic
+`--UpdateBaseline` flag stays sequential and uncached, and no retained validator
+currently writes a baseline. Generated `Derivation::CargoTable`, stale Carrier
+migration manifest rows and FeatureConformance artifacts remain owner-regenerated.
+
 Task-380 also removed the Fixture baseline and `Test/Knowledge/FixtureEnvironment`
 target, removed the unused `GeneratorRegistry::Input::Derived::Profile_Base`
 fragment, retargeted dead GeneratorRegistry Gate labels to retained
