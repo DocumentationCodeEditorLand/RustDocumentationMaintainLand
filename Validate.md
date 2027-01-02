@@ -446,7 +446,9 @@ over `ServiceGraph::Validate` (`KnowledgeDCECheck` still consumes the derived
 graph for Rest's disable witness).
 
 - `Validate::Run_Gated` remains the separate static validator harness; the
-  former `ValidationHarnessCheck` derivation gate was removed.
+  former `ValidationHarnessCheck` derivation gate was removed, and
+  `Gate::Incremental::Run_Validators` aggregates selected validators into one
+  `Validate` outcome.
 - `Gate::Fn` does not aggregate outcomes into one pass/fail; the CLI handler
   does.
 - `Gate::Fn` is reached from the normal build graph: non-DryRun `Maintain Build`
