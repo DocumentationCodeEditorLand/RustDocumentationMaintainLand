@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Extension","Git"],"struct":["Lease","Options","Workspace"]};

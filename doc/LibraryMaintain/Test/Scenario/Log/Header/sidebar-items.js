@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Parse_File","Parse_Line"],"struct":["Header"]};

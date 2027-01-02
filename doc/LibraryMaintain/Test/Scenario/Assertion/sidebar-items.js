@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["ASSERTION_SCHEMA","OUTCOME_SCHEMA"],"enum":["Assertion"],"fn":["Evaluate","Evaluate_Outcome","JSON_Schema","Outcome_Schema_Value","Parse_List","Resolve_Path","Schema_Value","Summary_Text"],"struct":["Evidence","Outcome","Outcome_Summary"]};

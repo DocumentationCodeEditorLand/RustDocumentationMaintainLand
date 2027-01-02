@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Summarize"],"mod":["Analyze","Header","Locate","Segment","Slice"],"struct":["Summary"]};

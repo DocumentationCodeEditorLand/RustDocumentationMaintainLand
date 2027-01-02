@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["INVARIANT_SCHEMA"],"enum":["Invariant"],"fn":["Evaluate","Evaluate_Outcome","Parse_List","Summary_Text"]};

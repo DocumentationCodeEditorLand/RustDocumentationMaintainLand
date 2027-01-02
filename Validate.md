@@ -254,7 +254,7 @@ directory outputs, Markdown, JSON certificates, TOML metadata, protocol and
 crate/module markers in JSON, TOML, protocol, `.npmrc`, `.css`/`.yaml`/`.yml`
 and `.d.ts` outputs, fresh `.rs`/`.ts`/`.tsx` sibling resolution, fresh brace
 selectors, current crate/module markers, fresh
-RunSwitch/BuildVariable/BuildFallback/BuildTarget/RunArgument/RunFallback/RunVariable/DocumentationCore/MaintainDeclaration
+RunSwitch/RunError/RunWorkbench/RunWatcher/BuildVariable/BuildFallback/BuildTarget/DocumentationCore/MaintainDeclaration
 split roots, std-map word-boundary controls, ignored non-declared artifacts,
 duplicate path-token dedup, embedded-prefix boundary and `?`/`[` glob controls,
 lowercase `target` and parent (`..`) path controls, skipped

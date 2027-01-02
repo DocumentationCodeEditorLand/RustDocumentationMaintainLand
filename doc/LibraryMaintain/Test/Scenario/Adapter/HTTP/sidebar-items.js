@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Fetch","Fetch_Async","Fetch_JSON"],"struct":["Fetched"]};

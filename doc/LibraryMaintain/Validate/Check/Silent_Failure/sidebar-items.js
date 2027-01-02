@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Baseline_Relative","Baseline_Schema","Default_Expiry"],"enum":["Rule"],"fn":["Is_Disposal_Name","Is_Expired","Is_ISO_Date","Is_Justified_Marker","Run","Scan","Scan_Rust","Scan_TypeScript","Site_Fingerprint","Today_UTC"],"struct":["Finding","Scan_Result"]};

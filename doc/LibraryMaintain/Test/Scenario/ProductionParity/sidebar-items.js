@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DEFAULT_CDP_PORT","GIT_EXTENSION_ID","LANE","PRETTIER_EXTENSION_ID","SCHEMA"],"fn":["Build_Plan","Inspect_Package","Limitations","Read_Extension_Directory","Timestamp_For_File","Validation_JSON"],"mod":["Binding","Environment"],"struct":["Options"]};

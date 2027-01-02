@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["REPORT_SCHEMA","RUNNER_VERSION","SCENARIO_SCHEMA","SCHEMA_ARTIFACT"],"enum":["Action","Status"],"fn":["Default_Adapter","Default_Schema","Normalize"],"struct":["Definition","Step"]};

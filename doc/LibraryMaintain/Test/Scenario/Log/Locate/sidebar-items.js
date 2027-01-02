@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DATA_FOLDERS"],"fn":["Cocoon_Locate","Fn","Is_Run_Scoped_Path"],"struct":["Cocoon_Candidate","Cocoon_Init","Environment","Header_Value","Located","Log_Entry","Options","Pointer"]};

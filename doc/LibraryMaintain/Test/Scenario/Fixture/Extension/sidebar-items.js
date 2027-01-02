@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["COMMAND_ID","DIALOG_MARKER","EDIT_MARKER","EXTENSION_DIRECTORY","EXTENSION_ID","MODULE_TEXT","TOAST_MARKER"],"fn":["Manifest_Text","Snapshot","Stage"],"struct":["Snapshot_Guard","Staged"]};

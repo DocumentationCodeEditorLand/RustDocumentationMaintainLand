@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Certificate_Path","DCE_Rust_Path","Domain_ID","Domain_Version","Generator_ID","Liveness_TypeScript_Path","Regen","Rust_Path","TypeScript_Path"],"fn":["Artifacts","Certificate","Liveness_TypeScript","Provenance_Generator","Publish","Publish_To","Rows","Rust","Stamp","Stamp_Provenance","TypeScript"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Adapter","Assertion","Builtin","Command","Conformance","Fixture","Log","Model","Observer","ProductionParity","Report","Runner","Schema"]};

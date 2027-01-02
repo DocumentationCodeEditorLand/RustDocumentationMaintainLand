@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Key","Manager","Read","Write"]};
