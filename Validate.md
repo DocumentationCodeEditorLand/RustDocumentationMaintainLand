@@ -95,13 +95,25 @@ Removed in task-380 (process/convention-only, with their rows, modules, input ar
 wrappers, tests and docs): `facts`, `knowledge-dce`, `derivations`,
 `tauri-patch-boundary`, `build-config`, `dependency-pins`, `rest-cli-registry`,
 `boundary-tokens` and `main-thread-policy`. Their owner implementations remain
-(`Facts::Check`, `KnowledgeDCE`, `Derivation::Catalog`, `Tools::TauriPatchBoundary`,
-`ToolsCore::BuildConfig`, `Dependency::Manifest`, `Rest::CLI::Parser::Registry`,
+(`Facts::Check`, `KnowledgeDCE`, `Derivation::Catalog`, `ToolsCore::BuildConfig`,
+`Dependency::Manifest`, `Rest::CLI::Parser::Registry`,
 `CodegenMainThreadProtocol`) and product freshness/provenance is owned by the
-Build pipeline and the retained Gate/Checks rows. The `derivations` helper modules
-`Validate::Derivation` and `Registry::Derivation::Inputs` were deleted with the
-validator; `Configuration/Validate/Derivations.json` and its JSON-boundary
-allowlist rule were removed.
+Build pipeline and the retained Gate/Checks rows. `ToolsCore::BuildConfig` is live
+through the `Maintain Tools BuildConfig` CLI verb, the
+`Tools::Derive::BuildConfigurationDomain` adapter and the `tools.build-config`
+derivation row. The `derivations` helper modules `Validate::Derivation` and
+`Registry::Derivation::Inputs` were deleted with the validator;
+`Configuration/Validate/Derivations.json` and its JSON-boundary allowlist rule
+were removed.
+
+Task-419 removed the remaining dead owner helpers and CLI: the orphan `Fixture`
+crate and its `Environment` tree (with the workspace member/dependency and the
+FeatureConformance scan root), `Dependency::Check`, the
+`Derivation::Catalog::Ledger_Findings` trampoline and the
+`Tools TauriPatchBoundary` CLI verb/module/tests. `Derivation::Catalog::Validate`
+and `ToolsCore::BuildConfig` stay because both have live derivation/test
+consumers. Generated `Derivation::CargoTable`, migration Manifest rows, rustdoc and
+root `Cargo.lock` must be refreshed by their owners (never hand-edited).
 
 Task-380 also removed the Fixture baseline and `Test/Knowledge/FixtureEnvironment`
 target, removed the unused `GeneratorRegistry::Input::Derived::Profile_Base`
