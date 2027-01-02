@@ -284,8 +284,9 @@ then verify freshness with each generator's `--Check` and `Maintain Gate`):
 - `cargo run -q -p Maintain -- Codegen Tier` - Wind Tier.ts.
 - `cargo run -q -p Maintain -- Codegen LanguageFeatureSurface` - Mountain
   Configuration/Generated/Surface/ILanguageFeaturesService.rs.
-- `cargo run -q -p Maintain -- Codegen Services` - Common ServiceRegistry.rs and
-  Sky Bridge Services.Registry.ts/Services.Table.ts.
+- `cargo run -q -p Maintain -- Codegen Services` - Sky Bridge
+  Services.Registry.ts/Services.Table.ts (the Common Rust ServiceRegistry.rs
+  projection was retired as an orphan zero-consumer output).
 - `cargo run -q -p Maintain -- Codegen Transport` - Mountain
   Configuration/Generated/Transport/Manifest.rs.
 
