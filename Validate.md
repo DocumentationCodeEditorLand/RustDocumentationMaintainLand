@@ -406,42 +406,47 @@ appends `Gate::Shell::Fn(&LandRoot)` and the
 false; it never stops at the first failure. Each outcome is
 `Gate::Outcome::Struct { Name, Passed, Detail }`.
 
-`Gate::Fn()` (`Gate.rs`) builds 46 shared-model rows and then extends them with
-`Gate::Derivation::Fn()`, which runs every `Registry::Derivation_Gates()` row in
-registry order (17 rows at this revision). `Gate::Shell::Fn` adds
-`ShellAllowlist`, `ShellShebang` and `ShellInvocation`. Read `Gate.rs` and
-`Registry::Derivation_Gates()` for the current names and order. The rows added
-or changed in the recent revamp are:
+`Gate::Fn()` (`Gate.rs`) builds the retained `Gate::Checks::All()` rows (3 at
+this revision: `CodegenCheck`, `TypeScriptValidity`, `KnowledgeDCECheck`) and
+then extends them with `Gate::Derivation::Fn()`, which runs every
+`Registry::Derivation::Gates::Fn()` row in registry order (8 at this revision:
+`FeatureMatrixCheck`, `FeatureCoreCheck`, `FeatureConformanceGate`,
+`ReactorDescriptorsCheck`, `LanguageAssociationsGate`, `AssetTablesGate`,
+`CommandWireCheck`, `DecisionPolicyCheck`). `Gate::Shell::Fn` adds
+`ShellAllowlist`, `ShellShebang` and `ShellInvocation`. Read `Gate.rs`,
+`Gate::Checks` and `Registry::Derivation::Gates` for the current names and order.
 
-Shared-model rows (`Gate::Fn`):
+Shared-model rows (`Gate::Checks::All`):
 
-- `GenerationRegistryCheck`, `GenerationCollisionCheck`,
-  `GenerationSpliceCheck`, `GenerationProvenanceCheck`, `TypeScriptValidity`
-- `KnowledgeDCEServicesCheck`, `KnowledgeDCEProfileCheck`,
-  `KnowledgeDCERouteCheck`
-- Existing rows retained: `Catalogue`, `CatalogueCount` (catalogue has 48
-  addresses), `AssemblyDeclaration`, `AssemblyGraph`, the connective/state/
-  contract/codegen round-trip rows, `FactoryLocal`, `CodegenCheck`,
-  `MountainSourceGeneratedCheck`, `MountainEffectClaimsCheck`,
-  `TrackModelCheck`, `DTOParity`, `TemplateCheck`, `ProfileMatrixCheck`.
+- `CodegenCheck` folds the codegen, template projection, Services parity,
+  Mountain generated Rest and TrackModel freshness sub-checks.
+- `TypeScriptValidity` type-checks generated TypeScript through tsrs.
+- `KnowledgeDCECheck` runs the Knowledge DCE Services, Profile and Route checks.
 
-Derivation gate rows (`Registry::Derivation_Gates`): `FeatureMatrixCheck`,
-`ReactorDescriptorsCheck`, `TestBuildContractCheck`, `LanguageAssociationsGate`,
-`AssetTablesGate`, `CommandWireCheck`, `DecisionPolicyCheck`,
-`StateAuthorityCheck`, `BuildIntegralityCheck`, `OwnershipMapCheck`,
-`BuildOrderCheck`, `WorkspaceTopologyCheck`, `ValidationHarnessCheck`,
-`PerformanceBudgetCheck` (`Performance::Gate::Check`).
+Process-only `ProfileMatrixCheck`, `VariantCoverageCheck`,
+`ShardProvenanceCheck` and `StructuralIntegrityCheck` rows were removed in
+task-379 (after `FixtureEnvironment` and `GenerationCollisionCheck` in task-370);
+the pure build invariants remain tested by `Test/Gate/Gate/Profile_Invariants.rs`
+and the owner tests, and the conventions live in the skills rather than code
+gates.
+
+Derivation gate rows (`Registry::Derivation::Gates`): `FeatureMatrixCheck`,
+`FeatureCoreCheck`, `FeatureConformanceGate`, `ReactorDescriptorsCheck`,
+`LanguageAssociationsGate`, `AssetTablesGate`, `CommandWireCheck`,
+`DecisionPolicyCheck`. The process-only `StateAuthorityCheck`,
+`FeatureCoverageCheck`, `FunctionalityRegistryCheck`, `BuildOrderCheck`,
+`WorkspaceTopologyCheck` and `PerformanceBudgetCheck` rows were removed in
+task-370.
 
 `DerivationCatalogCheck`, `DerivationLedgerCheck` and `ServiceGraphGate` were
 removed as duplicate gate rows: the `derivations` validator is the one owner of
 `Catalog::Validate`, `Catalog::Ledger_Findings`, certificate drift and the
 profile/feature matrix, and the `service-graph` validator is the one adapter
-over `ServiceGraph::Validate` (the `KnowledgeDCEServicesCheck` gate still
-consumes the derived graph for Rest's disable witness).
+over `ServiceGraph::Validate` (`KnowledgeDCECheck` still consumes the derived
+graph for Rest's disable witness).
 
-- `ValidationHarnessCheck` runs the whole `Validate::Registry::All()` through
-  `Validate::Run_Gated` with default options and fails only on `Error` rows; it
-  does not pass `--Strict`.
+- `Validate::Run_Gated` remains the separate static validator harness; the
+  former `ValidationHarnessCheck` derivation gate was removed.
 - `Gate::Fn` does not aggregate outcomes into one pass/fail; the CLI handler
   does.
 - `Gate::Fn` is reached from the normal build graph: non-DryRun `Maintain Build`
@@ -490,19 +495,19 @@ validation shards:
 - The `tools`-owned validators return the same `Validate::Report::Report`; they
   are registered in `Validate::Registry::All()` and are no longer
   standalone-only.
-- Existing semantic gates stay the owners where they already are:
-  `Template::Profiles::Validate` owns the profile-source and buildability
-  invariants shared with `Gate::Check::Surface::Profile_Matrix_Check`;
+- Existing semantic owners stay where they already are:
+  `Template::Profiles::Validate` owns the authored profile-source tables and
+  `Build::Resolution::Profile_Descriptor::Invariants` owns the pure buildability
+  predicates;
   `Template::Profiles::Validate::Validate_Source_Tables` owns the 23
   route-preset, stable icon-key and authored icon-art checks folded out of the
   removed `profiles` validator, and
   `Template::Profiles::Validate::Validate_Cargo_Profile` owns the root Cargo
   `[profile.*]` declaration and `NODE_ENV` agreement it checked.
   `Template::Profiles::Validate::Fn` runs both predicates from
-  `Template::Profiles::Project::Fn`, so `TemplateCheck`, `Maintain Template` and
-  `Maintain Template --Check` enforce them; `ProfileMatrixCheck` shares the pure
-  `Profile_Descriptor::Invariants` predicates, and `TemplateCheck` covers
-  generated pairings/aliases/descriptor freshness;
+  `Template::Profiles::Project::Fn`, so `Maintain Template`,
+  `Maintain Template --Check` and `CodegenCheck` enforce them;
+  `CodegenCheck` covers generated pairings/aliases/descriptor freshness;
   `Gate::Check::State::DTO_Parity` owns DTO field parity and regeneration
   (`dto-contracts` checks typed manifest structure, wire-name/alias uniqueness
   and the DTO certificate contract); `Derive::FactKeys::Check::At::Fn` /
@@ -526,10 +531,10 @@ validation shards:
   duplicate `DerivationCatalogCheck` and `DerivationLedgerCheck` gate rows were
   removed.
 - `Template::Profiles::Validate` calls the shared pure invariant module
-  `Build::Resolution::Profile_Descriptor::Invariants::Check_All` (the same
-  predicates `Gate::Check::Surface::Profile_Matrix_Check` runs) over
+  `Build::Resolution::Profile_Descriptor::Invariants::Check_All` over
   `Profile_Descriptor::All()` and validates the authored preset/icon tables; no
-  profile-invariant logic is duplicated in a validator.
+  profile-invariant logic is duplicated in a validator. The former
+  `ProfileMatrixCheck` gate wrapper was removed in task-379.
 - `knowledge-dce` was converted by migrate-knowledge-dce-rust into a thin
   adapter over `crate::KnowledgeDce` (`Run::Fn` with `Write:false` once, `Check`
   freshness, one 17-invariant set); the old independent Plan/decision
