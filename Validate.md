@@ -415,12 +415,10 @@ or changed in the recent revamp are:
 
 Shared-model rows (`Gate::Fn`):
 
-- `ImplementationStateCheck`, `Services_Parity`, `FixtureEnvironment`
 - `GenerationRegistryCheck`, `GenerationCollisionCheck`,
   `GenerationSpliceCheck`, `GenerationProvenanceCheck`, `TypeScriptValidity`
 - `KnowledgeDCEServicesCheck`, `KnowledgeDCEProfileCheck`,
   `KnowledgeDCERouteCheck`
-- `ContributionGraphCheck`, `BuildEnvReadCheck`, `VerificationMatrixCheck`
 - Existing rows retained: `Catalogue`, `CatalogueCount` (catalogue has 48
   addresses), `AssemblyDeclaration`, `AssemblyGraph`, the connective/state/
   contract/codegen round-trip rows, `FactoryLocal`, `CodegenCheck`,
@@ -428,7 +426,6 @@ Shared-model rows (`Gate::Fn`):
   `TrackModelCheck`, `DTOParity`, `TemplateCheck`, `ProfileMatrixCheck`.
 
 Derivation gate rows (`Registry::Derivation_Gates`): `FeatureMatrixCheck`,
-`FeatureCoreCheck`, `ConformanceGate`, `FeatureConformanceGate`,
 `ReactorDescriptorsCheck`, `TestBuildContractCheck`, `LanguageAssociationsGate`,
 `AssetTablesGate`, `CommandWireCheck`, `DecisionPolicyCheck`,
 `StateAuthorityCheck`, `BuildIntegralityCheck`, `OwnershipMapCheck`,
